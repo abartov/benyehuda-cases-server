@@ -467,38 +467,6 @@ he:
       logout: התנתק
       register: הירשם כמשתמש חדש
       system_name: מערכת ניהול משימות
-  legacy:
-    bar_bars: "[,]"
-    description: תיאור
-    edit_user_s_profile: עריכת דף המשתמש
-    flash_media_player: תוכנת הצגת פלאש
-    foo_foos: "[,]"
-    footer: איזור תחתון
-    forgot_password: שכחתי את סיסמתי
-    get_flash_media_player: התקן תוכנת הצגת פלאש
-    global_preferences: העדפות כלליות
-    hello_to_activate_your_account_please_click_on_the_url_below_if_the: "שלום, %{user_name},\r\n\r\nעל מנת להפעיל את חשבון המשתמש שלך במערכת ניהול המשימות של פרויקט בן-יהודה יש ללחוץ על הקישורית להלן:\r\n\r\n%{account_activation_url}\r\n\r\nאם הקישורית אינה פועלת, יש להעתיק ולהדביק את הכתובת לתוך הדפדפן.\r\n\r\nאם עדיין יש בעיה, יש לפנות אלינו בדואל בכתובת - \r\neditor@benyehuda.org\r\n\r\nדואל זה נשלח אוטומטית.  נא לא להשיב עליו.\r\n\r\nצוות פרויקט בן-יהודה.\r\n"
-    hello_we_have_received_a_request_to_reset_your_password_if_you_did: "שלום %{user_name},\r\nקיבלנו בקשה לאיפוס סיסמתך.  אם הבקשה אינה ממך, עליך פשוט להתעלם מדואל זה.\r\nאם כן ביקשת לשנות סיסמה, יש ללחוץ על הקישורית להלן:\r\n\r\n%{edit_password_url}\r\n\r\nאם הקישורית לעיל אינה פועלת, יש לנסות להעתיק ולהדביק אל שורת הכתובת בדפדפן.\r\nאם הבעיה אינה נפתרת, יש ליצור איתנו קשר איתנו בדואל בכתובת - editor@benyehuda.org.\r\n\r\nדואל זה עצמו נשלח אוטומטית.  נא לא להשיב עליו ישירות.\r\n\r\nצוות פרויקט בן-יהודה.  \r\n"
-    hello_you_successfully_changed_your_password_you_can_login_into_your: "שלום %{user_name},\r\n\r\nסיסמתך שונתה.\r\n\r\nניתן להיכנס לחשבון בכתובת %{login_url}\r\n\r\nדואל זה נשלח אוטומטית; נא לא להשיב עליו.\r\n\r\nצוות פרויקט בן-יהודה. \r\n"
-    hello_your_account_has_been_activated_you_can_login_into_your_account: "שלום %{user_name},\r\n\r\nחשבון המשתמש שלך הופעל.\r\n\r\nניתן להתחבר לחשבון בכתובת %{login_url}\r\n\r\nדואל זה נשלח אוטומטית; נא לא להשיב עליו.\r\n\r\nצוות פרויקט בן-יהודה."
-    it_looks_like_you_don_t_have_installed_or_enabled: נראה שתוכנת %{flash} אינה מותקנת אצלך
-    manage_kinds: 'נהול סוגי משימות '
-    new_project_property: תכונת משימה חדשה
-    new_volunteer_kind: יצירת סוג מתנדב חדש
-    new_volunteer_request: בקשת התנדבות חדשה
-    opps_something_went_wrong_please_try_again_later: אוי.
-    project_ben_yehuda: פרויקט בן-יהודה
-    query: שאילתה
-    reason: סיבה
-    request: בקשה
-    send_activation_email: שלח דואל הפעלה למשתמש
-    send_password_reset_instructions: שלח הנחיות לאיפוס סיסמה
-    sidebar: טור-צד
-    total_volunteers: 'סה"כ מתנדבים: '
-    volunteer_kinds: סוגי מתנדבים
-    volunteer_request_from: טופס התנדבות
-    we_re_sorry_but_we_could_not_locate_your_account_if_you_are_having: חשבונך לא זוהה, ועמך הסליחה.  אולי הקישורית נשברה לשתי שורות; כדאי לנסות להעתיק את הקישורית מן הדואל אל הדפדפן, או לחילופין להתחיל מחדש תהליך איפוס סיסמה.
-    you_cannot_edit_unactivated_users: לא ניתן לערוך משתמשים שטרם הופעלו
   loading: הנתונים נטענים...
   maintext: גוף המשימה
   'no': לא
