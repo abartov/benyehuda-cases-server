@@ -17,8 +17,9 @@ class ScanFolder < ApplicationRecord
   scope :with_status, ->(status) { status.present? ? where(status: status) : where.not(status: 'deleted') }
   scope :expiring_in, ->(year) { year.present? ? where(copyright_expiration_year: year.to_i) : all }
   scope :purgeable, ->(older_than = PURGE_AFTER) { where(status: 'deleted').where('deleted_at < ?', older_than.ago) }
+  # Case-insensitive, although the name column has a binary (case-sensitive) collation.
   scope :name_like, lambda { |q|
-    q.present? ? where('scan_folders.name LIKE ?', "%#{sanitize_sql_like(q)}%") : all
+    q.present? ? where('LOWER(scan_folders.name) LIKE ?', "%#{sanitize_sql_like(q.downcase)}%") : all
   }
   # ANDed: only folders carrying *every* given tag.
   scope :tagged_with_all, lambda { |tag_ids|

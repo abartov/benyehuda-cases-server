@@ -249,6 +249,8 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(task.kind_id).to eq 'הקלדה'
       expect(sf.status).to eq 'complete'
       expect(Document).to have_received(:create!).exactly(3).times
+      expect(flash[:notice]).to eq I18n.t('scans.task_created')
+      expect(flash[:reminder]).to eq I18n.t('scans.task_metadata_reminder')
     end
 
     it 'refuses a second conversion and non-approved folders' do
@@ -277,6 +279,18 @@ RSpec.describe 'ScanFolders', type: :request do
 
   describe 'file actions' do
     let(:sf) { create(:scan_folder) }
+
+    it 'GET show as JSON returns the current title and author without listing files' do
+      sf.update!(title: 'Fresh Title', author: 'Fresh Author')
+      expect(ScanStorage).not_to receive(:list_files)
+      get scan_folder_path(sf, format: :json)
+      expect(response.parsed_body).to eq('title' => 'Fresh Title', 'author' => 'Fresh Author')
+    end
+
+    it 'PATCH update returns the new display name' do
+      patch scan_folder_path(sf), params: { title: 'New T', author: 'New A' }
+      expect(response.parsed_body['display_name']).to eq 'New T - New A'
+    end
 
     it 'GET show renders the modal with thumbnails' do
       get scan_folder_path(sf)

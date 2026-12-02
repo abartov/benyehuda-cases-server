@@ -37,6 +37,14 @@ RSpec.describe ScanFolder, type: :model do
       create(:scan_folder, name: 'abcxdef')
       expect(ScanFolder.name_like('c_d')).to eq [a]
     end
+
+    it 'is case-insensitive' do
+      a = create(:scan_folder, name: 'Moshe Cohen')
+      b = create(:scan_folder, name: 'COHEN letters')
+      create(:scan_folder, name: 'Levi')
+      expect(ScanFolder.name_like('cohen')).to match_array [a, b]
+      expect(ScanFolder.name_like('CoHeN')).to match_array [a, b]
+    end
   end
 
   it 'computes expiration from year of death' do

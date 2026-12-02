@@ -24,7 +24,7 @@
       - @scan_folders.each do |sf|
         - raw = %w[archived deleted].include?(sf.status) ? nil : sf
         %tr{ id: "scan-folder-#{sf.id}" }
-          %td= link_to sf.display_name.gsub(%r{\s*/\s*}, ' - '), scan_folder_path(sf), class: 'scan-folder-link', data: { id: sf.id }
+          %td= link_to scan_folder_label(sf), scan_folder_path(sf), class: 'scan-folder-link', data: { id: sf.id }
           - if raw
             %td= sf.file_count
             %td= scan_size(sf.total_size)

@@ -181,3 +181,38 @@
 }
 a.scans-status, a.scans-tag { text-decoration: none; }
 a.scans-status:hover, a.scans-tag:hover { text-decoration: underline; }
+
+/* ---- Loading indicator while a folder's thumbnails modal is being prepared ---- */
+#scan-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  padding: 20px 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+  font-size: 120%;
+  text-align: center;
+}
+.scan-spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  border: 4px solid #ddd;
+  border-top-color: #8e5fc4;
+  border-radius: 50%;
+  animation: scan-spin .8s linear infinite;
+}
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+
+/* ---- Flash reminder (e.g. to fill in task metadata after creating a task from scans) ---- */
+#flash .reminder {
+  padding: .8em;
+  margin-bottom: 1em;
+  border: 2px solid #f0b429;
+  background: #fff1d6;
+  color: #7a4b00;
+  font-weight: bold;
+}

@@ -1,4 +1,7 @@
 #scan-modal{ style: 'display:none;' }
+#scan-loading{ style: 'display:none;', role: 'status' }
+  .scan-spinner
+  %span= t('scans.loading_folder')
 #postpone-modal{ title: t('scans.postpone_title'), style: 'display:none;' }
   = form_tag '', method: :post, id: 'postpone-form' do
     %p
@@ -45,18 +48,31 @@
       var n = parseInt(this.value, 10);
       $('#expiration_year').val(isNaN(n) ? '' : n + #{ScanFolder::YEARS_AFTER_DEATH});
     });
+    // Title/author may have been edited (in the thumbnails modal) since the list was rendered, so
+    // fetch the current values, falling back to the ones rendered with the list.
     $('.create-task-btn').click(function() {
-      $('#task-form').attr('action', $(this).data('url'));
-      $('#task_title').val($(this).data('title') || '');
-      $('#task_author').val($(this).data('author') || '');
-      $('#task-modal').dialog('open');
+      var $b = $(this);
+      $('#task-form').attr('action', $b.data('url'));
+      $.getJSON($b.data('meta-url')).then(
+        function(r) { return r; },
+        function() { return $.Deferred().resolve({ title: $b.data('title'), author: $b.data('author') }); }
+      ).done(function(r) {
+        $('#task_title').val(r.title || '');
+        $('#task_author').val(r.author || '');
+        $('#task-modal').dialog('open');
+      });
     });
 
     // Thumbnails modal. jQuery UI dialogs close on Esc and have an X; we add a close button too.
+    // Big folders take a few seconds to render: show a loading indicator meanwhile.
     $(document).on('click', '.scan-folder-link', function(e) {
       e.preventDefault();
+      if ($('#scan-loading').is(':visible')) return;
       var url = $(this).attr('href');
-      $.get(url, function(html) {
+      $('#scan-loading').show();
+      $.get(url).always(function() { $('#scan-loading').hide(); }).fail(function(xhr) {
+        window.alert(xhr.statusText);
+      }).done(function(html) {
         $('#scan-modal').html(html).dialog({
           dialogClass: 'scans-dialog', modal: true, width: Math.floor(window.innerWidth * 0.95), height: Math.floor(window.innerHeight * 0.9),
           closeOnEscape: true,
@@ -75,7 +91,11 @@
     $(document).on('click', '#scan-modal .close-modal', function() { $('#scan-modal').dialog('close'); });
     $(document).on('submit', '#scan-meta-form', function(e) {
       e.preventDefault();
-      api('PATCH', this.action, $(this).serialize()).done(function(r) { $('#scan-meta-msg').text(r.message); });
+      var url = $(this).attr('action');
+      api('PATCH', url, $(this).serialize()).done(function(r) {
+        $('#scan-meta-msg').text(r.message);
+        $('.scan-folder-link').filter(function() { return $(this).attr('href') === url; }).text(r.display_name);
+      });
     });
     $(document).on('click', '#scan-modal .delete-file', function() {
       var $t = $(this).closest('.bigthumb');
