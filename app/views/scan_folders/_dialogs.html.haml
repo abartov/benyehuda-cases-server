@@ -39,7 +39,19 @@
       return $.ajax({ url: url, type: method, data: data, headers: { 'X-CSRF-Token': token } });
     }
 
-    $('#postpone-modal, #task-modal').dialog({ dialogClass: 'scans-dialog', autoOpen: false, modal: true, width: 420 });
+    // Pins a dialog to the center of the viewport (whatever the scroll position), and caps its content
+    // height so a dialog taller than the viewport scrolls instead of being cut off.
+    function fitInViewport(content) {
+      var $c = $(content), $d = $c.parent('.ui-dialog');
+      $d.css({ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', margin: 0 });
+      $c.css({ maxHeight: 'none', overflowY: 'auto' });
+      var chrome = $d.outerHeight() - $c.height(); // title bar, paddings, borders
+      $c.css('maxHeight', Math.max(Math.floor(window.innerHeight * 0.95) - chrome, 50));
+    }
+
+    // Not draggable: dragging sets pixel offsets, which the centering transform would shift.
+    $('#postpone-modal, #task-modal').dialog({ dialogClass: 'scans-dialog', autoOpen: false, modal: true, width: 420,
+                                              draggable: false, open: function() { fitInViewport(this); } });
     $('.postpone-btn').click(function() {
       $('#postpone-form').attr('action', $(this).data('url'));
       $('#postpone-modal').dialog('open');
