@@ -1,9 +1,9 @@
 module UserHelper
 
   ROLES = {
-    "editor" => N_("user role|Editor"),
-    "volunteer" => N_("user role|Volunteer"),
-    "admin" => N_("user role|Admin")
+    "editor" => 'user_role.editor',
+    "volunteer" => 'user_role.volunteer',
+    "admin" => 'user_role.admin'
   }
 
   def when_volunteer
@@ -24,7 +24,7 @@ module UserHelper
 
   def user_roles(roles)
     return "No roles defined" if roles.blank?
-    roles.map{ |r| s_(ROLES[r])}.join(", ")
+    roles.map{ |r| t(ROLES[r])}.join(", ")
   end
 
   def when_editor_or_admin
@@ -33,7 +33,7 @@ module UserHelper
 
   def person_link(user)
     return "" unless user
-    return _("me") if user.id == current_user.id
+    return t('users.me') if user.id == current_user.id
     link_to(h(user.name), profiles_path(user))
   end
 
@@ -42,18 +42,18 @@ module UserHelper
     "".tap do |res|
       if user.activation_email_sent_at
         res << user.activation_email_sent_at.to_s
-        res << " " << send_activation_link(user, s_("activation email|Resend")) unless user.activated_at
+        res << " " << send_activation_link(user, t('users.activation_email.resend')) unless user.activated_at
       else
-        res << send_activation_link(user, s_("activation email|Send Activation Email"))
+        res << send_activation_link(user, t('users.activation_email.send_activation_email'))
       end
     end
   end
 
   def email_notifications(user)
     [].tap do |res|
-      res << _("When a comment added to my task") if user.notify_on_comments?
-      res << _("When my task status changed") if user.notify_on_status?
-      res << s_("notifications|None") if res.blank?
+      res << t('common.when_a_comment_added_to_my_task') if user.notify_on_comments?
+      res << t('common.when_my_task_status_changed') if user.notify_on_status?
+      res << t('notifications.none') if res.blank?
       res << I18n.t("email_frequency.options.#{user.email_frequency}")
     end.join(", ")
   end
@@ -77,6 +77,6 @@ protected
       :page => params[:page],
       :query => params[:query],
       :all => params[:all]
-    ), :method => :post, :confirm => (_("Send Activation Email to %{user}. Are you sure?") % {:user => "#{h(user.name)} <#{user.email}>"})
+    ), :method => :post, :confirm => (t('users.send_activation_email_to_are_you_sure') % {:user => "#{h(user.name)} <#{user.email}>"})
   end
 end

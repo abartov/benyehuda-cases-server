@@ -1,15 +1,15 @@
 = set_tab :dashboard, false
 
-!= link_to _("back to dashboard"), dashboard_path
+!= link_to t('common.back_to_dashboard'), dashboard_path
 
 .task-title
   %b
-    = _("Task title")+": "
+    = t('common.task_title')+": "
   = @task.name
 .box
   /.boxhead
   /  %b
-  /    = _("Task details")
+  /    = t('common.task_details')
   /.boxcontainer
   /  != render(:partial => "tasks/description")
   .boxhead

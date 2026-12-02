@@ -1,12 +1,12 @@
-<%= _("Hello %{user_name}") % {:user_name => @user_name} %>
+<%= t('astrails.auth.mailer.hello') % {:user_name => @user_name} %>
 
-<%= _("To activate your %{domain} account please click on the URL below.") % {:domain => @domain} %>
+<%= t('astrails.auth.mailer.activation_instructions.to_activate_your_account_please_click_on_the_url_below') % {:domain => @domain} %>
 
 <%= @account_activation_url %>
 
-<%= _("If the above URL does not work try copying and pasting it into your browser.") %>
-<%= _("If you continue to have problems, please feel free to contact us.") %>
+<%= t('astrails.auth.mailer.if_the_above_url_does_not_work_try_copying_and_pasting_it_into_your') %>
+<%= t('astrails.auth.mailer.if_you_continue_to_have_problems_please_feel_free_to_contact_us') %>
 
-<%= _("This email was generated automatically. Please do not reply to it.") %>
+<%= t('astrails.auth.mailer.this_email_was_generated_automatically_please_do_not_reply_to_it') %>
 
-<%= _("%{domain} Team") % {:domain => @domain} %>
+<%= t('astrails.auth.mailer.team') % {:domain => @domain} %>

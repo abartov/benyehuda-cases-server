@@ -1,15 +1,15 @@
 = set_tab :dashboard, false
 
-!= link_to _("back to dashboard"), dashboard_path
+!= link_to t('common.back_to_dashboard'), dashboard_path
 
 .task-title
   %b
-    = _("Task title")+": "
+    = t('common.task_title')+": "
   = @task.name
   - when_admin do
     %a.purple-button.gradient{ :href => edit_admin_task_path(@task) }
       %span
-        != _("Edit")
+        != t('edit')
     %a.purple-button.gradient{ href: split_task_path(@task)}
       %span!= "פיצול"
     %a.purple-button.gradient{ href: classify_scans_path(@task)}
@@ -20,19 +20,19 @@
 .box
   .boxhead
     %b
-      = _("Task details")
+      = t('common.task_details')
   .boxcontainer
     != render(:partial => "description")
     %br
     .midtitle
       .boxbody
-        = _("Attached documents")
+        = t('tasks.attached_documents')
     .boxbody
       %table
         %tr
           %td.vtop
             %b
-              = _("Instructions")+": "
+              = t('tasks.show.instructions')+": "
           %td.instructions
             != auto_link(@task.instructions)
       - if @task.הגהה?
@@ -42,7 +42,7 @@
       - else
         %a.purple-button.gradient{ :href => 'https://benyehuda.org/page/typing', :target => '_new'}
           %span
-            = _("Standard instructions")
+            = t('tasks.show.standard_instructions')
       %br
       %br
 
@@ -60,7 +60,7 @@
 != render(:partial => "comments/index", :locals => {:comments => @comments})
 %hr
 - if @task.editor?(current_user) or current_user.is_editor?
-  %h3= _("Hours spent")
+  %h3= t('tasks.hours_spent')
   %p= @task.hours
   != render(:partial => "editor_events")
 %br

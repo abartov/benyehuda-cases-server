@@ -28,9 +28,10 @@ RSpec.describe 'Admin tasks CSV download', type: :request do
       expect(response.headers['Content-Disposition']).to include('attachment')
 
       header, *rows = parsed_csv
-      expect(header).to eq([I18n.t('tasks.csv.id'), _('Creater'), _('Last Updated'), _('Name'),
-                            I18n.t('tasks.csv.task_url'), I18n.t('tasks.csv.genre'), _('Kind'), _('Editor'),
-                            _('Assignee'), _('State'), _('Files')])
+      expect(header).to eq([I18n.t('tasks.csv.id'), I18n.t('common.creater'), I18n.t('common.last_updated'),
+                            I18n.t('common.name'), I18n.t('tasks.csv.task_url'), I18n.t('tasks.csv.genre'),
+                            I18n.t('common.kind'), I18n.t('common.editor'), I18n.t('common.assignee'),
+                            I18n.t('common.state'), I18n.t('common.files')])
       row = rows.find { |r| r[3] == 'BetaTask' }
       expect(row).to eq([other_task.id.to_s, other_task.creator.name, other_task.updated_at.to_s(:db), 'BetaTask',
                          task_url(other_task), 'שירה', other_task.kind.name, other_task.editor.name,

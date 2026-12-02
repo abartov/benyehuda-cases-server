@@ -1,17 +1,17 @@
-= f.inputs :name => _("User Settings") do
-  = f.input :name, :label => _("Name")
-  = f.input :email, :input_html => {:disabled => !f.object.allow_email_change?(current_user && current_user.is_admin?)}, :required => f.object.new_record?, :label => _("Email"), :input_html => { :cols => 40 }
-  = f.input :avatar, :as => :file, :label => _("Avatar")
+= f.inputs :name => t('users.user_settings') do
+  = f.input :name, :label => t('common.name')
+  = f.input :email, :input_html => {:disabled => !f.object.allow_email_change?(current_user && current_user.is_admin?)}, :required => f.object.new_record?, :label => t('common.email'), :input_html => { :cols => 40 }
+  = f.input :avatar, :as => :file, :label => t('users.form.avatar')
   - when_admin do
-    = f.input :is_admin, :label => _("Is Admin")
-    = f.input :is_editor, :label => _("Is Editor")
-    = f.input :is_volunteer, :label => _("Is Volunteer")
-    -# XXX temporarily = f.input :kind, :as => :select, :collection => VolunteerKind.all, :include_blank => false, :label => _("Volunteer Kind")
+    = f.input :is_admin, :label => t('users.form.is_admin')
+    = f.input :is_editor, :label => t('users.form.is_editor')
+    = f.input :is_volunteer, :label => t('users.form.is_volunteer')
+    -# XXX temporarily = f.input :kind, :as => :select, :collection => VolunteerKind.all, :include_blank => false, :label => t('common.volunteer_kind')
 
 - unless f.object.new_record?
-  = f.inputs :name => _("Email Notifications") do
-    = f.input :notify_on_comments, :label => _("When a comment added to my task"), :as => :boolean
-    = f.input :notify_on_status, :label => _("When my task status changed"), :as => :boolean
+  = f.inputs :name => t('users.email_notifications') do
+    = f.input :notify_on_comments, :label => t('common.when_a_comment_added_to_my_task'), :as => :boolean
+    = f.input :notify_on_status, :label => t('common.when_my_task_status_changed'), :as => :boolean
     = f.input :suppress_anniversary_greeting, :label => I18n.t('anniversary.suppress_greeting_label'), :as => :boolean
     = f.input :email_frequency, :label => I18n.t('email_frequency.label'), :as => :select, :include_blank => false, :hint => I18n.t('email_frequency.hint'), :collection => NotificationService::FREQUENCIES.map { |freq| [I18n.t("email_frequency.options.#{freq}"), freq] }
 

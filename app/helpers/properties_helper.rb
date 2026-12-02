@@ -24,7 +24,7 @@ module PropertiesHelper
   def property_value(p)
     case p.property.property_type
     when "boolean"
-      p.custom_value.to_s == "1" ? _("true") : _("false")
+      p.custom_value.to_s == "1" ? t('common.true') : t('common.false')
     when "text"
       auto_link h(p.custom_value)
     else
