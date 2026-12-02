@@ -9,8 +9,8 @@
     = f.inputs do
       -#!= f.fields_for :comment, @task.rejection_comment  do |comment_fields|
       != f.fields_for :comment, Comment.new  do |comment_fields|
-        != comment_fields.input :message, :as => :text, :input_html => {:id => "reject_comment_message", :class => "comment_message #{has_rejection_errors? && 'active activated'}"}, :label => _("Rejection Reason")
-    != f.submit _("Reject")
+        != comment_fields.input :message, :as => :text, :input_html => {:id => "reject_comment_message", :class => "comment_message #{has_rejection_errors? && 'active activated'}"}, :label => t('tasks.reject.rejection_reason')
+    != f.submit t('tasks.reject.reject')
     .gray-button
       %span
-        != link_to_function _("cancel"), toggle_js, :style => "color:#565253"
+        != link_to_function t('common.cancel'), toggle_js, :style => "color:#565253"

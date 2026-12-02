@@ -1,8 +1,8 @@
 - if @tasks.blank?
-  = _("No Tasks found")
+  = t('common.no_tasks_found')
 - else
   .right
-    %h4= _("Assign a task to %{user_name}") % {:user_name => h(@assignee.name)}
+    %h4= t('tasks.unassigned_index.assign_a_task_to') % {:user_name => h(@assignee.name)}
     - if @assignee.teams.any?
       %strong= t('tabs.teams')+': '
       %span{style: 'background-color: yellow'}= @assignee.teams.pluck(:name).join('; ')
@@ -13,28 +13,28 @@
       %strong= t(:volunteer_prefs)+': '
       %span{style: 'background-color: blanchedalmond'}= prefs
     = form_tag(tasks_path, params.merge(:method => :get, :remote => true)) do
-      = label_tag :kind, _("Kind")
+      = label_tag :kind, t('common.kind')
       = select_tag :kind, options_for_select([""] + task_kinds_for_select, params[:kind] || 'הקלדה')
       = label_tag :genre, 'סוגה'
       = select_tag :genre, options_for_select([""] + Task.genres.keys.map{|x| [x,x]}, params[:genre])
       = label_tag :team, 'צוות'
       = select_tag :team, options_for_select([""] + Team.all.map{|x| [x.name, x.id]}, params[:team])
-      = label_tag :full_nikkud, _("Full Nikkud")
-      = select_tag :full_nikkud, options_for_select({"" => "", _("true") => "true", _("false") => "false"}, params[:full_nikkud])
+      = label_tag :full_nikkud, t('common.full_nikkud')
+      = select_tag :full_nikkud, options_for_select({"" => "", t('common.true') => "true", t('common.false') => "false"}, params[:full_nikkud])
       %br
       = label_tag :query, I18n.t('tasks.modal.search_by_name')
       = text_field_tag :query, params[:query]
       != '<input type="hidden" name="assignee_id" value="%{a}"/>' % {:a => @assignee.id}
       != '<input type="hidden" name="per_page" value="15"/>'
-      = submit_tag _("Filter")
+      = submit_tag t('common.filter')
   %table.list
     %tr
       %th &nbsp;
-      %th= link_to _("Name"), modal_sort_path(order_by: { property: 'tasks.name', dir: modal_sort_dir_for('tasks.name') }), data: { remote: true }
+      %th= link_to t('common.name'), modal_sort_path(order_by: { property: 'tasks.name', dir: modal_sort_dir_for('tasks.name') }), data: { remote: true }
       %th= link_to 'סוגה', modal_sort_path(order_by: { property: 'tasks.genre', dir: modal_sort_dir_for('tasks.genre') }), data: { remote: true }
-      %th= link_to _("Kind"), modal_sort_path(order_by: { property: 'tasks.kind_id', dir: modal_sort_dir_for('tasks.kind_id') }), data: { remote: true }
-      %th= link_to _("State"), modal_sort_path(order_by_state: { dir: modal_state_sort_dir }), data: { remote: true }
-      %th= link_to _("Files"), modal_sort_path(order_by: { property: 'documents_count', dir: modal_sort_dir_for('documents_count') }), data: { remote: true }
+      %th= link_to t('common.kind'), modal_sort_path(order_by: { property: 'tasks.kind_id', dir: modal_sort_dir_for('tasks.kind_id') }), data: { remote: true }
+      %th= link_to t('common.state'), modal_sort_path(order_by_state: { dir: modal_state_sort_dir }), data: { remote: true }
+      %th= link_to t('common.files'), modal_sort_path(order_by: { property: 'documents_count', dir: modal_sort_dir_for('documents_count') }), data: { remote: true }
       %th &nbsp;
 
     != render(:partial => "unassigned_task", :collection => @tasks)

@@ -1,14 +1,16 @@
 he:
   date:
-    order: 
-      - 'שנה'
-      - 'חודש'
-      - 'יום'
+    order:
+      - year
+      - month
+      - day
     
   activerecord:
     attributes:
       task:
         kind_id:
+          one: סוג
+          other: סוגים
           הקלדה: הקלדה
           אחר: אחר
           הגהה: הגהה

@@ -3,6 +3,8 @@ en:
     attributes:
       task:
         kind_id:
+          one: Kind
+          other: Kinds
           הקלדה: Typing
           אחר: Other
           הגהה: Proofreading
@@ -30,9 +32,9 @@ en:
     admin:
       tasks:
         create:
-          notice: "Task {{task_name}} created"
+          notice: "Task %{task_name} created"
         update:
-          notice: "Task {{task_name}} updated"
+          notice: "Task %{task_name} updated"
     properties:
         create:
           notice: "New property created"

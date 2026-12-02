@@ -1,4 +1,4 @@
-%h1= _("Inactive Volunteers report")
-%h2= _("Total volunteers: ")+@total.to_s
+%h1= t('report.inactive_volunteers_report')
+%h2= t('report.total_volunteers')+@total.to_s
 != render :partial => "users/index", :locals => { :users => @users, no_pagination: false }
 
