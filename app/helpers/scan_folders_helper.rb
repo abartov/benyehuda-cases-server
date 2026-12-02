@@ -1,6 +1,11 @@
 module ScanFoldersHelper
   UNIT_KEYS = %w[byte kb mb gb tb].freeze
 
+  # Folder label in the list: slashes (folder name or "title / author") shown as dashes.
+  def scan_folder_label(scan_folder)
+    scan_folder.display_name.gsub(%r{\s*/\s*}, ' - ')
+  end
+
   # Like number_to_human_size, but with units from scans.size_units, which are not shadowed by the
   # gettext DB translations of number.human.storage_units.
   def scan_size(bytes)

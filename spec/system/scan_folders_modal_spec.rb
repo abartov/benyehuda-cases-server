@@ -66,4 +66,65 @@ RSpec.describe 'Scan folder thumbnails modal', type: :system, js: true do
     expect(page).to have_content(I18n.t('scans.split_pdf_done', count: 2))
     expect(ScanStorage.list_files('modal-folder').map { |f| f[:name] }).to eq %w[a.png doc-1.png doc-2.png doc.pdf]
   end
+
+  it 'prefills the create-task dialog with title/author saved after the list was rendered' do
+    folder.update!(status: 'approved', title: 'Old Title', author: 'Old Author')
+    visit scan_folders_path
+    click_link 'Old Title - Old Author'
+    fill_in 'meta_title', with: 'New Title'
+    fill_in 'meta_author', with: 'New Author'
+    click_button I18n.t('scans.save')
+    expect(page).to have_css('#scan-meta-msg', text: I18n.t('scans.saved'))
+    find('#scan-modal .close-modal').click
+    expect(page).to have_link('New Title - New Author')
+    click_button I18n.t('scans.create_task')
+    expect(page).to have_field('task_title', with: 'New Title')
+    expect(page).to have_field('task_author', with: 'New Author')
+  end
+
+  it 'shows a loading indicator until the thumbnails modal is shown' do
+    allow_any_instance_of(ScanFolder).to receive(:files).and_wrap_original { |m| sleep 1.5; m.call }
+    visit scan_folders_path
+    click_link 'modal-folder'
+    expect(page).to have_css('#scan-loading', visible: true)
+    expect(page).to have_css('.scan-modal-content')
+    expect(page).to have_no_css('#scan-loading', visible: true)
+  end
+
+  describe 'postpone and create-task dialogs on a short viewport' do
+    before do
+      @window = page.driver.browser.manage.window
+      @old_size = @window.size
+      @window.resize_to(1400, 350)
+    end
+
+    after { @window.resize_to(@old_size.width, @old_size.height) }
+
+    def expect_centered_and_fitting(dialog_id)
+      expect(page).to have_css("##{dialog_id}", visible: true)
+      top, bottom, left, right, w, h, scrollable = page.evaluate_script(
+        "(function(){var c=document.getElementById('#{dialog_id}'), r=c.parentNode.getBoundingClientRect();" \
+        'return [r.top, r.bottom, r.left, r.right, document.documentElement.clientWidth, ' \
+        'window.innerHeight, c.scrollHeight > c.clientHeight]})()'
+      )
+      expect(top).to be >= 0
+      expect(bottom).to be <= h
+      expect((left + right) / 2.0).to be_within(5).of(w / 2.0)
+      expect((top + bottom) / 2.0).to be_within(5).of(h / 2.0)
+      expect(scrollable).to be true # content taller than the room left: scrolls instead of being cut off
+    end
+
+    it 'centers the postpone dialog and scrolls its content' do
+      visit scan_folders_path
+      click_button I18n.t('scans.postpone')
+      expect_centered_and_fitting('postpone-modal')
+    end
+
+    it 'centers the create-task dialog and scrolls its content' do
+      folder.update!(status: 'approved')
+      visit scan_folders_path
+      click_button I18n.t('scans.create_task')
+      expect_centered_and_fitting('task-modal')
+    end
+  end
 end

@@ -16,9 +16,15 @@ class ScanFoldersController < ApplicationController
   end
 
   # Modal content: thumbnails plus title/author form.
+  # JSON: just the current title/author (e.g. to prefill the create-task dialog), without listing files.
   def show
-    @files = @scan_folder.files
-    render partial: 'scan_folders/modal', locals: { scan_folder: @scan_folder, files: @files }
+    respond_to do |format|
+      format.html do
+        @files = @scan_folder.files
+        render partial: 'scan_folders/modal', locals: { scan_folder: @scan_folder, files: @files }
+      end
+      format.json { render json: { title: @scan_folder.title, author: @scan_folder.author } }
+    end
   end
 
   def new; end
@@ -76,7 +82,8 @@ class ScanFoldersController < ApplicationController
 
   def update
     @scan_folder.update!(params.permit(:title, :author, :comment))
-    render json: { ok: true, message: I18n.t('scans.saved') }
+    render json: { ok: true, message: I18n.t('scans.saved'),
+                   display_name: helpers.scan_folder_label(@scan_folder) }
   end
 
   def destroy
@@ -103,6 +110,7 @@ class ScanFoldersController < ApplicationController
     task = CreateTaskFromScanFolder.call(@scan_folder, user: current_user, title: params[:title],
                                                        author: params[:author])
     flash[:notice] = I18n.t('scans.task_created')
+    flash[:reminder] = I18n.t('scans.task_metadata_reminder')
     redirect_to task_path(task)
   rescue CreateTaskFromScanFolder::Error, ActiveRecord::RecordInvalid => e
     flash[:error] = e.message

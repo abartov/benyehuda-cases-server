@@ -268,6 +268,7 @@ he:
     pdf: PDF
     split_pdf: פיצול לתמונות לפי עמודים
     splitting_pdf: מפצל...
+    loading_folder: טוען את התיקייה...
     split_pdf_done:
       one: נוצרה תמונה אחת
       other: "נוצרו %{count} תמונות"
@@ -289,6 +290,7 @@ he:
     create_task_title: יצירת משימה מסריקות
     title_author_required: חובה למלא כותרת ומחבר
     task_created: המשימה נוצרה
+    task_metadata_reminder: "לא לשכוח לעדכן שדות סוגה, מיזם, ניקוד, וכו'!"
     folder_created: התיקייה הועלתה
     name_taken: שם התיקייה כבר קיים
     name_required: יש לציין שם תיקייה
