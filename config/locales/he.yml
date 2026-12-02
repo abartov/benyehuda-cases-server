@@ -17,7 +17,7 @@ he:
         start_displaying_at: הצג מתאריך
       task:
         assignee: מופקד
-        editor: עורך
+        editor: עורך/ת
         full_nikkud: ניקוד מלא
         hours: משך העבודה, בשעות
         kind_id:
@@ -34,7 +34,7 @@ he:
           פרסים: פרסים
           רשות_פרסום: רשות פרסום
         name: שם
-        request_new_task: בקשת משימה נוספת
+        request_new_task: צור בקשה למשימה נוספת
       team:
         created_at: נוצר ב
         description: תיאור
@@ -68,7 +68,7 @@ he:
       messages:
         accepted: must be accepted
         blank: אינו יכול להיות ריק
-        confirmation: הסיסמה לא תואמת בשני השדות
+        confirmation: הסיסמה לא זהה בשני השדות
         empty: אינו יכול להיות ריק
         equal_to: must be equal to %{count}
         even: must be even
@@ -106,7 +106,7 @@ he:
         all_tasks: כל המשימות
         no_tasks_found: לא נמצאו משימות
       new:
-        save_and_new: שמירה ויצירת חדש
+        save_and_new: שמור וצור חדש
       search:
         invert_state: הכל חוץ מ-
         length: אורך
@@ -168,28 +168,28 @@ he:
   assignments:
     edit:
       back_to_task: חזרה לדף המשימה
-      change_assignments: שינוי הקצאה
+      change_assignments: שנה הקצאה
     task_has_been_reassigned: הקצאת המשימה שונתה
   astrails:
     auth:
       mailer:
         activation_confirmation:
           your_account_has_been_activated: חשבונך הופעל.
-        activation_confirmation_subject: ברוך בואך אל מערכת ניהול המשימות של פרויקט בן-יהודה.
+        activation_confirmation_subject: ברוך בואך אל %{domain}
         activation_instructions:
           to_activate_your_account_please_click_on_the_url_below: 'על מנת להפעיל את חשבונך באתר %{domain} יש ללחוץ על הקישורית להלן:'
-        activation_instructions_subject: 'מערכת ניהול המשימות של פרויקט בן-יהודה: הנחיות להפעלת חשבון משתמש'
+        activation_instructions_subject: "%{domain}: הנחיות להפעלת חשבון משתמש"
         hello: שלום %{user_name}
         if_the_above_url_does_not_work_try_copying_and_pasting_it_into_your: אם הקישורית לעיל לא פועלת, נסו להעתיקה ולהדביקה לשורת הכתובת בדפדפן.
         if_you_continue_to_have_problems_please_feel_free_to_contact_us: אם הבעייה טרם תוקנה, אנא צרו קשר איתנו.
         password_reset_confirmation:
           you_successfully_changed_your_password: הסיסמה שונתה בהצלחה.
-        password_reset_confirmation_subject: 'מערכת ניהול המשימות של פרויקט בן-יהודה: הודעה על איפוס סיסמה'
+        password_reset_confirmation_subject: "%{domain}: הודעה על איפוס סיסמה"
         password_reset_instructions:
           text: |-
             התקבלה בקשה לאפס את הסיסמה בחשבונך.  אם הבקשה לא הגיעה ממך, עליך פשוט להתעלם מדואל זה והכל יישאר תקף.
             אם כן ביקשת לשנות את סיסמתך, יש ללחוץ על הקישורית להלן:
-        password_reset_instructions_subject: 'מערכת ניהול המשימות של פרויקט בן-יהודה: הנחיות לאיפוס סיסמה'
+        password_reset_instructions_subject: "%{domain}: הנחיות לאיפוס סיסמה"
         team: "%{domain} צוות"
         this_email_was_generated_automatically_please_do_not_reply_to_it: דואל זה נשלח אוטומטית.  נא לא להשיב ישירות, אלא דרך המערכת המקוונת.
         you_can_login_into_your_account_at: באפשרותך להיכנס לחשבונך בכתובת %{login_url}
@@ -225,7 +225,7 @@ he:
   back: חזרה
   comments:
     comment:
-      by_ago: "פורסם ע\"י %{name} לפני %{time}\r\n"
+      by_ago: פורסם ע"י %{name} לפני %{time}
     index:
       add_comment: הוספת הערה
     new:
@@ -235,18 +235,18 @@ he:
     activate_account: הפעל משתמש
     ago: לפני %{time}
     all: הכל
-    assign: הקצאה
+    assign: הקצה
     assignee: מופקד
     back_to_dashboard: חזרה למשימות שלי
     cancel: ביטול
-    change: עריכה
-    change_password: בחירת סיסמה חדשה
+    change: ערוך
+    change_password: החלף סיסמה
     comments: הערות
-    confirm: אישור
+    confirm: אשר
     creater: נוצר על-ידי
     difficulty: רמת קושי
     edit: עריכה
-    editor: עורך
+    editor: עורך/ת
     editor_eyes_only: לעורך בלבד
     email: דואל
     'false': לא
@@ -258,10 +258,10 @@ he:
     last_updated: עודכן לאחרונה
     login: התחברות
     login_2: כניסה למערכת
-    message: ההערה תישמר בדף המשימה ותישלח באופן אוטומטי לעורך.
+    message: הודעה
     name: שם
-    new: יצירת חדש
-    new_task: יצירת משימה חדשה
+    new: צור חדש
+    new_task: משימה חדשה
     no_tasks_found: לא נמצאו משימות
     only_participant_can_see_this_page: רק משתתפים במשימה יכולים לצפות בדף זה
     only_the_owner_can_see_this_page: רק המופקד יכול לצפות בדף זה
@@ -286,15 +286,15 @@ he:
     you_must_be_a_volunteer: עליך להיות מוגדר כמתנדב כדי לגשת לדף זה
     you_must_be_an_admin: עליך להיות מנהל כדי לגשת לדף זה
     you_must_be_an_admin_or_editor: דרושה הרשאת עורך או מנהל לגשת לדף זה
-    you_must_be_logged_in: עליך להיות עורך כדי לגשת לדף זה
-    you_must_be_logged_out: יש להתנתק מהמערכת כדי לגשת לדף זה.
+    you_must_be_logged_in: עליך להיות מחובר כדי לגשת לדף זה
+    you_must_be_logged_out: עליך להיות מנותק מהמערכת כדי לגשת לדף זה
   dashboards:
-    assign_a_task: הקצאת משימה...
+    assign_a_task: הקצה משימה...
     editor_dashboard:
       my_editing_tasks: משימות העריכה שלי
     index:
       my_tasks: המשימות שלי
-      request_a_task: בקשת משימה נוספת
+      request_a_task: בקש משימה נוספת
       volunteers_waiting_for_tasks: מתנדבים ממתינים למשימות
     pending_volunter_requests:
       one: יש בקשת התנדבות %{count} ממתינה
@@ -302,7 +302,7 @@ he:
     unassigned_tasks: משימות שלא הוקצו (%{count})
     waiting_volunteers:
       assign_a_task: הקצאת משימה
-      cancel_request: ביטול בקשת משימה
+      cancel_request: בטל בקשת משימה
       waits_for: ממתין זה
   date:
     abbr_day_names:
@@ -398,22 +398,22 @@ he:
       month: חודש
       second: שניות
       year: שנה
-  delete: מחיקה
+  delete: מחק
   documents:
     crop_and_download: חיתוך והורדה
     crop_image: חיתוך תמונה
     destroy:
       document_deleted: המסמך נמחק
     document:
-      remove: הסרה
+      remove: הסר
       uploaded_by_ago: הועלה על-ידי %{user} לפני %{time}
     download_cropped_image: הורד תמונה חתוכה
     new:
-      attach_new_document: צירוף קובץ
+      attach_new_document: צרף קובץ
       file: קובץ
       upload: העלה קובץ
   download_pdf_failed: יצירת קובץ ה-PDF נכשלה. נסו שוב, ואם הבעיה נמשכת פנו למנהלי המערכת.
-  edit: עריכה
+  edit: ערוך
   email_frequency:
     hint: הודעות דואל תפעוליות (אימות חשבון, איפוס סיסמה) נשלחות תמיד, ואינן מושפעות מהגדרה זו.
     label: תדירות הודעות הדואל
@@ -521,7 +521,7 @@ he:
 
         אנו מזמינים אותך לעיין ביצירות החדשות כאן: http://benyehuda.org
     volnteer_welcome:
-      hello_welcome_to_ben_yehuda_project_instructions_todo_team: "שלום, %{user_name},\r\n\r\nברוכים הבאים לפרויקט בן-יהודה!\r\n\r\nלהלן הסבר כיצד להשתמש במערכת ניהול המשימות של הפרויקט. נסו את המערכת בעצמכם ופנו אלינו בכל שאלה. \r\n\r\n1 - עכשיו משקבעתם סיסמה, לחצו על הלשונית *המשימות שלי*, ושם על *בקשה להתנדב*.  מלאו את העדפותיכם האישיות (סוגות מועדפות, יוצרים מועדפים, עם ניקוד או בלי, ידע של שפות זרות, יודעים כתב רש\"י או לא וכו'). לאחר מכן המתינו עד שתקבלו דואל הפעלה מהמערכת. לאחר שליחת בקשת ההתנדבות, אחד מעורכי הפרויקט יאשר את בקשתכם ותוקצה לכם משימה ראשונה. במידת האפשר, תהא זו משימה שתתאים להעדפות ההקלדה שציינתם בתיבה המתאימה בעת שליחת הבקשה להתנדבות.\r\n\r\n2 - לאחר הקצאת המשימה תקבלו הודעה על כך לדואל איתו נרשמתם למערכת. בתוך הדואל תופיע קישורית לדף המשימה עצמו בתוך מערכת ניהול המשימות.\r\nהקישורית תראה כך: http://tasks.benyehuda.org/tasks/11111, אם כי המספר בקצה יהיה שונה. לחצו על הקישורית ודף המשימה יפתח בדפדפן שלכם.\r\n\r\n3 - דף משימה בנוי כך שבראשו יופיע שם המשימה ופרטי היצירה כולה. מתחתם, יופיעו פרטי עורך המשימה, אליו ניתן לפנות בשאלות ע\"י הוספת הערה בדף המשימה עצמו.  כמו כן, מצויין מצב המשימה, שבאותו הזמן יהיה \"מוקצה\". תחת פרטי המשימה ומצבה, יופיעו קבצי הסריקה. כפי שתראו, הסריקות בד\"כ ממוספרות במספרים עוקבים, או מופיעות כקובץ PDF יחיד. שימו לב גם להנחיות מיוחדות למשימה או להערות מיוחדות שהשאירו העורכים מבעוד מועד. כל ההערות הקשורות למשימה נמצאות תמיד מתחת לקבצים הסרוקים. \r\n\r\n4 - על מנת להקליד בצורה נכונה עבור הפרויקט, אנא קראו בעיון את הנחיות ההקלדה בכתובת: http://benyehuda.org/h_typing.html והקלידו בהתאם לתוך מסמך אחד. בתחתית דף הנחיות ההקלדה תוכלו למצוא הנחיות כיצד להקליד ישירות מתוך הדפים הסרוקים וכן הנחיות על הקלדת ניקוד. \r\n\r\n5 - בסיום ההקלדה, במקום לשלוח אלינו את הקובץ המוקלד בדואל, היכנסו שוב למערכת המשימות, ובדף המשימה הספציפי (המערכת מאפשרת עבודה על יותר ממשימה אחת במקביל), לחצו על הכפתור select files כדי לנווט אל הקובץ המוקלד במחשב שלכם (כמו צירוף קובץ לדואל).\r\n\r\n6 - לאחר צירוף הקובץ והעלאתו (תראו תצוגת התקדמות של העלאת הקובץ. אם זה ייקח יותר מכמה שניות, יש להמתין עד סוף ההעלאה, עד אשר הקובץ נראה בתחתית הסריקות), לחצו על הכפתור \"סיום\" ואז *שוב* על \"סיום\", על מנת לסמן לנו שסיימתם את הקלדת המשימה.\r\n\r\nתנו דעתכם - לא מספיק לצרף את הקובץ; יש ללחוץ גם על סיום על מנת שנדע שמשימה הושלמה. תוכלו לדעת שהתקבלה הודעה במערכת הפרויקט כיוון שמצב המשימה יהפוך מ\"מוקצה\" ל\"ממתין לאישור עורך\".\r\n\r\n7 - עורכי המשימה מקבלים הודעה מן המערכת בשני מקרים - הראשון, כאשר מצב המשימה משתנה (כמו שקורה כשלוחצים על \"סיום\"). המקרה השני הוא כאשר נוספת הערה בדף המשימה. לכן, במקרה של סריקה חסרה, בעיה אחרת או כל שאלה העולה בזמן העבודה על המשימה, אנא הוסיפו הערה בדף המשימה למטה (ולא ע\"י השבה לדואל האוטומטי המגיע מהמערכת) -- כך יש תיעוד, כל העורכים רואים ויכולים לעזור, וחשוב לא פחות - זמני התגובה שלנו מהירים יותר. \r\n\r\n8 - בכל שלב, תוכלו להיכנס ללשונית \"דף אישי\". כאן תוכלו לשנות את העדפות ההקלדה שלכם אם תחפצו בכך וגם לראות את היסטוריית המשימות המלאה שלכם. \r\n\r\n\r\n9 - לסיום, שימוש במערכת עוזר לנו מאוד לשפר את זמני התגובה שלנו ולנהל את כמות המשימות הגדולה בלי טעויות. זאת על אף שמנשק המשתמש של המערכת עדיין בשלבי התהוות ועלולים להיות בו שינויים מפעם לפעם. אנו נוהגים להודיע הודעות למתנדבי הפרויקט בעזרת הודעה המופיעה בכניסה למערכת, כך שכדאי לבדוק את תוכנה בכל פעם שנכנסים אליה.\r\n\r\n\r\nבברכה, צוות פרויקט בן-יהודה. "
+      hello_welcome_to_ben_yehuda_project_instructions_todo_team: "שלום, %{user_name},\n\nברוכים הבאים לפרויקט בן-יהודה!\n\nמערכת ניהול המשימות שלנו עודנה בהרצה, וטרם חיברנו תיעוד מלא למסכים השונים.\n\nלהלן הסבר קצר.  נסו את המערכת בעצמכם, ופנו אלינו בכל שאלה בדואל.\n\nעכשיו משקבעתם סיסמה, לחצו על הלשונית *מרכז הפעילות*, ושם על *בקשה להתנדב*.  לאחר מכן המתינו עד שתקבלו דואל הפעלה, ואז גם תוקצה לכם משימה.  במידת האפשר, תהא זו משימה שתתאים להעדפות ההקלדה שהבעתם בתיבה המתאימה בעת שליחת הבקשה להתנדבות.\n\nלאחר קבלת המשימה, תראו שהסריקות מצורפות לדף המשימה עצמו (ולא בממשק שמולו עבדו מתנדבינו עד כה), אבל העקרון אותו עקרון (סריקות ממוספרות עוקבות).\n\nהכי חשוב: בסיום ההקלדה, במקום לשלוח את הקובץ המוקלד בדואל, היכנסו שוב למערכת המשימות -- כזכור, הכתובת היא תמיד http://tasks.benyehuda.org -- ובדף המשימה הספציפי (המערכת מאפשרת עבודה על יותר ממשימה אחת במקביל), לחצו על הכפתור SELECT FILES כדי לנווט אל הקובץ המוקלד במחשב שלכם (כמו צירוף קובץ לדואל).  לאחר צירוף הקובץ והעלאתו (תראי תצוגת התקדמות של העלאת הקובץ, אם זה ייקח יותר משניה), יש ללחוץ על הלחצן (הלא-בולט, כרגע) *סיום* כדי לסמן לנו שסיימתם את הקלדת המשימה.\n\nבמקרה של סריקה חסרה או בעיה אחרת, אפשר במקום סיום ללחוץ על *דרושה עזרת עורך*. \n\nבכל עת ניתן להוסיף הערות או שאלות על גבי דף המשימה.\n\nכאמור, מנשק המשתמש של המערכת עדיין לא עוצב כיאות, והמראה מעט מבלבל ולא-ידידותי.  אף על פי כן, שימוש במערכת יעזור מאוד לשפר את זמני התגובה, ולנהל את כמות המשימות הגדולה בלי טעויות.  ממשק ידידותי ומודרני יגיע בחודשים הקרובים.\n\nבברכה, צוות %{domain}"
     volunteer_returned_from_break: Volunteer %{volunteer_name} has returned from break
   notification_digest:
     footer_anonymous: 'להרשמה לאתר ולבחירת תדירות הודעות הדואל: %{url}'
@@ -584,7 +584,7 @@ he:
     new:
       send_password_reset_instructions: שלח הנחיות לאיפוס סיסמה
     no_user_was_found_with_that_email_address: אין משתמש עם כתובת דואל זו
-    please_log_out_to_activate_new_account: יש להתנתק מהמערכת כדי להפעיל חשבון חדש.
+    please_log_out_to_activate_new_account: נא התנתק מהמערכת כדי להפעיל חשבון חדש
   perform_add: הוסף!
   properties:
     edit:
@@ -769,8 +769,8 @@ he:
     approve: אישור
     create_other_task: יצירת משימה נגזרת
     finish: סיום
-    mark_as_completed: סימון כמוכן
-    mark_as_finished_partly: סימון כמוכן חלקית
+    mark_as_completed: סמן כמוכן
+    mark_as_finished_partly: סמן כמוכן חלקית
     mark_for_technical_editing: לעריכה טכנית
     need_editor_s_help: דרושה עזרת עורך
     reject: דחיה
@@ -789,16 +789,16 @@ he:
     another_task_created: נוצרה משימה נגזרת
     approved_by_editor: אושר על-ידי עורך
     assigned_work_in_progress: מוקצה
-    editors_help_required: ממתינה להשלמות
+    editors_help_required: ממתין לעזרת עורך
     partialy_ready: מוכן חלקית
-    ready_to_publish: עלה לאתר
+    ready_to_publish: מוכן לפרסום
     rejected_by_editor: נדחה על-ידי העורך
     technical_editing: ממתינה לעריכה טכנית
     unassigned: לא מוקצה
     waits_for_editor_s_approvement: ממתינה לאישור עורך
   tasks:
     abandon:
-      abandon: ויתור על משימה
+      abandon: ותר על משימה
       abandoning_reason: סיבה לויתור
     attached_documents: קבצי המשימה
     complete_also_updated_parents: 'המשימה הועברה למצב ''עלתה לאתר'', וכך גם משימות האב הבאום: %{parent_names}'
@@ -817,8 +817,8 @@ he:
     description:
       assignee: 'מופקד:'
       chained_tasks: משימות מקושרות
-      change_assignments: שינוי הקצאה
-      editor: 'עורך:'
+      change_assignments: שנה הקצאה
+      editor: 'עורך/ת:'
       nikud: ניקוד
       original_language: שפת מקור
       parent_task: משימת אב
@@ -837,11 +837,11 @@ he:
     edit:
       did_you_forget_to_upload_documents: האם שכחת לצרף קובץ?
     editor_events:
-      create_new_task_based_on_this_one: יצירת משימה חדשה על בסיס זו
+      create_new_task_based_on_this_one: צור משימה חדשה על בסיס זו
       make_comments_editor_only: הפוך כל ההערות להערות עורך
     email_subject: 'Re: BenYehuda task: #%{task}'
     finish:
-      also_request_a_new_task: בקשת משימה נוספת
+      also_request_a_new_task: צור בקשה למשימה נוספת
       finish: סיום
       task_finishing_comments: הערות בהשלמת המשימה
       text: בשדה להלן מופיע אומדן של שעות שנדרשו להשלמת המשימה, שמחושב על פי כמות הקבצים במשימה. אנו נדרשים לאסוף את האומדנים הללו לצורך דיווח לרשם העמותות על היקף הפעילות הממוצע שלנו. באפשרותך להשאיר את האומדן על כנו, או להחליפו במספר (שלם) מדויק יותר אם יש בידיך.
@@ -861,9 +861,9 @@ he:
     modal:
       search_by_name: חיפוש לפי שם משימה
     new_chain_task:
-      create: יצירת חדש
+      create: צור חדש
     new_document:
-      attach_new_document: צירוף קובץ
+      attach_new_document: צרף קובץ
     please_wait: נא להמתין...
     recipient: נמען
     reject:
@@ -939,28 +939,28 @@ he:
   total: 'סך הכל: %{count}'
   user_role:
     admin: מנהל
-    editor: עורך
+    editor: עורך/ת
     volunteer: מתנדב
   user_sessions:
     create:
-      your_account_has_been_disabled_please_contact_support: "שלום רב, \r\n\r\nחשבונך הוקפא. \r\n\r\nלצורך הפעלתו מחדש, יש לפנות אל עורכי הפרויקט בכתובת - editor@benyehuda.org.\r\n\r\nבברכה, \r\nצוות פרויקט בן-יהודה. "
+      your_account_has_been_disabled_please_contact_support: חשבונך הושעה; אפשר לפנות אל דף התמיכה.
     new:
       forgot_password: שכחתי את הסיסמה
       remember_me: זכור אותי
   users:
     activation_email:
-      resend: שלחה בשנית
-      send_activation_email: שליחת דואל הפעלה
+      resend: שלח שוב
+      send_activation_email: שלח דואל הפעלה
     activation_instructions_sent: Activation instructions sent to %{email}.
     cancelled_task_request: Cancelled additional task request for user %{name}
     create:
-      your_account_has_been_created_please_check_your_e_mail_for_your: חשבונך נוצר בהצלחה.  יש לבדוק את תיבת הדואל שלך, אליה נשלחו הנחיות הפעלת החשבון.
+      your_account_has_been_created_please_check_your_e_mail_for_your: חשבונך נוצר בהצלחה.  נא לבדוק את תיבת הדואל שלך, אליה נשלחו הנחיות הפעלת החשבון.
     destroy:
       user_disabled: החשבון הוקפא
       user_enabled: המשתמש הופעל
       you_cannot_remove_your_own_account: אינך יכול למחוק את חשבונך שלך
     edit:
-      change_password: בחירת סיסמה חדשה
+      change_password: החלף סיסמה
       edit_profile: עריכת דף אישי
       update: עדכן
     editor_form:
@@ -1005,7 +1005,7 @@ he:
     send_activation_email_to_are_you_sure: עומד לשלוח דואל הפעלה ל-%{user}.  להמשיך?
     show:
       become_volunteer: בקשה להתנדב
-      change_my_password: החלפת סיסמה
+      change_my_password: החלף סיסמה
       edit_my_profile: עריכת דף אישי
       reset_password: איפוס סיסמה למשתמש
     take_a_break: יציאה להפסקה
@@ -1014,7 +1014,7 @@ he:
     task_request:
       task_requested_ago: התבקשה משימה לפני %{time}
     user:
-      disable: הקפאה
+      disable: כבה
       enable: הפעל
     user_settings: הגדרות משתמש
     volunteer_form:
@@ -1028,7 +1028,7 @@ he:
     index:
       when: מתי
     new:
-      state_your_preferred_material_author_genre_etc_and_make_any_other: "יש לציין את העדפות ההתנדבות: יוצרים מועדפים, סוגות (ז'אנרים), תקופות מועדפות, הקלדה עם ניקוד \\ ניקוד חלקי \\ ללא ניקוד, ידיעת כתב רש\"י, ידיעת שפות זרות. \r\nכמו כן, נשמח מאוד להכיר אותך מעט, לדעת על הסיבה להתנדבות וכל פרט אישי אחר שברצונך לחלוק עם עורכי הפרויקט (המידע נשמר חסוי במערכת הפרויקט): "
+      state_your_preferred_material_author_genre_etc_and_make_any_other: 'כאן אפשר לציין העדפות: יוצרים מועדפים, סוגות (ז''אנרים) או תקופות מועדפות, רמת קושי, נושא, וכו''.  אפשר גם לספר קצת על עצמך, או על הסיבה להתנדבות, או להעיר הערות כלליות. '
     preferences: העדפות
     show:
       back_to_volunteer_requestes: חזרה לרשימת המבקשים להתנדב
