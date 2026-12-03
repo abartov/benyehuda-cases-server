@@ -54,7 +54,10 @@ module UserHelper
       res << t('common.when_a_comment_added_to_my_task') if user.notify_on_comments?
       res << t('common.when_my_task_status_changed') if user.notify_on_status?
       res << t('notifications.none') if res.blank?
-      res << I18n.t("email_frequency.options.#{user.email_frequency}")
+      frequency = user.email_frequency
+      # An invalid value can be rendered after a failed update; only valid
+      # preferences have translation keys.
+      res << I18n.t("email_frequency.options.#{frequency}") if NotificationService::FREQUENCIES.include?(frequency)
     end.join(", ")
   end
 
