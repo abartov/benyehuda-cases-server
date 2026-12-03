@@ -1,8 +1,6 @@
 require "fast_gettext/translation_repository/db"
 
 module TabsHelper
-  I18n.locale = 'he'
-
   TABS = [
     {:name => :translations, :title => N_("Translations"), :path => "/translation_keys", :if => :is_admin?},
     {:name => :site_notices, :title => N_("Site Notice"), :path => "/site_notices", :if => :is_admin?},
