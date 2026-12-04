@@ -295,6 +295,22 @@ ActiveRecord::Schema.define(version: 2026_12_02_180000) do
     t.float "tasks_per_day"
   end
 
+  create_table "translation_keys", id: :integer, charset: "utf8mb3", force: :cascade do |t|
+    t.string "key", limit: 1024, null: false, collation: "utf8mb3_bin"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.index ["key"], name: "index_translation_keys_on_key", length: 255
+  end
+
+  create_table "translation_texts", id: :integer, charset: "utf8mb3", force: :cascade do |t|
+    t.text "text"
+    t.string "locale", limit: 16, collation: "utf8mb3_bin"
+    t.integer "translation_key_id", null: false
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.index ["translation_key_id", "locale"], name: "index_translation_texts_on_translation_key_id_and_locale", unique: true
+  end
+
   create_table "users", id: :integer, charset: "utf8mb3", force: :cascade do |t|
     t.string "name", limit: 48, collation: "utf8mb3_bin"
     t.string "email", limit: 100, null: false, collation: "utf8mb3_bin"
