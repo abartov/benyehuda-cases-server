@@ -1,4 +1,4 @@
-class RemoveGettextTranslations < ActiveRecord::Migration[6.1]
+class ConvertTaskStatesToI18nKeys < ActiveRecord::Migration[6.1]
   TASK_STATE_VALUES = {
     'unassigned' => 'task_state.unassigned',
     'assigned' => 'task_state.assigned_work_in_progress',
@@ -29,30 +29,9 @@ class RemoveGettextTranslations < ActiveRecord::Migration[6.1]
     TASK_STATE_VALUES.each do |name, value|
       execute "UPDATE task_states SET value = #{quote(value)} WHERE name = #{quote(name)}"
     end
-
-    drop_table :translation_texts
-    drop_table :translation_keys
   end
 
   def down
-    create_table :translation_keys, id: :integer, charset: 'utf8mb3' do |t|
-      t.string :key, limit: 1024, null: false, collation: 'utf8mb3_bin'
-      t.datetime :created_at
-      t.datetime :updated_at
-
-      t.index :key, length: 255
-    end
-
-    create_table :translation_texts, id: :integer, charset: 'utf8mb3' do |t|
-      t.text :text
-      t.string :locale, limit: 16, collation: 'utf8mb3_bin'
-      t.integer :translation_key_id, null: false
-      t.datetime :created_at
-      t.datetime :updated_at
-
-      t.index %i[translation_key_id locale], unique: true
-    end
-
     OLD_TASK_STATE_VALUES.each do |name, value|
       execute "UPDATE task_states SET value = #{quote(value)} WHERE name = #{quote(name)}"
     end
