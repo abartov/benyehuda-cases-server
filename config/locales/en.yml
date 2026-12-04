@@ -35,6 +35,16 @@ en:
           רשות_פרסום: Publication Permission
         name: Name
         request_new_task: Also request a new task
+      team:
+        created_at: נוצר ב
+        description: תיאור
+        email: דואל
+        name: שם
+        open: פתוח לכל?
+        status: סטטוס
+        targetdate: תאריך יעד
+        title: כותרת
+        updated_at: עודכן ב
       user:
         avatar: Avatar
         email: Email
@@ -92,6 +102,7 @@ en:
       comment: Comment
       document: Document
       task: Task
+  add: הוספה
   admin:
     tasks:
       changes:
@@ -116,8 +127,44 @@ en:
         manage: Manage Volunteer Kinds
         volunteers_count: Volunteers Count
   anniversary:
+    actions: פעולות
+    cancel: ביטול
+    default_message: שמנו לב שאת/ה מתנדב/ת אצלנו כבר %{years} שנים! זה נהדר!
+    dialog_title: שליחת ברכה לרגל שנות ההתנדבות
+    email: דואר אלקטרוני
+    email_closing: תודה על תרומתך החשובה לפרויקט בן־יהודה!
+    email_greeting: שלום %{name},
+    email_intro: "%{sender} שלח/ה לך ברכה לרגל %{years} שנות ההתנדבות שלך בפרויקט:"
+    email_signature: |-
+      בברכה,
+      צוות פרויקט בן־יהודה
+      %{domain}
+    email_subject:
+      one: שנה של התנדבות בפרויקט בן־יהודה!
+      other: "%{years} שנים של התנדבות בפרויקט בן־יהודה!"
+    greeting_error: אירעה שגיאה בשליחת הברכה
+    greeting_for: ברכה עבור
+    greeting_sent: הברכה נשלחה בהצלחה
     greeting_suppressed: This user has opted out of anniversary greeting emails
+    message: הודעה
+    name: שם
+    no_preferences: לא צוינו העדפות
+    no_recent_tasks: אין משימות אחרונות
+    personalize_hint: ניתן לערוך את ההודעה ולהוסיף מגע אישי
+    preferences: העדפות
+    recent_tasks: משימות אחרונות
+    section_title:
+      one: מתנדבים שחוגגים שנות התנדבות (%{count})
+      other: מתנדבים שחוגגים שנות התנדבות (%{count})
+    send: שלח
+    send_greeting: שלח ברכה
     suppress_greeting_label: Do not send me anniversary greeting emails
+    user_message: עברו כבר כ־%{years} שנים מאז שהצטרפת אלינו! אנחנו מאוד מעריכים את תרומתך המתמשכת!
+    volunteer_preferences: העדפות המתנדב
+    years: שנים
+    years_count:
+      one: שנה אחת
+      other: "%{count} שנים"
   are_you_sure: Are you sure?
   assignment_histories:
     assignment_history:
@@ -192,6 +239,7 @@ en:
       password_invalid: is not valid
     models:
       user_session: UserSession
+  back: חזרה
   comments:
     comment:
       by_ago: By %{name} %{time} ago
@@ -381,6 +429,7 @@ en:
       attach_new_document: Attach New Document
       file: File
       upload: Upload
+  download_pdf_failed: יצירת קובץ ה-PDF נכשלה. נסו שוב, ואם הבעיה נמשכת פנו למנהלי המערכת.
   edit: Edit
   email_frequency:
     hint: Transactional email (account activation, password reset) is always sent and is not affected by this setting.
@@ -417,6 +466,23 @@ en:
     users:
       update:
         notice: User updated
+  folder_tags:
+    cancel: ביטול
+    confirm_delete: למחוק את התגית? היא תוסר מכל התיקיות המתויגות בה.
+    created: התגית נוצרה
+    delete: מחיקה
+    deleted: התגית נמחקה
+    edit: עריכת תגית
+    edit_action: עריכה
+    folders_count: מספר תיקיות
+    name: שם התגית
+    new: תגית חדשה
+    none: אין תגיות
+    save: שמירה
+    title: ניהול תגיות תיקיות
+    updated: התגית עודכנה
+  footnotes_and_corrigenda: הערות או לוח תיקונים
+  front: שער ותוכן עניינים (אם ישנו)
   layouts:
     application:
       supported_by: Supported by
@@ -425,7 +491,10 @@ en:
       logout: logout
       register: register
       system_name: Ben-Yehuda Tasks System
+  loading: הנתונים נטענים...
+  maintext: גוף המשימה
   'no': 'No'
+  no_matches_found: לא נמצאו תוצאות
   notification:
     comment_added:
       text: "Hello,\n\nNew comment to the task '%{task_name}' added by %{user_name}:\n\n%{comment}\n\nThis email was generated automatically. Please do not reply to it. In order to reply, please add a new comment on the task page itself via this address - \n%{task_url}\n\nProject Ben-Yehuda Team."
@@ -524,6 +593,7 @@ en:
       send_password_reset_instructions: Send Password Reset Instructions
     no_user_was_found_with_that_email_address: No user was found with that email address
     please_log_out_to_activate_new_account: Please log out to activate new account
+  perform_add: הוסף!
   properties:
     edit:
       edit_project_property: Edit Project Property
@@ -543,10 +613,17 @@ en:
     do_notify:
       e_mails_sent_to_volunteers: E-mails sent to volunteers
       no_volunteers_to_notify: No volunteers to notify
+    few_tasks_left: דו"ח עוד קצת וגמרנו
     inactive_volunteers_report: Inactive Volunteers report
     index:
       volunteer_hours_report: Volunteer hours report
       volunteers_to_notify_report: Volunteers to Notify report
+    missing_metadata:
+      missing_genre: התעלם מחוסר סוגה
+      missing_images: התעלם מהגדרת תמונות
+      missing_independent: התעלם מהגדרת נפרדוּת
+      missing_team: התעלם מהיעדר צוות
+      search: חיפוש בתוך שם משימה
     new_volunteers_report: New Volunteers report
     stalled_tasks_report: Stalled Tasks report
     total_label: total
@@ -557,6 +634,95 @@ en:
       volunteers_to_notify: Volunteers to Notify
     volunteers_list: Volunteers list
   save: Save
+  scans:
+    all_statuses: כל הסטטוסים
+    already_converted: כבר נוצרה משימה מתיקייה זו
+    approve: אישור ליצירת משימה
+    author: מחבר
+    cancel: ביטול
+    choose_tags: בחירת תגיות קיימות
+    close: סגירה
+    comment: הערות
+    confirm_delete_file: למחוק את הקובץ לצמיתות מהאחסון?
+    confirm_delete_folder: למחוק את התיקייה? (התיקייה תוסתר, והקבצים יימחקו לצמיתות לאחר שנתיים)
+    create_task: צור משימה מסריקות אלה
+    create_task_anyway: בכל זאת צור משימה מסריקות אלה
+    create_task_submit: צור משימה!
+    create_task_title: יצירת משימה מסריקות
+    crop: חיתוך
+    crop_apply: החלת החיתוך
+    delete: מחיקה
+    delete_file: מחיקת הקובץ
+    duplicate_filenames: לא ניתן להעלות כמה קבצים עם אותו שם
+    expiration_year: שנת פקיעת זכויות יוצרים
+    file_count: מספר קבצים
+    files: קבצים
+    files_required: יש לבחור קבצים להעלאה
+    files_too_large: 'קובץ אחד או יותר גדולים מדי (הגבלה: 50 מ"ב לקובץ)'
+    filter: סינון
+    filter_expiration_year: שנת פקיעת זכויות
+    filter_name: חיפוש בשם תיקייה
+    filter_tags: תגיות (ניתן לבחור כמה)
+    folder_created: התיקייה הועלתה
+    folder_deleted: התיקייה נמחקה
+    folder_name: שם התיקייה
+    invalid_state: הפעולה אינה אפשרית במצב הנוכחי של התיקייה (ייתכן שהיא שונתה בינתיים)
+    manage: ניהול סריקות
+    name_required: יש לציין שם תיקייה
+    name_taken: שם התיקייה כבר קיים
+    new_tag: תגית חדשה (ניתן להפריד בפסיקים)
+    no_files: אין קבצים בתיקייה
+    no_folders: לא נמצאו תיקיות סריקות
+    not_a_scan: סוג קובץ לא נתמך
+    not_convertible: ניתן ליצור משימה רק מתיקייה מאושרת או דחויה
+    pdf: PDF
+    postpone: דחייה
+    postpone_title: דחיית תיקיית סריקות
+    rotate: סיבוב 90°
+    save: שמירה
+    saved: נשמר
+    size_units:
+      byte:
+        one: בייט
+        other: בתים
+      gb: ג"ב
+      kb: ק"ב
+      mb: מ"ב
+      tb: ט"ב
+    split_pdf: פיצול לתמונות לפי עמודים
+    split_pdf_busy: פיצול אחר לתיקייה זו עדיין מתבצע, נסו שוב בעוד מספר רגעים
+    split_pdf_done:
+      one: נוצרה תמונה אחת
+      other: נוצרו %{count} תמונות
+    split_pdf_exists: 'הקבצים הבאים כבר קיימים בתיקייה: %{files}'
+    split_pdf_failed: 'פיצול ה-PDF נכשל: %{error}'
+    splitting_pdf: מפצל...
+    status: סטטוס
+    statuses:
+      approved: מאושר
+      archived: בארכיון
+      complete: הושלם
+      deleted: נמחק
+      postponed: נדחה
+      raw: גולמי
+      uploading: בהעלאה
+    sync_done:
+      one: נסרקה תיקיית הקליטה; נוספה תיקייה אחת
+      other: נסרקה תיקיית הקליטה; נוספו %{count} תיקיות
+    sync_now: סרוק את תיקיית הקליטה עכשיו
+    tags: תגיות
+    tags_manage: ניהול תגיות
+    task_created: המשימה נוצרה
+    task_files_too_large: 'הקבצים הבאים גדולים מדי לצירוף למשימה (הגבלה: %{max} מ"ב): %{files}'
+    title: כותרת
+    title_author_required: חובה למלא כותרת ומחבר
+    total_folders: 'סך הכל: %{count} תיקיות'
+    total_size: גודל כולל
+    upload: העלאת סריקות
+    upload_title: העלאת תיקיית סריקות
+    uploaded_at: תאריך העלאה
+    year_of_death: שנת פטירה (תחשב את שנת הפקיעה אוטומטית)
+  show: תצוגה
   site_notice:
     active: Active
     all: All
@@ -577,6 +743,9 @@ en:
       new_site_notice: New Site Notice
     site_notice:
       remove: remove
+  start_ingestion: העלאה לאתר!
+  stats: במספרים
+  submit: שלח
   support:
     array:
       last_word_connector: ", and "
@@ -586,11 +755,14 @@ en:
       prompt: Please select
   tabs:
     dashboard: Dashboard
+    global_prefs: הגדרות
     object_prefs: Object Properties
     profile: Profile
+    reports: דו"חות
     scans: Scans
     site_notices: Site Notice
     tasks_admin: Tasks Admin
+    teams: צוותים
     translations: Translations
     users: Users
     volunteer_requests: Volunteer Requests
@@ -645,6 +817,9 @@ en:
       genre: Genre
       id: ID
       task_url: Task URL
+    date_sent: תאריך שליחה
+    days_ago: לפני כמה ימים
+    days_ago_value: לפני %{count} ימים
     description:
       assignee: 'Assignee:'
       chained_tasks: Chained tasks
@@ -660,6 +835,9 @@ en:
       status: Status
       status_and_allocation: Status and allocation
       task_kind: Task kind
+    do_not_assign: אין להקצות
+    do_not_assign_error: משימה זו מסומנת כ"אין להקצות" ולא ניתן להציב אליה מתנדב
+    do_not_publish: לא להעלאה!
     documents:
       download_as_single_pdf: Download as single PDF
     edit:
@@ -674,17 +852,26 @@ en:
       task_finishing_comments: Task Finishing Comments
       text: Below is an estimated calculation of hours it was likely to spend on this task, based on its number of files.  We have to collect this for our reporting to our grantmakers.  Please correct the estimate if you have a better estimate, or kept track yourself.
     first_task_of_new_volunteer: First task of new volunteer
+    form:
+      do_not_assign: אין להקצות
+      do_not_publish: לא להעלאה לאתר
+      manage_teams: ניהול צוותים
+      teams: צוותים
     given_permission: Given permission
     help_required: Help required
     hours_spent: Hours spent
+    idle_reminders_sent: תזכורות שנשלחו על משימה לא פעילה
     index:
       progress: Progress
       unassigned_tasks: Unassigned Tasks
+    modal:
+      search_by_name: חיפוש לפי שם משימה
     new_chain_task:
       create: Create
     new_document:
       attach_new_document: Attach new document
     please_wait: Please wait...
+    recipient: נמען
     reject:
       reject: Reject
       rejection_reason: Rejection Reason
@@ -703,6 +890,50 @@ en:
     update:
       task_updated: Task updated
     very_old_task: Very old task
+  team: צוות
+  team_mass_message: הודעה לחברי צוות %{team} בפרויקט בן־יהודה
+  teams:
+    choose_team: בחירת צוות
+    edit:
+      title: עריכת צוות
+    form:
+      description: תיאור
+      name: שם
+      open: פתוח לכל?
+      targetdate: תאריך יעד
+      tasks: משימות
+    index:
+      actions: פעולות
+      new: צור צוות חדש
+      number_of_tasks: מספר משימות
+      number_of_tasks_approved: מאושרות
+      number_of_tasks_assigned: מוקצות
+      number_of_users: מספר מתנדבים
+      progress: התקדמות
+      target_date: תאריך יעד
+      team_leads: מנהלי צוות
+      title: צוותים
+    join: הצטרפות לצוות
+    leave: פרישה מהצוות
+    mass_message_sent: ההודעה נשלחה לכל חברי הצוות
+    memberships:
+      join: אני רוצה להצטרף!
+      leave: אני רוצה לפרוש מהצוות
+      since: מזה %{since}
+      team_leads: מנהלי צוות
+      users: מתנדבים
+    new:
+      submit: שמור
+      target_date: תאריך יעד
+      team_leads: מנהלי צוות
+      title: צוות חדש
+    none: אין שיוך לצוות
+    show:
+      completed_count: הצוות השלים %{count} משימות
+      including_you: כולל אותך :)
+      mass_message: שליחת הודעה לכל חברי הצוות
+      members_count: הצוות מונה %{count} מתנדבים
+      tasks_count: הצוות עובד על %{count} משימות
   time:
     am: am
     formats:
@@ -710,6 +941,8 @@ en:
       long: "%B %d, %Y %H:%M"
       short: "%d %b %H:%M"
     pm: pm
+  to_all_teams: לרשימת כל הצוותים
+  total: 'סך הכל: %{count}'
   user_role:
     admin: Admin
     editor: Editor
@@ -794,6 +1027,7 @@ en:
       volunteer_settings: Volunteer Settings
   volunteer_kinds:
     existing_volunteers: There are existing volunteers of the %{name} kind. Please remove them first in order to delete this kind.
+  volunteer_prefs: העדפות התנדבות
   volunteer_requests:
     create:
       thank_you_your_request_has_been_posted: Thank you, your request has been posted.
