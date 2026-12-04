@@ -667,6 +667,7 @@ en:
     folder_deleted: התיקייה נמחקה
     folder_name: שם התיקייה
     invalid_state: הפעולה אינה אפשרית במצב הנוכחי של התיקייה (ייתכן שהיא שונתה בינתיים)
+    loading_folder: טוען את התיקייה...
     manage: ניהול סריקות
     name_required: יש לציין שם תיקייה
     name_taken: שם התיקייה כבר קיים
@@ -714,6 +715,7 @@ en:
     tags_manage: ניהול תגיות
     task_created: המשימה נוצרה
     task_files_too_large: 'הקבצים הבאים גדולים מדי לצירוף למשימה (הגבלה: %{max} מ"ב): %{files}'
+    task_metadata_reminder: "לא לשכוח לעדכן שדות סוגה, מיזם, ניקוד, וכו'!"
     title: כותרת
     title_author_required: חובה למלא כותרת ומחבר
     total_folders: 'סך הכל: %{count} תיקיות'
