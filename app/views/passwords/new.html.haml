@@ -1,7 +1,7 @@
-= set_tab :profile, _("Change Password")
+= set_tab :profile, t('common.change_password')
 
 = semantic_form_for(@user ||= User.new, :url => passwords_path) do |f|
-  != f.input :email, :label => _("Email")
-  != f.submit _("Send Password Reset Instructions")
+  != f.input :email, :label => t('common.email')
+  != f.submit t('passwords.new.send_password_reset_instructions')
 
-!= link_to _("login"), login_path, :class => "login"
+!= link_to t('common.log_in'), login_path, :class => "login"

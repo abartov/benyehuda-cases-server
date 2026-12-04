@@ -21,26 +21,26 @@
             %a.link1.edit{ :href => task_requests_path, "data-method" => :post, "data-remote" => :true }
               %span
                 %em
-                  != _("Request a Task")
+                  != t('dashboards.index.request_a_task')
           - else
             %span
               != render(:partial => "users/task_request")
     - when_editor do
       %li
-        =link_to((_("Unassigned tasks (%{count})") % {:count => Task.unassigned.count}), tasks_path)
+        =link_to((t('dashboards.unassigned_tasks') % {:count => Task.unassigned.count}), tasks_path)
     - when_admin do
       %li
         %a.link1{ :href => new_admin_task_path }
           %span
             %em
-              =_("New Task")
+              =t('common.new_task')
 
 - when_admin do
   .block
     .head
       .l
         .c
-          %h2= _("Volunteers waiting for tasks")+" (#{@waiting_volunteers.nil? ? "0" : @waiting_volunteers.length.to_s})"
+          %h2= t('dashboards.index.volunteers_waiting_for_tasks')+" (#{@waiting_volunteers.nil? ? "0" : @waiting_volunteers.length.to_s})"
     .container
       .t
         %span.l
@@ -76,7 +76,7 @@
       }
 
 
-!= render(:partial => "tasks/index", :locals => {:tasks => collection, :title => _("My Tasks"), :editing => false})
+!= render(:partial => "tasks/index", :locals => {:tasks => collection, :title => t('dashboards.index.my_tasks'), :editing => false})
 
 - when_editor do
   != render(:partial => "editor_dashboard")

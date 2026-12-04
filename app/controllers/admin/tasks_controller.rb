@@ -30,7 +30,7 @@ class Admin::TasksController < InheritedResources::Base
       success.html do
         # Create TaskTeam record if a team was selected during task creation
         TaskTeam.find_or_create_by(task_id: @task.id, team_id: add_team_id) if add_team_id.present?
-        redirect_to params[:commit] == _('Save and New') ? new_admin_task_path : task_path(@task)
+        redirect_to params[:commit] == t('admin.tasks.new.save_and_new') ? new_admin_task_path : task_path(@task)
       end
     end
   end
@@ -224,8 +224,8 @@ class Admin::TasksController < InheritedResources::Base
     tasks = all_filtered_tasks
     # quote every field, so that separators in the data (e.g. ";", which Excel uses in some locales) cannot split a cell
     csv = CSV.generate(force_quotes: true) do |rows|
-      rows << [I18n.t('tasks.csv.id'), _('Creater'), _('Last Updated'), _('Name'), I18n.t('tasks.csv.task_url'),
-               I18n.t('tasks.csv.genre'), _('Kind'), _('Editor'), _('Assignee'), _('State'), _('Files')]
+      rows << [I18n.t('tasks.csv.id'), t('common.creater'), t('common.last_updated'), t('common.name'), I18n.t('tasks.csv.task_url'),
+               I18n.t('tasks.csv.genre'), t('common.kind'), t('common.editor'), t('common.assignee'), t('common.state'), t('common.files')]
       tasks.each do |task|
         rows << [task.id, task.creator.try(:name), task.updated_at.to_s(:db), task.name, task_url(task), task.try(:genre),
                  task.kind.try(:name), task.editor.try(:name), task.assignee.try(:name), Task.textify_state(task.state),
@@ -235,7 +235,7 @@ class Admin::TasksController < InheritedResources::Base
     # BOM so Excel detects UTF-8 (Hebrew)
     send_data "\uFEFF#{csv}", type: 'text/csv; charset=utf-8', filename: "tasks_#{Time.zone.today.iso8601}.csv"
   rescue Riddle::ConnectionError
-    flash[:error] = _('Search is not available at this moment, please try again later')
+    flash[:error] = t('common.search_is_not_available_at_this_moment_please_try_again_later')
     redirect_to '/'
   end
 

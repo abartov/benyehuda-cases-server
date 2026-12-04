@@ -1,7 +1,3 @@
-<%=raw _("Hello %{user_name},
-
-A task you have worked on has now been uploaded to the site!
-
-Go take a look at http://benyehuda.org") % {:user_name => @user.name}
+<%=raw t('notification.tasks_added_to_site.text') % {:user_name => @user.name}
 %>
  

@@ -1,8 +1,8 @@
-%h1= _("Recent Changes")
+%h1= t('common.recent_changes')
 %table
   %tr
-    %th= _('Task title')
-    %th= _('Changes')
+    %th= t('common.task_title')
+    %th= t('admin.tasks.changes.changes')
   - @ordered_changes.each do |chg|
     - task_id = chg
     - changes = @changes[chg]
@@ -17,9 +17,9 @@
       %td= link_to h(tname), tpath
       %td
         %tr
-          %th= _('Last Updated')
-          %th= _('Volunteer')
-          %th= _('Changes')
+          %th= t('common.last_updated')
+          %th= t('common.volunteer')
+          %th= t('admin.tasks.changes.changes')
         - changes.each do |c|
           %tr
             %td= time_ago_in_words(c.updated_at)

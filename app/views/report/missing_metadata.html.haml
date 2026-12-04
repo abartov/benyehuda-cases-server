@@ -6,7 +6,7 @@
       %a.link1{ :href => dashboard_path }
         %span
           %em
-            != _("back to dashboard")
+            != t('common.back_to_dashboard')
 %form{action: "/report/missing_metadata", method: :get}
   %input{:name => "genre", :type => "checkbox", checked: params[:genre]}
   %label{:for => "genre"}= t('.missing_genre')
@@ -36,15 +36,15 @@
       .l
         .holder
           - if @tasks.blank?
-            = _("No Tasks found")
+            = t('common.no_tasks_found')
           - else
             %table.data-table
               %tbody
                 %tr
-                  %th.first.style4= _("Name")
-                  %th.style12= _("Kind")
-                  %th.style7= _("State")
-                  %th.style12= _("Files")
+                  %th.first.style4= t('common.name')
+                  %th.style12= t('common.kind')
+                  %th.style7= t('common.state')
+                  %th.style12= t('common.files')
                   %th.first.style11
                     \&nbsp;
                 - @tasks.each do |t|

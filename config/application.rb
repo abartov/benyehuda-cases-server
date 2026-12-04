@@ -33,10 +33,10 @@ module CasesServer
     config.time_zone = 'Jerusalem'
     config.active_record.default_timezone = :local
 
-    # The default locale is :en and all translations from config/locales/*.rb,yml are auto loaded.
-    # config.i18n.load_path += Dir[Rails.root.join('my', 'locales', '*.{rb,yml}').to_s]
-    # config.i18n.default_locale = :de
     config.i18n.default_locale = :he
+    config.i18n.available_locales = %i(he en)
+    config.i18n.enforce_available_locales = true
+    config.i18n.fallbacks = %i(he)
 
     # JavaScript files you want as :defaults (application.js is always included).
     # config.action_view.javascript_expansions[:defaults] = %w(jquery rails)

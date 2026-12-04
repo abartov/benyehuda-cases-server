@@ -10,9 +10,6 @@ class TasksController < InheritedResources::Base
   has_scope :order_by_state, only: :index, using: [:dir]
   has_scope :order_by_updated_at, only: :index, using: [:dir]
 
-  EVENTS_WITH_COMMENTS = { 'reject' => N_('Task rejected'), 'abandon' => N_('Task abandoned'),
-                           'finish' => N_('Task completed'), 'help_required' => N_('Help required') }
-
   # this action is called when a volunteer clicks "finish" on a task.
   def edit
     return unless _allow_event?(resource, :finish, current_user)
@@ -114,7 +111,7 @@ class TasksController < InheritedResources::Base
     @chained_task = @task.build_chained_task(params[:task], current_user)
     @comment = @chained_task.comments.first
     if @chained_task.save
-      flash[:notice] = _('Task created.')
+      flash[:notice] = t('tasks.create.task_created')
       redirect_to task_path(@chained_task)
     else
       puts "DBG: #{@chained_task.errors.full_messages}"
@@ -193,10 +190,10 @@ class TasksController < InheritedResources::Base
                            I18n.t('tasks.complete_also_updated_parents',
                                   parent_names: also_completed.map(&:name).join(', '))
                          else
-                           _('Task updated')
+                           t('tasks.update.task_updated')
                          end
       else
-        flash[:notice] = _('Task updated')
+        flash[:notice] = t('tasks.update.task_updated')
       end
     end
 
@@ -210,7 +207,7 @@ class TasksController < InheritedResources::Base
     return true if current_user.admin_or_editor?
     return true if resource.participant?(current_user) # participant
 
-    flash[:error] = _('Only participant can see this page')
+    flash[:error] = t('common.only_participant_can_see_this_page')
     redirect_to '/'
     false
   end
@@ -227,7 +224,7 @@ class TasksController < InheritedResources::Base
     end
 
     resource.save
-    flash[:notice] = s_(resource.class.event_complete_message(event))
+    flash[:notice] = t(resource.class.event_complete_message(event))
     respond_to do |format|
       format.html
       format.js do
@@ -240,7 +237,7 @@ class TasksController < InheritedResources::Base
   def _allow_event?(task, event, user)
     return true if task.allow_event_for?(event, user)
 
-    flash[:error] = _("Sorry, you're not allowed to perfrom this operation")
+    flash[:error] = t('tasks.sorry_you_re_not_allowed_to_perfrom_this_operation')
 
     respond_to do |wants|
       wants.html { redirect_to task_path(task) }

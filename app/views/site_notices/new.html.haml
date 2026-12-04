@@ -1,7 +1,7 @@
-= set_tab :site_notices, _("New Site Notice")
+= set_tab :site_notices, t('site_notices.new.new_site_notice')
 
 = semantic_form_for @site_notice ||= SiteNotice.new, :html => {:method => :post}, :url => site_notices_path do |f|
   != render :partial => "form", :locals => { :f => f }
-  != f.submit _("Save")
-  != link_to _("Cancel"), site_notices_path
+  != f.submit t('save')
+  != link_to t('common.cancel'), site_notices_path
   
