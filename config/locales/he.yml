@@ -86,6 +86,13 @@ he:
         too_long: ארוך מדי (%{count} תווים מותרים לכל היותר)
         too_short: is too short (minimum is %{count} characters)
         wrong_length: is the wrong length (should be %{count} characters)
+      models:
+        property:
+          attributes:
+            parent_type:
+              inclusion: unknown parent type
+            property_type:
+              inclusion: unknown property type
       template:
         body: 'היו בעיות בשדות הבאים:'
         header:
@@ -212,16 +219,26 @@ he:
     index:
       history: היסטוריית המשימה
   authlogic:
+    attributes:
+      user_session:
+        email: email
+        login: login
+        password: password
+        remember_me: remember me
     error_messages:
+      consecutive_failed_logins_limit_exceeded: Consecutive failed logins limit exceeded, account is disabled.
       email_invalid: is invalid
       login_blank: can't be blank
       login_invalid: is invalid
       login_not_found: משתמש לא מזוהה
+      no_authentication_details: You did not provide any details for authentication.
       not_active: is not a number
       not_approved: is not a number
       not_confirmed: doesn't match confirmation
       password_blank: can't be blank
       password_invalid: הסיסמה שגויה
+    models:
+      user_session: UserSession
   back: חזרה
   comments:
     comment:
@@ -429,6 +446,13 @@ he:
           notice: המשימה %{task_name} נוצרה בהצלחה
         update:
           notice: המשימה %{task_name} עודכנה בהצלחה
+    properties:
+      create:
+        notice: New property created
+      destroy:
+        notice: Property removed
+      update:
+        notice: Property updated
     site_notices:
       create:
         notice: Logged in
