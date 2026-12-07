@@ -1,12 +1,12 @@
 #popup-content
   #simplemodal-container.simplemodal-container
     %p
-      = t('admin.volunteer_kinds.index.manage')
+      = t('.manage')
     #new_kind_msg
     %table.list
       %tr.title
         %th= t('common.name')
-        %th= t('admin.volunteer_kinds.index.volunteers_count')
+        %th= t('.volunteers_count')
         %th &nbsp;
       = render(:partial => "admin/volunteer_kinds/volunteer_kind", :collection => VolunteerKind.all)
     #link_to_new_kind

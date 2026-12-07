@@ -23,7 +23,7 @@ class UsersController < InheritedResources::Base
     @user = User.find(params[:id])
     if @user.is_volunteer?
       @user.on_break = true
-      flash[:notice] = t('users.take_break.you_re_now_on_break_request_a_new_task_to_come_out_of_break')
+      flash[:notice] = t('.you_re_now_on_break_request_a_new_task_to_come_out_of_break')
       @user.save!
     end
     redirect_to action: :show
@@ -37,8 +37,7 @@ class UsersController < InheritedResources::Base
     @user.is_admin = true if User.count.zero?
     if @user.save_without_session_maintenance
       @user.deliver_activation_instructions!
-      flash[:notice] =
-        t('users.create.your_account_has_been_created_please_check_your_e_mail_for_your')
+      flash[:notice] = t('.your_account_has_been_created_please_check_your_e_mail_for_your')
       redirect_to '/'
     else
       render action: :new
@@ -74,17 +73,17 @@ class UsersController < InheritedResources::Base
   def destroy
     @user = User.find(params[:id])
     if @user.id == current_user.id
-      flash[:error] = t('users.destroy.you_cannot_remove_your_own_account')
+      flash[:error] = t('.you_cannot_remove_your_own_account')
       redirect_to users_path
       return
     end
     if 'true' == params[:enable]
       @user.update_attribute(:disabled_at, nil)
-      flash[:notice] = t('users.destroy.user_enabled')
+      flash[:notice] = t('.user_enabled')
       redirect_to user_path(@user)
     else
       @user.update_attribute(:disabled_at, Time.zone.now)
-      flash[:notice] = t('users.destroy.user_disabled')
+      flash[:notice] = t('.user_disabled')
       redirect_to users_path
     end
   end

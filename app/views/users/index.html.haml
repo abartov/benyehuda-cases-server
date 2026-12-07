@@ -1,4 +1,4 @@
-= set_tab :users, (params[:all] == "true" ? t('users.index.all_users') : t('users.index.enabled_users'))
+= set_tab :users, (params[:all] == "true" ? t('.all_users') : t('.enabled_users'))
 
 -# XXX temporarily %p
   - if current_user.is_admin?

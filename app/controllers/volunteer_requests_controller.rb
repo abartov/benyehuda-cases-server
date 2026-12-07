@@ -17,7 +17,7 @@ class VolunteerRequestsController < InheritedResources::Base
       return
     end
 
-    flash[:notice] = t('volunteer_requests.create.thank_you_your_request_has_been_posted')
+    flash[:notice] = t('.thank_you_your_request_has_been_posted')
     redirect_to home_path
   end
 
@@ -27,7 +27,7 @@ class VolunteerRequestsController < InheritedResources::Base
     @volunteer_requests = VolunteerRequest.pending.find(params[:id])
     @volunteer_requests.approve!(current_user)
     # XXX temporarily @volunteer_requests.user.update_attribute(:volunteer_kind_id, params[:volunteer_request][:user_attributes][:volunteer_kind_id])
-    flash[:notice] = t('volunteer_requests.update.volunteer_request_approved')
+    flash[:notice] = t('.volunteer_request_approved')
     redirect_to volunteer_requests_path
   end
 

@@ -6,7 +6,7 @@
       != link_to t('common.edit'), edit_user_path(@user)
   != image_tag(avatar_for(@user, :medium))
   - if @user.avatar? && (current_user == @user || current_user.is_admin?)
-    != link_to t('users.info.remove_avatar'), user_path(@user, :remove_avatar => true), :method => :put, :confirm => t('are_you_sure')
+    != link_to t('.remove_avatar'), user_path(@user, :remove_avatar => true), :method => :put, :confirm => t('are_you_sure')
   - if @user.on_break
     %br
     %span{:style => 'color:red'}

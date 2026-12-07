@@ -3,12 +3,12 @@
 = semantic_form_for(@task, :live_validations => false, :url => task_path(@task, :event => "finish"), :remote => true) do |f|
   = f.inputs do
     != f.fields_for :comment, @task.finished_comment  do |comment_fields|
-      != comment_fields.input :message, :as => :text, required: false, :input_html => {:id => "finish_comment_message", :class => "comment_message #{has_abandoning_errors? && 'active activated'}"}, :label => t('tasks.finish.task_finishing_comments')
-    != f.input :request_new_task, :as => :boolean, :label => t('tasks.finish.also_request_a_new_task')
+      != comment_fields.input :message, :as => :text, required: false, :input_html => {:id => "finish_comment_message", :class => "comment_message #{has_abandoning_errors? && 'active activated'}"}, :label => t('.task_finishing_comments')
+    != f.input :request_new_task, :as => :boolean, :label => t('.also_request_a_new_task')
     %p
-    %p= t('tasks.finish.text')
+    %p= t('.text')
     != f.input :hours, label: t('tasks.hours_spent')+' '
-  != f.submit t('tasks.finish.finish'), class: 'purple-button gradient finish_task_button', id: 'actual_finish_button'
+  != f.submit t('.finish'), class: 'purple-button gradient finish_task_button', id: 'actual_finish_button'
   .gray-button
     %span
       != link_to t('common.cancel'), task_path(@task), :style => "color:#565253"

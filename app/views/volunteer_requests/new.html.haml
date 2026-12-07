@@ -4,7 +4,7 @@
 = semantic_form_for(@volunteer_request, :live_validations => true) do |f|
   = f.inputs do
     = f.semantic_errors
-    = f.input :preferences, :as => :text, :label => t('volunteer_requests.preferences'), :hint => t('volunteer_requests.new.state_your_preferred_material_author_genre_etc_and_make_any_other')
+    = f.input :preferences, :as => :text, :label => t('volunteer_requests.preferences'), :hint => t('.state_your_preferred_material_author_genre_etc_and_make_any_other')
     = label_tag 'מספר תעודת זהות (לא חובה)'
     = text_field_tag :zehut
     %br

@@ -86,7 +86,7 @@ class DocumentsController < InheritedResources::Base
 
     respond_to do |wants|
       wants.html do
-        flash[:notice] = t('documents.destroy.document_deleted')
+        flash[:notice] = t('.document_deleted')
         redirect_to task_path(task)
       end
       wants.js

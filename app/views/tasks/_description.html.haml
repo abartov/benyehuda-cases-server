@@ -1,7 +1,7 @@
 .boxbody
   %div{style:'background-color: orange; font-size: 200%;'}
     %b
-      = t('tasks.description.task_kind')+": "
+      = t('.task_kind')+": "
     = @task.kind.try(:name)
     %br
     - if @task.teams.present?
@@ -29,21 +29,21 @@
     = @task.include_images? ? 'כן' : 'לא'
   %br
   %b
-    = t('tasks.description.nikud')+": "
+    = t('.nikud')+": "
   = textify_full_nikud(@task)
   %br
   - if @task.source.present?
     %b
-      = t('tasks.description.source')+": "
+      = t('.source')+": "
     = @task.source
     %br
   - if @task.orig_lang.present?
     %b
-      = t('tasks.description.original_language')+': '
+      = t('.original_language')+': '
     = @task.orig_lang
     %br
   %b
-    = t('tasks.description.rashi')+": "
+    = t('.rashi')+": "
   = textify_rashi(@task)
   %br
   %b
@@ -60,49 +60,49 @@
       = I18n.t('tasks.do_not_assign')
 .midtitle
   .boxbody
-    = t('tasks.description.status_and_allocation')
+    = t('.status_and_allocation')
 .boxbody
   .status
     %b
-      = t('tasks.description.status')
+      = t('.status')
     = Task.textify_state(@task.state)
   .assignees
     %table
       %tr
         %td.vtop
           %b
-            = t('tasks.description.assignee')
+            = t('.assignee')
         %td.sp20
           - if @task.assignee
-            != render(:partial => "users/brief", :locals => {:brief_title => t('tasks.description.assignee'), :user => @task.assignee, :email_link => link_to_task_participant_email(@task, :assignee, t('tasks.description.send_email_to_assignee'))})
+            != render(:partial => "users/brief", :locals => {:brief_title => t('.assignee'), :user => @task.assignee, :email_link => link_to_task_participant_email(@task, :assignee, t('.send_email_to_assignee'))})
         %td.vtop
           %b
-            = t('tasks.description.editor')
+            = t('.editor')
         %td.sp20
           - if @task.editor
-            != render(:partial => "users/brief", :locals => {:brief_title => t('tasks.description.editor'), :user => @task.editor, :email_link => link_to_task_participant_email(@task, :editor, t('tasks.description.send_email_to_editor'))})
+            != render(:partial => "users/brief", :locals => {:brief_title => t('.editor'), :user => @task.editor, :email_link => link_to_task_participant_email(@task, :editor, t('.send_email_to_editor'))})
         %td
           - unless @skip_assignment_links
             - when_editor_or_admin do
               %a.purple-button.gradient{ :href => edit_task_assignment_path(@task) }
                 %span
-                  != t('tasks.description.change_assignments')
+                  != t('.change_assignments')
 - when_editor_or_admin do
   - unless @task.children.blank?
     .midtitle
       .boxbody
-        = t('tasks.description.chained_tasks')
+        = t('.chained_tasks')
     .boxbody
       %b
-        = t('tasks.description.chained_tasks')+": "
+        = t('.chained_tasks')+": "
       %ol
         - @task.children.each do |c|
           %li!= link_to(h(c.name), task_path(c))
   - if @task.parent
     .midtitle
       .boxbody
-        = t('tasks.description.parent_task')
+        = t('.parent_task')
     .boxbody
       %b
-        = t('tasks.description.parent_task')+": "
+        = t('.parent_task')+": "
       != link_to(h(@task.parent.name), task_path(@task.parent))

@@ -10,6 +10,6 @@
   %td= Task.textify_state(task.state)
   %td= task.documents_count
   %td!= link_to t('edit'), edit_admin_task_path(task)
-  %td!= link_to t('admin.tasks.task.assignments'), edit_task_assignment_path(task)
+  %td!= link_to t('.assignments'), edit_task_assignment_path(task)
   %td!= link_to t('delete'), admin_task_path(task), :remote => true, :method => :delete, data: {confirm: t('are_you_sure')}
 

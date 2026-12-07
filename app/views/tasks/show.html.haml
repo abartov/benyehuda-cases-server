@@ -32,7 +32,7 @@
         %tr
           %td.vtop
             %b
-              = t('tasks.show.instructions')+": "
+              = t('.instructions')+": "
           %td.instructions
             != auto_link(@task.instructions)
       - if @task.הגהה?
@@ -42,7 +42,7 @@
       - else
         %a.purple-button.gradient{ :href => 'https://benyehuda.org/page/typing', :target => '_new'}
           %span
-            = t('tasks.show.standard_instructions')
+            = t('.standard_instructions')
       %br
       %br
 

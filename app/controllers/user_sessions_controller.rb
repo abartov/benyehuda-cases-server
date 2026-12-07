@@ -19,7 +19,7 @@ class UserSessionsController < InheritedResources::Base
       success.html do
         unless current_user.nil?
           if current_user.disabled?
-            flash[:error] = t('user_sessions.create.your_account_has_been_disabled_please_contact_support')
+            flash[:error] = t('.your_account_has_been_disabled_please_contact_support')
             flash.delete(:notice)
             current_user_session.destroy
             redirect_to login_path

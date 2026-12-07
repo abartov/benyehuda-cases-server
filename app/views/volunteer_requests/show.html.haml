@@ -1,8 +1,8 @@
-= set_tab :volunteer_requests, t('volunteer_requests.show.volunteer_request_from') % {:user_link => link_to(h(@volunteer_request.user.name), user_path(@volunteer_request.user))}
+= set_tab :volunteer_requests, t('.volunteer_request_from') % {:user_link => link_to(h(@volunteer_request.user.name), user_path(@volunteer_request.user))}
 
 .block
   %p
-    = t('volunteer_requests.show.requested_at')
+    = t('.requested_at')
     = @volunteer_request.created_at.to_s(:db)
 
   %h4= t('volunteer_requests.preferences')
@@ -17,4 +17,4 @@
 
 .block
   != confirm_button(@volunteer_request)
-  != link_to t('volunteer_requests.show.back_to_volunteer_requestes'), volunteer_requests_path
+  != link_to t('.back_to_volunteer_requestes'), volunteer_requests_path

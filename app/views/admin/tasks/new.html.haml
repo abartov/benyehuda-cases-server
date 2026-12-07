@@ -6,6 +6,6 @@
   != render(:partial => "form", :locals => {:f => f})
   = f.inputs do
     != f.submit t('save')
-    != f.submit t('admin.tasks.new.save_and_new')
+    != f.submit t('.save_and_new')
     != link_to t('common.cancel'), admin_tasks_path
 

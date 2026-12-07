@@ -1,4 +1,4 @@
-= set_tab :site_notices, (params[:all] ? t('site_notices.index.all_site_notices') : t('site_notices.index.active_site_notices'))
+= set_tab :site_notices, (params[:all] ? t('.all_site_notices') : t('.active_site_notices'))
 
 != link_to t('site_notice.new'), new_site_notice_path
 != link_to t('site_notice.active'), site_notices_path
@@ -6,10 +6,10 @@
 
 %table.list
   %tr.title
-    %th= t('site_notices.index.id')
+    %th= t('.id')
     %th= t('common.from')
-    %th= t('site_notices.index.to')
-    %th= t('site_notices.index.html')
+    %th= t('.to')
+    %th= t('.html')
     %th &nbsp;
     %th &nbsp;
   

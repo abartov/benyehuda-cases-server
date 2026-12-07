@@ -5,7 +5,7 @@
 != render(:partial => "description")
 
 - if @no_docs_uploaded
-  #no_docs_uploaded.error= t('tasks.edit.did_you_forget_to_upload_documents')
+  #no_docs_uploaded.error= t('.did_you_forget_to_upload_documents')
 
 != render(:partial => "documents", :locals => {:documents => @task.documents})
 

@@ -22,7 +22,7 @@
         %td
           %a.purple-button.gradient{ href: task_download_pdf_path(@task.id, {dtype: 'front'}) }
             %span
-              = t('tasks.documents.download_as_single_pdf')
+              = t('.download_as_single_pdf')
           %br
           %br
           %ol#ol_front_documents
@@ -34,7 +34,7 @@
       %td
         %a.purple-button.gradient{ href: task_download_pdf_path(@task.id) }
           %span
-            = t('tasks.documents.download_as_single_pdf')
+            = t('.download_as_single_pdf')
         %br
         %br
         %ol#ol_documents
@@ -46,7 +46,7 @@
         %td
           %a.purple-button.gradient{ href: task_download_pdf_path(@task.id, {dtype: 'footnotes'}) }
             %span
-              = t('tasks.documents.download_as_single_pdf')
+              = t('.download_as_single_pdf')
           %br
           %br
           %ol#ol_footnotes_documents

@@ -111,7 +111,7 @@ class TasksController < InheritedResources::Base
     @chained_task = @task.build_chained_task(params[:task], current_user)
     @comment = @chained_task.comments.first
     if @chained_task.save
-      flash[:notice] = t('tasks.create.task_created')
+      flash[:notice] = t('.task_created')
       redirect_to task_path(@chained_task)
     else
       puts "DBG: #{@chained_task.errors.full_messages}"
@@ -190,10 +190,10 @@ class TasksController < InheritedResources::Base
                            I18n.t('tasks.complete_also_updated_parents',
                                   parent_names: also_completed.map(&:name).join(', '))
                          else
-                           t('tasks.update.task_updated')
+                           t('.task_updated')
                          end
       else
-        flash[:notice] = t('tasks.update.task_updated')
+        flash[:notice] = t('.task_updated')
       end
     end
 

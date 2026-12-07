@@ -1,25 +1,25 @@
 .box#public_profile
   .boxhead
-    = t('users.public_profile.user_details')
+    = t('.user_details')
   .boxcontainer
     .boxbody
       != render(:partial => "info")
       %p
-        %strong= t('users.public_profile.roles')
+        %strong= t('.roles')
         = user_roles(@user.public_roles)
       %p
-        %strong= t('users.public_profile.registered_since')
+        %strong= t('.registered_since')
         - if @user.activated_at
           = @user.activated_at.strftime("%Y-%m-%d")
         - else
-          = t('users.public_profile.not_activated_yet')
+          = t('.not_activated_yet')
 
       %p
         %strong= t('users.email_notifications')
         = email_notifications(@user)
 
     .midtitle
-      = t('users.public_profile.user_properties')
+      = t('.user_properties')
     .boxbody
       - @user.user_properties.visible_for(current_user).each do |p|
         %p
@@ -44,7 +44,7 @@
 
     - when_user_volunteer do
       .midtitle
-        = t('users.public_profile.volunteer_properties')
+        = t('.volunteer_properties')
       .boxbody
         - @user.volunteer_properties.visible_for(current_user).each do |p|
           %p
@@ -53,7 +53,7 @@
 
     - when_user_editor do
       .midtitle
-        = t('users.public_profile.editor_properties')
+        = t('.editor_properties')
       .boxbody
         - @user.editor_properties.visible_for(current_user).each do |p|
           %p
@@ -62,11 +62,11 @@
 
 .box
   .boxhead
-    = t('users.public_profile.assignments_history')
+    = t('.assignments_history')
   .boxcontainer
     .boxbody
       != render(:partial => "assignment_histories/assignment_history", :collection => @user.assignment_histories.rev_order.with_task.recent(5))
-      != link_to t('users.public_profile.more').html_safe, user_assignment_histories_path(@user)
+      != link_to t('.more').html_safe, user_assignment_histories_path(@user)
 
 :javascript
   $(document).ready(function() {

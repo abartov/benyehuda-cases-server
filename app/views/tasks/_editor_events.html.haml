@@ -17,16 +17,16 @@
   .float-right
     %a.purple-button.gradient{ :href => task_path(@task)+'/make_comments_editor_only' }
       %span
-        = t('tasks.editor_events.make_comments_editor_only')
+        = t('.make_comments_editor_only')
   - if @task.can_create_new_task?
     .float-right.purple-button.gradient{ :style => "padding:0px;", :id => "new_task_link"}
       %span
-        != link_to_function t('tasks.editor_events.create_new_task_based_on_this_one'), toggle_chained_js, :style=>"color:white;text-decoration:none"
+        != link_to_function t('.create_new_task_based_on_this_one'), toggle_chained_js, :style=>"color:white;text-decoration:none"
   #new_task_container{:style => "display:none"}
     %div{style:'padding-bottom:30px'}
     .box
       .boxhead
-        = t('tasks.editor_events.create_new_task_based_on_this_one')
+        = t('.create_new_task_based_on_this_one')
       .boxcontainer
         .boxbody
           != render(:partial => "tasks/new_chain_task")

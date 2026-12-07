@@ -1,4 +1,4 @@
-= set_tab :tasks_admin, t('admin.tasks.index.all_tasks')
+= set_tab :tasks_admin, t('.all_tasks')
 
 != render(:partial => "search")
 
@@ -28,6 +28,6 @@
     != will_paginate(@tasks)
   - else
     %p{:style => 'text-align: center'}
-      %big= t('admin.tasks.index.no_tasks_found')
+      %big= t('.no_tasks_found')
 - rescue ThinkingSphinx::SphinxError => error
   %h2= "ERROR: #{error}"

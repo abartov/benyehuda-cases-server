@@ -2,7 +2,7 @@
 %table
   %tr
     %th= t('common.task_title')
-    %th= t('admin.tasks.changes.changes')
+    %th= t('.changes')
   - @ordered_changes.each do |chg|
     - task_id = chg
     - changes = @changes[chg]
@@ -19,7 +19,7 @@
         %tr
           %th= t('common.last_updated')
           %th= t('common.volunteer')
-          %th= t('admin.tasks.changes.changes')
+          %th= t('.changes')
         - changes.each do |c|
           %tr
             %td= time_ago_in_words(c.updated_at)

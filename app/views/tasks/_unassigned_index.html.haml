@@ -2,7 +2,7 @@
   = t('common.no_tasks_found')
 - else
   .right
-    %h4= t('tasks.unassigned_index.assign_a_task_to') % {:user_name => h(@assignee.name)}
+    %h4= t('.assign_a_task_to') % {:user_name => h(@assignee.name)}
     - if @assignee.teams.any?
       %strong= t('tabs.teams')+': '
       %span{style: 'background-color: yellow'}= @assignee.teams.pluck(:name).join('; ')

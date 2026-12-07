@@ -44,7 +44,7 @@
                       = t('common.files')
                   %th.style7
                     %a.up{ :href => sorting_path_for_current_context(:sort_by => "percent_done", :dir => order_direction(params[:order_by].try(:[], :dir)), :order_by => { :dir =>order_direction(params[:order_by].try(:[], :dir)), :property => 'documents_count' })}
-                      = t('tasks.index.progress')
+                      = t('.progress')
                   %th.first.style11
                     \&nbsp;
                 != render(:partial => tasks, :locals => {:editing => editing, :stalled => stalled})

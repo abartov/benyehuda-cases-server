@@ -4,5 +4,5 @@
     - when_editor_or_admin do
       != f.input :editor_eyes_only, :label => t('common.editor_eyes_only')
   %div{ :align => :left }
-    != f.submit t('comments.new.publish')
+    != f.submit t('.publish')
     != link_to_function t('common.cancel'), "if (confirm('#{t('are_you_sure')}')) {jQuery('#comment_message').val('').removeClass('active').css({height:'30px'});}"

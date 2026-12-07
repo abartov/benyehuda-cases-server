@@ -1,4 +1,4 @@
-= set_tab :site_notices, t('site_notices.new.new_site_notice')
+= set_tab :site_notices, t('.new_site_notice')
 
 = semantic_form_for @site_notice ||= SiteNotice.new, :html => {:method => :post}, :url => site_notices_path do |f|
   != render :partial => "form", :locals => { :f => f }

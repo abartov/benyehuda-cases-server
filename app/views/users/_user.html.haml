@@ -20,8 +20,8 @@
     %td.delete!= link_to t('users.take_a_break'), url_for(controller: :users, action: :take_break, id: user.id)
   - if user.activated_at
     - if user.disabled_at
-      %td.delete!= link_to t('users.user.enable'), user_path(user, :enable => true), :method => "delete"
+      %td.delete!= link_to t('.enable'), user_path(user, :enable => true), :method => "delete"
     - else
-      %td.delete!= link_to t('users.user.disable'), user, :method => "delete", :confirm => t('are_you_sure')
+      %td.delete!= link_to t('.disable'), user, :method => "delete", :confirm => t('are_you_sure')
   - else
     %td &nbsp;

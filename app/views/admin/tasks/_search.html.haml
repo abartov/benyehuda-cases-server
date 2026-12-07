@@ -1,10 +1,10 @@
 .box
   .boxhead
-    = t('admin.tasks.search.search_filter')
+    = t('.search_filter')
   .boxcontainer
     .boxbody
       = form_tag(url_for(params.permit!), :method => :get) do
-        = label_tag :invert_state, t('admin.tasks.search.invert_state')
+        = label_tag :invert_state, t('.invert_state')
         = check_box_tag :invert_state, "true", "true" == params[:invert_state]
         = label_tag :state, t('common.state')
         = select_tag :state, options_for_select([""] + task_states_for_select, params[:state])
@@ -14,7 +14,7 @@
         = select_tag :kind, options_for_select([""] + task_kinds_for_select, params[:kind])
         = label_tag :difficulty, t('common.difficulty')
         = select_tag :difficulty, options_for_select([""] + task_difficulties_for_select, params[:difficulty])
-        = label_tag :length, t('admin.tasks.search.length')
+        = label_tag :length, t('.length')
         = select_tag :length, options_for_select([""] + task_length_for_select, params[:length])
         = label_tag :priority, t('common.priority')
         = select_tag :priority, options_for_select([""] + task_priorities_for_select, params[:priority])

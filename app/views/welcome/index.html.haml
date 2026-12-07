@@ -12,13 +12,13 @@
       / join
       .box
         .boxhead
-          %h2= t('welcome.index.want_to_join')
+          %h2= t('.want_to_join')
         .boxcontainer  
           .boxbody
-            != t('welcome.index.join_pitch')
+            != t('.join_pitch')
             %a.purple-button.gradient{ :href => signup_path }
               %span
-                != t('welcome.index.to_join')
+                != t('.to_join')
             %br
             %br
   %tr
@@ -26,29 +26,29 @@
       / vol links 
       .box
         .boxhead
-          %h2= t('welcome.index.links_for_volunteers')
+          %h2= t('.links_for_volunteers')
         .boxcontainer  
           .boxbody
             %a{ :href => "https://benyehuda.org/page/typing" }
-              = t('welcome.index.typing_instructions')
+              = t('.typing_instructions')
             %br
             %a{ :href => "https://benyehuda.org/page/proofreading" }
-              = t('welcome.index.proofing_instructions')
+              = t('.proofing_instructions')
             %br
             %a{ :href => "https://benyehuda.org/page/diacritics" }
-              = t('welcome.index.nikud_instructions')
+              = t('.nikud_instructions')
     %td
       / web links
       .box
         .boxhead
-          %h2= t('welcome.index.general_links')
+          %h2= t('.general_links')
         .boxcontainer  
           .boxbody
             %a{ :href => "https://benyehuda.org/" }
-              = t('welcome.index.project_home')
+              = t('.project_home')
             %br
             %a{ :href => "https://benyehuda.org/blog" }
-              = t('welcome.index.project_blog')
+              = t('.project_blog')
             %br
             %a{ :href => "https://www.facebook.com/pages/%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98-%D7%91%D7%9F-%D7%99%D7%94%D7%95%D7%93%D7%94/119140448124648" }
-              = t('welcome.index.facebook_page')
+              = t('.facebook_page')

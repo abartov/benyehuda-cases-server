@@ -12,4 +12,4 @@
           %em
             != t('common.back_to_dashboard')
 
-!= render(:partial => "tasks/index", :locals => {:tasks => @tasks, :editing => false, :stalled => stalled, :title => t('tasks.index.unassigned_tasks')})
+!= render(:partial => "tasks/index", :locals => {:tasks => @tasks, :editing => false, :stalled => stalled, :title => t('.unassigned_tasks')})

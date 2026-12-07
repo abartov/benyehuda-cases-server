@@ -1,4 +1,4 @@
-= set_tab :tasks_admin, t('admin.tasks.edit.edit_task')
+= set_tab :tasks_admin, t('.edit_task')
 
 = semantic_form_for(@task, :live_validations => true, :url => admin_task_path(@task)) do |f|
   = f.inputs do
