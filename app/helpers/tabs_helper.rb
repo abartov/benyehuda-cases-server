@@ -2,10 +2,10 @@ module TabsHelper
   TABS = [
     {:name => :site_notices, :title => 'tabs.site_notices', :path => "/site_notices", :if => :is_admin?},
     {:name => :object_prefs, :title => 'tabs.object_prefs', :path => "/properties", :if => :is_admin?},
-    {:name => :reports, :title => 'common.reports', :path => "/report", :if => :is_admin?},
+    {:name => :reports, :title => 'tabs.reports', :path => "/report", :if => :is_admin?},
     {:name => :profile, :title => 'tabs.profile', :path => "/profile"},
     {:name => :volunteer_requests, :title => 'tabs.volunteer_requests', :path => "/volunteer_requests", :if => :admin_or_editor?},
-    {name: :teams, title: I18n.t(:teams), path: "/teams", if: :is_admin?},
+    {name: :teams, title: 'tabs.teams', path: "/teams", if: :is_admin?},
     {:name => :users, :title => 'tabs.users', :path => "/users", :if => :is_admin?},
     {name: :scans, title: 'tabs.scans', path: "/scan_folders", if: :is_admin?},
     {:name => :tasks_admin, :title => 'tabs.tasks_admin', :path => "/admin/tasks", :if => :admin_or_editor?},
