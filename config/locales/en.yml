@@ -633,6 +633,7 @@ en:
       send_notification_to_these_users: Send notification to these users
       volunteers_to_notify: Volunteers to Notify
     volunteers_list: Volunteers list
+  remove: Remove
   save: Save
   scans:
     all_statuses: All statuses

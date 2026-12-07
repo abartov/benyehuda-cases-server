@@ -617,6 +617,7 @@ he:
       send_notification_to_these_users: שלח יידוע למתנדבים אלה עכשיו
       volunteers_to_notify: מתנדבים ליידע
     volunteers_list: רשימת מתנדבים
+  remove: הסר
   save: שמירה
   scans:
     all_statuses: כל הסטטוסים
