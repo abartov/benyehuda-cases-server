@@ -4,8 +4,13 @@ he:
     attributes:
       comment:
         editor_eyes_only: לעורך בלבד
+        message: איזו השלמה או עזרה נדרשת?
       document:
         file: קובץ
+      project:
+        description: תיאור
+        name: שם
+        status: מצב
       property:
         comment: הערות
         is_public: גלוי
@@ -19,7 +24,10 @@ he:
         assignee: מופקד
         editor: עורך
         full_nikkud: ניקוד מלא
+        genre: סוגה
         hours: משך העבודה, בשעות
+        include_images: מותר להעלות תמונות?
+        independent: אפשר להעלות בנפרד?
         kind_id:
           one: סוג
           other: סוגים
@@ -34,7 +42,11 @@ he:
           פרסים: פרסים
           רשות_פרסום: רשות פרסום
         name: שם
+        project: מיזם
+        query: שאילתה (כותרת משימה ו/או שם הוצאה)
         request_new_task: בקשת משימה נוספת
+        source: 'פרטי מהדורה (מהדורה [אם יש], עיר: מו"ל, שנה)'
+        team: צוות
       team:
         created_at: נוצר ב
         description: תיאור
@@ -56,6 +68,7 @@ he:
         notify_on_status: כשמשתנה מצב המשימה שלי
         password: סיסמה
         password_confirmation: אישור סיסמה
+        zehut: מספר תעודת זהות (לא חובה)
       user_session:
         email: דואל
         password: סיסמה

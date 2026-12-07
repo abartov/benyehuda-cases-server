@@ -4,8 +4,13 @@ en:
     attributes:
       comment:
         editor_eyes_only: Editor eyes only
+        message: Which completion or help is required?
       document:
         file: File
+      project:
+        description: Description
+        name: Name
+        status: Status
       property:
         comment: Comments
         is_public: Public
@@ -19,7 +24,10 @@ en:
         assignee: Assignee
         editor: Editor
         full_nikkud: Full Nikkud
+        genre: Genre
         hours: Hours spent
+        include_images: Images allowed?
+        independent: Can be uploaded separately?
         kind_id:
           one: Kind
           other: Kinds
@@ -34,7 +42,11 @@ en:
           פרסים: Awards
           רשות_פרסום: Publication Permission
         name: Name
+        project: Project
+        query: Query (task title and/or publisher name)
         request_new_task: Also request a new task
+        source: 'Edition details (edition [if any], city: publisher, year)'
+        team: Team
       team:
         created_at: Created at
         description: Description
@@ -56,6 +68,7 @@ en:
         notify_on_status: When my task status changed
         password: Password
         password_confirmation: Password Confirmation
+        zehut: ID number (optional)
       user_session:
         email: Email
         password: Password

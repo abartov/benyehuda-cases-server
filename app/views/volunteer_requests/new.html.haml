@@ -5,7 +5,7 @@
   = f.inputs do
     = f.semantic_errors
     = f.input :preferences, :as => :text, :label => t('volunteer_requests.preferences'), :hint => t('.state_your_preferred_material_author_genre_etc_and_make_any_other')
-    = label_tag 'מספר תעודת זהות (לא חובה)'
+    = label_tag :zehut, User.human_attribute_name(:zehut)
     = text_field_tag :zehut
     %br
     = '(דיווח של מספרי הזהות של המתנדבים הפועלים במסגרת הפרויקט נדרש על ידי רשם העמותות, ומאפשר לנו הכרה כמוסד ללא כוונת רווח. לעולם לא נחלוק את מספר הזהות שלכם עם שום גורם אחר, ונודה לכם מאוד אם תיאותו למלאו כאן.)'
