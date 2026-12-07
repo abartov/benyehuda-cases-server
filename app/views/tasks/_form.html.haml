@@ -7,7 +7,7 @@
   = f.input :genre, :as => :select, :collection => Task.genres.keys.map{|g| [g, g]}, :label => 'סוגה'
   = f.input :independent, :as => :boolean, :label => 'אפשר להעלות בנפרד?'
   = f.input :include_images, :as => :boolean, :label => 'מותר להעלות תמונות?'
-  = f.input :do_not_publish, :as => :boolean, :label => I18n.t('.do_not_publish')
+  = f.input :do_not_publish, :as => :boolean, :label => t('.do_not_publish')
   = f.input :source, :label => 'פרטי מהדורה (מהדורה [אם יש], עיר: מו"ל, שנה)', :input_html => {:class => 'span-13'}
   - if current_user && current_user.is_admin?
     %h4= t('.teams')
@@ -31,7 +31,7 @@
   /= f.input :difficulty, :as => :select, :collection => task_difficulties_for_select, :required => true, :label => t('common.difficulty')
   /= f.input :priority, :as => :select, :collection => task_priorities_for_select, :required => true, :label => t('common.priority')
   = f.input :full_nikkud, :as => :boolean, :label => t('common.full_nikkud')
-  = f.input :do_not_assign, :as => :boolean, :label => I18n.t('.do_not_assign')
+  = f.input :do_not_assign, :as => :boolean, :label => t('.do_not_assign')
   = f.input :hours, :label => t('tasks.hours_spent')+' '
 
 :javascript

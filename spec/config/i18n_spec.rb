@@ -30,6 +30,19 @@ RSpec.describe 'I18n configuration' do
       .to eq(I18n.t('pagination.next'))
   end
 
+  it 'does not pass relative keys to I18n.t' do
+    relative_key = /I18n\.t\s*\(?\s*['"]\./
+    sources = Rails.root.glob('app/{views,controllers,helpers}/**/*.{haml,erb,rb}')
+    offenders = sources.flat_map do |path|
+      path.readlines.each_with_index.filter_map do |line, index|
+        "#{path.relative_path_from(Rails.root)}:#{index + 1}" if line.match?(relative_key)
+      end
+    end
+
+    expect(offenders).to be_empty,
+      "I18n.t does not expand relative keys, use t('.key') instead: #{offenders.join(', ')}"
+  end
+
   it 'defines the same keys in Hebrew and English' do
     en = locale_keys('en')
     he = locale_keys('he')
