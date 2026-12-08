@@ -29,7 +29,6 @@ gem 'gravtastic', '2.2.0'
 gem 'haml'
 gem 'haml-rails'
 gem 'has_scope'
-gem 'high_voltage', '1.2.1'
 gem 'hoe', '2.8.0'
 gem 'httparty' # for downloading task attachments as one PDF
 gem 'inherited_resources'
