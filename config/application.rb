@@ -9,7 +9,7 @@ Bundler.require(*Rails.groups)
 module CasesServer
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.0
+    config.load_defaults 7.2
 
     config.generators do |g|
       g.test_framework :rspec, :fixture => true, :views => false, :fixture_replacement => :factory_bot, :view_specs => false
