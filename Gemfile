@@ -70,11 +70,9 @@ group :test, :development do
   gem 'factory_bot_rails'
   # gem 'ZenTest', '4.0.0'
   gem 'grape-entity-matchers'
-  gem 'mocha'
   gem 'overcommit', require: false
   gem 'rspec'
   gem 'rspec-rails'
-  gem 'test-unit'
   # gem 'inaction_mailer', :require => 'inaction_mailer/force_load'
   #  gem 'query_trace', :require => 'query_trace'
   gem 'debug'
