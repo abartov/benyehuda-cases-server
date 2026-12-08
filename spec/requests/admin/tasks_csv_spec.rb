@@ -33,7 +33,7 @@ RSpec.describe 'Admin tasks CSV download', type: :request do
                             I18n.t('common.kind'), I18n.t('common.editor'), I18n.t('common.assignee'),
                             I18n.t('common.state'), I18n.t('common.files')])
       row = rows.find { |r| r[3] == 'BetaTask' }
-      expect(row).to eq([other_task.id.to_s, other_task.creator.name, other_task.updated_at.to_s(:db), 'BetaTask',
+      expect(row).to eq([other_task.id.to_s, other_task.creator.name, other_task.updated_at.to_fs(:db), 'BetaTask',
                          task_url(other_task), 'שירה', other_task.kind.name, other_task.editor.name,
                          other_task.assignee.name, Task.textify_state(other_task.state), '5'])
     end
