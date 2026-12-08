@@ -1,17 +1,17 @@
 source 'https://rubygems.org'
 
 # Those three gems were part of ruby, but was removed in 3.4.0. Perhaps we can remove them after upgrading rails version
-gem 'mutex_m'
+# gem 'mutex_m'
 gem 'ostruct'
-gem 'benchmark'
+# gem 'benchmark'
 
 gem 'activerecord-session_store'
 gem 'builder'
 gem 'json', '~>2'
 gem 'marcel', '~>1'
 gem 'rack', '>=2.1.4'
-gem 'rails', '~> 6'
-gem 'rails-i18n', '~> 6'
+gem 'rails', '~> 7.0'
+gem 'rails-i18n', '~> 7'
 gem 'rake'
 gem 'rexml' # required by xml-simple but not yet listed as a dependency in 1.18
 gem 'sassc-rails'
@@ -82,9 +82,6 @@ group :test, :development do
 end
 
 group :test do
-  # gem 'factory_girl_rails', '~> 4.5'
-  # gem 'factory_girl_rails', '1.4.0'
-  # gem 'inaction_mailer', :require => 'inaction_mailer/force_load'
   gem 'database_cleaner-active_record'
   gem 'rspec2-rails-views-matchers'
   gem 'capybara'
