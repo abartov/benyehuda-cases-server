@@ -83,9 +83,6 @@ group :test, :development do
 end
 
 group :test do
-  # gem 'factory_girl_rails', '~> 4.5'
-  # gem 'factory_girl_rails', '1.4.0'
-  # gem 'inaction_mailer', :require => 'inaction_mailer/force_load'
   gem 'database_cleaner-active_record'
   gem 'rspec2-rails-views-matchers'
   gem 'capybara'
