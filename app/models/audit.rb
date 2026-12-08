@@ -1,9 +1,9 @@
 class Audit < ActiveRecord::Base
   extend Memoist
 
-  belongs_to :auditable, :polymorphic => true
-  belongs_to :task
-  belongs_to :user
+  belongs_to :auditable, :polymorphic => true, required: false
+  belongs_to :task, required: false
+  belongs_to :user, required: false
 
 #  attr_accessible :hidden, :changed_attrs, :note, :action, :task_id, :user_id
 
