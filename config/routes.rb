@@ -63,7 +63,6 @@ Rails.application.routes.draw do
   match '/profiles/:id' => 'users#show', :as => :profiles, :public_profile => true, via: %i[get post]
   match '/' => 'welcome#index', via: :get
   match '/byebye' => 'welcome#byebye', via: %i[get post]
-  # resources :pages, :only => [:show]
   resources :properties
   match '/dashboard' => 'dashboards#index', :via => :get, :as => :dashboard
   resources :volunteer_requests
