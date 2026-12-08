@@ -1,5 +1,5 @@
 module Entities
-  class ApiUserWithTokenEntity < ApiUserEntity
+  class APIUserWithTokenEntity < APIUserEntity
     expose :token do |user, options|
       user.api_tokens.valid.first.token
     end
