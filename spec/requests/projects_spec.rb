@@ -7,4 +7,15 @@ RSpec.describe "Projects", type: :request do
       expect(response).to have_http_status(200)
     end
   end
+
+  describe "GET /projects/new" do
+    it "renders the form with translated attribute labels" do
+      get new_project_path
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include(Project.human_attribute_name(:name))
+      expect(response.body).to include(Project.human_attribute_name(:description))
+      expect(response.body).to include(Project.human_attribute_name(:status))
+    end
+  end
 end

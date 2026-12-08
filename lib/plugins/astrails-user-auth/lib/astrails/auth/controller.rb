@@ -28,7 +28,7 @@ module Astrails
         return true if current_user
 
         store_location
-        flash[:error] = _("You must be logged in to access this page")
+        flash[:error] = I18n.t('common.you_must_be_logged_in')
         redirect_to login_path
         return false
       end
@@ -37,7 +37,7 @@ module Astrails
         return true unless current_user
 
         store_location
-        flash[:error] = _("You must be logged out to access this page")
+        flash[:error] = I18n.t('common.you_must_be_logged_out')
         redirect_to home_path
         return false
       end
@@ -46,14 +46,14 @@ module Astrails
         return false if false == require_user
         return true if current_user.is_admin?
 
-        flash[:error] = _("You must be an admin to access this page")
+        flash[:error] = I18n.t('common.you_must_be_an_admin')
         redirect_to "/"
         return false
       end
       def require_editor
         return false if false == require_user
         return true if current_user.is_editor?
-        flash[:error] = _("You must be an admin or editor to access this page")
+        flash[:error] = I18n.t('common.you_must_be_an_admin_or_editor')
         redirect_to "/"
         return false
       end

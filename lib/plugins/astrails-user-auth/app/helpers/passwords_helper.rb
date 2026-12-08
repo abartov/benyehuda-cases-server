@@ -1,21 +1,21 @@
 module PasswordsHelper
   def password_edit_title
     if logged_in?
-      _("Change Password")
+      I18n.t('common.change_password')
     elsif @user.active?
-      _("Password Reset")
+      I18n.t('common.password_reset')
     else
-      _("Activate Account")
+      I18n.t('common.activate_account')
     end
   end
 
   def password_edit_submit
     if logged_in?
-      _("Change")
+      I18n.t('common.change')
     elsif @user.active?
-      _("Reset")
+      I18n.t('common.reset')
     else
-      _("Activate")
+      I18n.t('common.activate')
     end
   end
 end

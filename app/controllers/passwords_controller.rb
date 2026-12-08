@@ -60,12 +60,12 @@ class PasswordsController < InheritedResources::Base
       if @user.activated_at
         # user is already active
         if by_editor
-          flash[:notice] = _("Instructions to reset their password have been e-mailed to the user.")
+          flash[:notice] = t('passwords.instructions_to_reset_their_password_have_been_e_mailed_to_the_user')
         else
-          flash[:notice] = _("Instructions to reset your password have been emailed to you. Please check your email.")
+          flash[:notice] = t('passwords.instructions_to_reset_your_password_have_been_emailed_to_you_please')
         end
       else
-        flash[:notice] = _("Instructions to activate your account have been emailed to you. Please check your email.")
+        flash[:notice] = t('passwords.instructions_to_activate_your_account_have_been_emailed_to_you_please')
       end
       if logged_in?
         redirect_to dashboard_path
@@ -73,7 +73,7 @@ class PasswordsController < InheritedResources::Base
         redirect_to '/'
       end 
     else
-      flash[:error] = _("No user was found with that email address")
+      flash[:error] = t('passwords.no_user_was_found_with_that_email_address')
       render :action => :new
     end
   end
@@ -91,19 +91,13 @@ class PasswordsController < InheritedResources::Base
 
     if with_activation_check
       if current_user && @user && !@user.activated_at
-        flash[:error] = _("Please log out to activate new account")
+        flash[:error] = t('passwords.please_log_out_to_activate_new_account')
         redirect_to profile_path
         return false
       end
     end
     unless resource
-      flash[:error] = _(<<-END
-        We're sorry, but we could not locate your account.
-        If you are having issues try copying and pasting the URL
-        from your email into your browser or restarting the
-        reset password process.
-      END
-      )
+      flash[:error] = t('passwords.account_not_found')
       redirect_to new_password_path
       return false
     end

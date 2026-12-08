@@ -12,6 +12,23 @@ RSpec.describe "Admin::Tasks", type: :request do
     allow_any_instance_of(Task).to receive(:delayed_notify_on_changes)
   end
 
+  # ── admin task form rendering ─────────────────────────────────────────────
+
+  describe 'GET /admin/tasks/new' do
+    before do
+      allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin_user)
+    end
+
+    it 'renders the shared task form with translated labels' do
+      get new_admin_task_path
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include(I18n.t('tasks.form.do_not_publish'))
+      expect(response.body).to include(I18n.t('tasks.form.do_not_assign'))
+      expect(response.body).to include(I18n.t('remove'))
+    end
+  end
+
   # ── admin tasks list sorting ──────────────────────────────────────────────
 
   describe 'GET /admin/tasks (index sorting)' do

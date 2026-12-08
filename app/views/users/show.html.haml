@@ -3,10 +3,10 @@
   - if current_user.might_become_volunteer?
     .box
       .boxhead
-        = _("Become Volunteer")
+        = t('.become_volunteer')
       .boxcontainer
         .boxbody
-          != button_to _("Become Volunteer"), new_volunteer_request_path, :method => :get
+          != button_to t('.become_volunteer'), new_volunteer_request_path, :method => :get
   
 != render(:partial => "users/public_profile")
 != render(:partial => "users/show") unless public_profile?
@@ -15,7 +15,7 @@
   - unless @user.on_break
     %p
       %a.delete{ :href => user_path(@user)+'/take_break'}
-        = _("take a break")
+        = t('users.take_a_break')
 - if current_user.admin_or_editor?
   %p
-    != link_to _("reset password"), passwords_path+'/'+@user.id.to_s+'/reset_password_by_editor'
+    != link_to t('.reset_password'), passwords_path+'/'+@user.id.to_s+'/reset_password_by_editor'

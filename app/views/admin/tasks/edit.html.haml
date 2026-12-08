@@ -1,10 +1,10 @@
-= set_tab :tasks_admin, _("Edit Task")
+= set_tab :tasks_admin, t('.edit_task')
 
 = semantic_form_for(@task, :live_validations => true, :url => admin_task_path(@task)) do |f|
   = f.inputs do
     = f.semantic_errors
   != render(:partial => "form", :locals => {:f => f})
   = f.inputs do
-    != f.submit _("Save")
-    != link_to _("Cancel"), admin_tasks_path
+    != f.submit t('save')
+    != link_to t('common.cancel'), admin_tasks_path
 

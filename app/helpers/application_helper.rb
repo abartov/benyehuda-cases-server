@@ -45,21 +45,21 @@ module ApplicationHelper
   end
   def password_edit_title
     if logged_in?
-      _("Change Password")
+      t('common.change_password')
     elsif @user.active?
-      _("Password Reset")
+      t('common.password_reset')
     else
-      _("Activate Account")
+      t('common.activate_account')
     end
   end
 
   def password_edit_submit
     if logged_in?
-      _("Change")
+      t('common.change')
     elsif @user.active?
-      _("Reset")
+      t('common.reset')
     else
-      _("Activate")
+      t('common.activate')
     end
   end
 end

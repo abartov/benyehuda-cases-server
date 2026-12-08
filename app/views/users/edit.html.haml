@@ -1,13 +1,13 @@
-= set_tab :profile, _("Edit Profile")
+= set_tab :profile, t('.edit_profile')
 
 .block
   = semantic_form_for(@user, :live_validations => false, :html => { :multipart => true }) do |f|
     = f.semantic_errors
     != render :partial => "form", :locals => { :f => f }
     %br
-    != f.submit _("Update")
-    != link_to _("Cancel"), "/"
+    != f.submit t('.update')
+    != link_to t('common.cancel'), "/"
 
 - when_current_user do
   .block
-    != link_to _("change password"), password_edit_path
+    != link_to t('.change_password'), password_edit_path

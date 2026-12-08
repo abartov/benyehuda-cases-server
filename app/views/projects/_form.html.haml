@@ -7,13 +7,13 @@
           %li= message
 
   .field
-    = f.label 'שם'
+    = f.label :name, Project.human_attribute_name(:name)
     = f.text_field :name
   .field
-    = f.label 'תיאור'
+    = f.label :description, Project.human_attribute_name(:description)
     = f.text_area :description
   .field
-    = f.label 'מצב'
+    = f.label :status, Project.human_attribute_name(:status)
     = f.select :status, options_for_select(Project.statuses.keys.map{|x| [x,x]}, @project.status)
   .actions
     = f.submit 'שמור'

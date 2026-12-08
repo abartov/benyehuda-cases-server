@@ -2,14 +2,14 @@
   %h1= @task.name
   = form_tag 'update_metadata', remote: true do
     = hidden_field_tag :task_id, @task.id
-    = label_tag 'סוגה'
+    = label_tag :genre, Task.human_attribute_name(:genre)
     = select_tag :genre, options_for_select(['']+Task.genres.keys.map{|g| [g, g]}, @task.genre)
-    = label_tag 'אפשר להעלות בנפרד?'
+    = label_tag :independent, Task.human_attribute_name(:independent)
     = check_box_tag :independent, '1', @task.independent
-    = label_tag 'מותר להעלות תמונות?'
+    = label_tag :include_images, Task.human_attribute_name(:include_images)
     = check_box_tag :include_images, '1', @task.include_images
     %p
-    = label_tag 'צוות'
+    = label_tag :team_id, Task.human_attribute_name(:team)
     = select_tag :team_id, options_for_select(Team.all.map{|t| [t.name, t.id]}), include_blank: true
     %h2= 'משימות עם שם דומה'
     = check_box_tag 'toggle'

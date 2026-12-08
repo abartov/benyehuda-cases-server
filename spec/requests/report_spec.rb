@@ -134,4 +134,18 @@ RSpec.describe "Report", type: :request do
       end
     end
   end
+
+  describe "GET /report/missing_metadata_panel/:id" do
+    let(:task) { create(:task, kind_id: :הקלדה) }
+
+    it "renders the metadata form with translated attribute labels" do
+      get "/report/missing_metadata_panel/#{task.id}"
+
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include(Task.human_attribute_name(:genre))
+      expect(response.body).to include(Task.human_attribute_name(:independent))
+      expect(response.body).to include(Task.human_attribute_name(:include_images))
+      expect(response.body).to include(Task.human_attribute_name(:team))
+    end
+  end
 end

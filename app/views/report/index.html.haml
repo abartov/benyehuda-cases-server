@@ -1,22 +1,22 @@
-= set_tab :reports, _("Reports")
+= set_tab :reports, t('common.reports')
 
 %ul
   %li
-    = link_to _("Recent Changes"), admin_changes_path
+    = link_to t('common.recent_changes'), admin_changes_path
   %li
-    = link_to _("Stalled Tasks report"), report_stalled_path
+    = link_to t('report.stalled_tasks_report'), report_stalled_path
   %li
-    = link_to _("Inactive Volunteers report"), report_inactive_path
+    = link_to t('report.inactive_volunteers_report'), report_inactive_path
   %li
-    = link_to _("Active Volunteers report"), report_active_path
+    = link_to t('report.active_volunteers_report'), report_active_path
   %li
-    = link_to _("New Volunteers report"), report_newvols_path
+    = link_to t('report.new_volunteers_report'), report_newvols_path
   %li
-    = link_to _("Volunteer hours report"), report_hours_path
+    = link_to t('.volunteer_hours_report'), report_hours_path
   %li= link_to "דו\"ח משימות עם חוסרים במטא-דאטה", report_missing_metadata_path
   %li= link_to t('report.few_tasks_left'), report_few_tasks_left_path
   %li= link_to t('report.all_parts_ready'), report_all_parts_ready_path
   /%li
-  /  = link_to _("Volunteers to Notify report"), report_vols_notify_path
+  /  = link_to t('.volunteers_to_notify_report'), report_vols_notify_path
   %li
     = link_to "ניהול מפתחות API", api_users_path

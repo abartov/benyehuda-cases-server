@@ -24,18 +24,18 @@ end
 # no nil guard, so a missing row takes down any view that renders a task state.
 # The names must stay in step with the aasm states declared in app/models/states.rb.
 #
-# `value` is a gettext msgid; N_() marks it for extraction without translating here.
+# `value` is the I18n key rendered by Task.textify_state.
 [
-  [1,  'unassigned',       N_("task state|Unassigned")],
-  [11, 'assigned',         N_("task state|Assigned/Work in Progress")],
-  [21, 'stuck',            N_("task state|Editors Help Required")],
-  [31, 'partial',          N_("task state|Partialy Ready")],
-  [41, 'waits_for_editor', N_("task state|Waits for Editor's approvement")],
-  [51, 'rejected',         N_("task state|Rejected by Editor")],
-  [61, 'approved',         N_("task state|Approved by Editor")],
-  [71, 'ready_to_publish', N_("task state|Ready to Publish")],
-  [81, 'other_task_creat', N_("task state|Another Task Created")],
-  [91, 'techedit',         N_("task state|Technical editing")]
+  [1,  'unassigned',       'task_state.unassigned'],
+  [11, 'assigned',         'task_state.assigned_work_in_progress'],
+  [21, 'stuck',            'task_state.editors_help_required'],
+  [31, 'partial',          'task_state.partialy_ready'],
+  [41, 'waits_for_editor', 'task_state.waits_for_editor_s_approvement'],
+  [51, 'rejected',         'task_state.rejected_by_editor'],
+  [61, 'approved',         'task_state.approved_by_editor'],
+  [71, 'ready_to_publish', 'task_state.ready_to_publish'],
+  [81, 'other_task_creat', 'task_state.another_task_created'],
+  [91, 'techedit',         'task_state.technical_editing']
 ].each do |id, name, value|
   seed_reference_row!(TaskState, id, name: name, value: value)
 end

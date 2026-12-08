@@ -1,6 +1,6 @@
 = semantic_form_for(@user, :live_validations => true, :html => { :multipart => true }) do |f|
   = f.semantic_errors
   != render :partial => "users/form", :locals => { :f => f }
-  != f.submit _("Signup")
+  != f.submit t('.signup')
 
-!= link_to _("login"), login_path
+!= link_to t('common.log_in'), login_path
