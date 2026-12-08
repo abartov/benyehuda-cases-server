@@ -7,7 +7,7 @@ class Audit < ActiveRecord::Base
 
 #  attr_accessible :hidden, :changed_attrs, :note, :action, :task_id, :user_id
 
-  serialize :changed_attrs
+  serialize :changed_attrs, coder: YAML
 
   ACTIONS = { :add => 1, :remove => 2, :update => 3 }
 
