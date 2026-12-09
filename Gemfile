@@ -39,7 +39,6 @@ gem 'ruby_parser', require: false
 gem 'scrypt', '~> 3.1.0'
 gem 'thinking-sphinx'
 gem 'tzinfo'
-gem 'uglifier'
 gem 'rufus-scheduler'
 gem 'sentry-rails'
 
