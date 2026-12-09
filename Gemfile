@@ -82,7 +82,6 @@ end
 
 group :test do
   gem 'database_cleaner-active_record'
-  gem 'rspec2-rails-views-matchers'
   gem 'capybara'
   gem 'selenium-webdriver'
 end
