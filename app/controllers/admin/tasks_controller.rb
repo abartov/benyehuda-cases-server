@@ -244,7 +244,7 @@ class Admin::TasksController < InheritedResources::Base
     value.is_a?(String) && value.start_with?(*CSV_FORMULA_PREFIXES) ? "'#{value}" : value
   end
 
-  def interpolation_options
+  def flash_interpolation_options
     { task_name: @task.name }
   end
 

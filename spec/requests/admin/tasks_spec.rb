@@ -29,6 +29,39 @@ RSpec.describe "Admin::Tasks", type: :request do
     end
   end
 
+  # ── flash messages ────────────────────────────────────────────────────────
+
+  describe 'POST /admin/tasks' do
+    before do
+      allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin_user)
+      # the anniversary notice would otherwise occupy flash[:notice] and mask the controller's message
+      allow_any_instance_of(ApplicationController).to receive(:check_anniversary)
+    end
+
+    it 'creates the task and interpolates its name into the notice' do
+      expect {
+        post admin_tasks_path, params: { task: { name: 'New Admin Task', kind_id: 'הקלדה', difficulty: 'normal' } }
+      }.to change(Task, :count).by(1)
+
+      expect(flash[:notice]).to eq(I18n.t('flash.admin.tasks.create.notice', task_name: 'New Admin Task'))
+    end
+  end
+
+  describe 'PUT /admin/tasks/:id' do
+    before do
+      allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin_user)
+      allow_any_instance_of(ApplicationController).to receive(:check_anniversary)
+    end
+
+    it 'interpolates the task name into the notice' do
+      task = create(:task, name: 'Renamable Task')
+
+      put admin_task_path(task), params: { task: { name: 'Renamed Task' } }
+
+      expect(flash[:notice]).to eq(I18n.t('flash.admin.tasks.update.notice', task_name: 'Renamed Task'))
+    end
+  end
+
   # ── admin tasks list sorting ──────────────────────────────────────────────
 
   describe 'GET /admin/tasks (index sorting)' do
