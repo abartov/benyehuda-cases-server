@@ -71,7 +71,8 @@ This repository uses [Overcommit](https://github.com/sds/overcommit) to manage g
 * we use RSpec for testing, not minitest
 * we use Capybara for integration tests of real usage scenarios
 * we use Rails I18n for localization. Never introduce new literal strings. Always use I18n.t() calls. 
-* the default locale is 'he' (Hebrew).
+* the default locale in production is 'he' (Hebrew).
+* 'en' locale can be selected by setting BY_LANGUAGE env variable, but intended only for development.
 
 ### ⚠️ CRITICAL: Testing Requirements ⚠️
 
