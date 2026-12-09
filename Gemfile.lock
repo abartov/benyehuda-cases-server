@@ -255,11 +255,6 @@ GEM
       rb-inotify (~> 0.9, >= 0.9.10)
     locale (2.1.4)
     logger (1.6.4)
-    lograge (0.14.0)
-      actionpack (>= 4)
-      activesupport (>= 4)
-      railties (>= 4)
-      request_store (~> 1.0)
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
@@ -546,7 +541,6 @@ DEPENDENCIES
   json (~> 2)
   kt-paperclip
   listen
-  lograge
   marcel (~> 1)
   memoist
   mime-types
