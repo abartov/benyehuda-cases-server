@@ -1,5 +1,5 @@
 class SearchSetting < ActiveRecord::Base
-  belongs_to :user
+  belongs_to :user, required: false
 
 #  attr_accessible :search_key, :search_value
 

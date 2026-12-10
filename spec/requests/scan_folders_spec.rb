@@ -336,7 +336,7 @@ RSpec.describe 'ScanFolders', type: :request do
     it 'reports split failures' do
       allow(ScanStorage).to receive(:split_pdf).and_raise(ScanStorage::SplitError, 'boom')
       post split_pdf_scan_folder_path(sf), params: { filename: 'b.pdf' }
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body['error']).to include('boom')
     end
 

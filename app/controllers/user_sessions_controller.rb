@@ -1,5 +1,4 @@
 class UserSessionsController < InheritedResources::Base
-  unloadable
   actions :new, :create, :destroy
   before_action :load_authlogic
   before_action :require_user, :only => :destroy

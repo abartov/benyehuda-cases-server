@@ -1,4 +1,4 @@
-module ApiHelpers
+module APIHelpers
   module AuthenticationHelper
     def restrict_access_to_developers
       if params[:api_key].blank?

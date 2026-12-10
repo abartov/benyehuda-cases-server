@@ -143,7 +143,7 @@ class ScanFoldersController < ApplicationController
     names = ScanStorage.split_pdf(@scan_folder.name, file_name)
     render json: { files: names, message: I18n.t('scans.split_pdf_done', count: names.size) }
   rescue ScanStorage::SplitError, ArgumentError => e
-    render json: { error: I18n.t('scans.split_pdf_failed', error: e.message) }, status: :unprocessable_entity
+    render json: { error: I18n.t('scans.split_pdf_failed', error: e.message) }, status: :unprocessable_content
   end
 
   private

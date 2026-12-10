@@ -1,5 +1,16 @@
 class Task < ActiveRecord::Base
-  enum genre: %i[שירה פרוזה מחזות משלים מאמרים זכרונות מכתבים עיון מעורב]
+  enum :genre,
+       {
+         "שירה" => 0,
+         "פרוזה" => 1,
+         "מחזות" => 2,
+         "משלים" => 3,
+         "מאמרים" => 4,
+         "זכרונות" => 5,
+         "מכתבים" => 6,
+         "עיון" => 7,
+         "מעורב" => 8
+       }
   PROP_SOURCE = 131
   PROP_ORIGLANG = 132 # horrible hard-coding against production DB values!
   PROP_RASHI = 121
@@ -46,10 +57,10 @@ class Task < ActiveRecord::Base
                     }
 
   belongs_to :creator, class_name: 'User'
-  belongs_to :editor, class_name: 'User'
-  belongs_to :assignee, class_name: 'User'
-  belongs_to :project
-  belongs_to :parent, class_name: 'Task'
+  belongs_to :editor, class_name: 'User', required: false
+  belongs_to :assignee, class_name: 'User', required: false
+  belongs_to :project, required: false
+  belongs_to :parent, class_name: 'Task', required: false
   has_many   :children, class_name: 'Task', foreign_key: 'parent_id'
 
   has_many :task_audits, class_name: 'Audit', dependent: :destroy
@@ -67,18 +78,19 @@ class Task < ActiveRecord::Base
   include TaskNotifications
 
   # Task kind encoded as an enum; values match the historical task_kinds table IDs.
-  enum kind_id: {
-    הקלדה:            1,
-    אחר:              11,
-    הגהה:             21,
-    חיפוש_ביבליוגרפי: 31,
-    גיוס_כספים:       41,
-    רשות_פרסום:       51,
-    עריכה_טכנית:      61,
-    סריקה:            71,
-    חקיקה:            81,
-    פרסים:            91
-  }
+  enum :kind_id,
+       {
+         הקלדה:            1,
+         אחר:              11,
+         הגהה:             21,
+         חיפוש_ביבליוגרפי: 31,
+         גיוס_כספים:       41,
+         רשות_פרסום:       51,
+         עריכה_טכנית:      61,
+         סריקה:            71,
+         חקיקה:            81,
+         פרסים:            91
+       }
 
   # Backward-compatible accessor: task.kind.name returns the display name.
   KindProxy = Struct.new(:name, :id)
@@ -103,7 +115,7 @@ class Task < ActiveRecord::Base
 
   validates :difficulty, inclusion: { in: DIFFICULTIES.keys, message: 'not included in the list' }
   # validates :priority, :inclusion => {:in => PRIORITIES.keys, :message => "not included in the list"}
-  validates :creator_id, :name, :kind_id, :difficulty, presence: true
+  validates :name, :kind_id, :difficulty, presence: true
   validate :parent_task_updated
   validate :not_marked_do_not_assign, if: -> { assignee_id.present? }
 

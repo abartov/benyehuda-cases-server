@@ -34,7 +34,6 @@ class Document < ActiveRecord::Base
   validates_attachment_presence :file
   validates_attachment_size :file, less_than: 50.megabytes
   do_not_validate_attachment_file_type :file
-  validates :user_id, :task_id, presence: true
 
   scope :uploaded_by, ->(user) { where('documents.user_id = ?', user.id) }
 
