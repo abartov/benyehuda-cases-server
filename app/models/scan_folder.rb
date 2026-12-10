@@ -6,7 +6,7 @@ class ScanFolder < ApplicationRecord
   PURGE_AFTER = 2.years
   CONVERTIBLE_STATUSES = %w[approved postponed].freeze
 
-  belongs_to :task, optional: true
+  belongs_to :task, required: false
   has_many :folder_taggings, dependent: :destroy
   has_many :folder_tags, through: :folder_taggings
 

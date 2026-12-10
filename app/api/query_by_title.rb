@@ -1,5 +1,5 @@
 class QueryByTitle < Grape::API
-  helpers ApiHelpers::AuthenticationHelper
+  helpers APIHelpers::AuthenticationHelper
   before { restrict_access_to_developers }
 
   format :json
@@ -12,7 +12,7 @@ class QueryByTitle < Grape::API
     end
     get do
       tasks = Task.where("name like ?","%#{params[:title]}")
-      present tasks, with: Entities::ApiTaskEntity
+      present tasks, with: Entities::APITaskEntity
       status 200
     end
   end

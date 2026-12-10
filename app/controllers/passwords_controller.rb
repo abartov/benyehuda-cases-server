@@ -1,5 +1,4 @@
 class PasswordsController < InheritedResources::Base
-  unloadable
   defaults :resource_class => User, :instance_name => :user
 
   actions :new, :update, :edit

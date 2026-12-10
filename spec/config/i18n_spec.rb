@@ -20,7 +20,7 @@ RSpec.describe 'I18n configuration' do
 
   it 'raises on a missing translation' do
     expect { I18n.t('definitely.missing.translation_key') }
-      .to raise_error(I18n::MissingTranslation)
+      .to raise_error(I18n::MissingTranslationData)
   end
 
   it 'sets the pagination labels in the default locale' do

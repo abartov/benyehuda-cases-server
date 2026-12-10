@@ -2,8 +2,6 @@ class CustomProperty < ActiveRecord::Base
   belongs_to :proprietary, :polymorphic => true
   belongs_to :property
 
-  validates :property_id, :proprietary_id, :proprietary_type, :presence => true
-
   validates :property_id, :uniqueness => { :scope => [:proprietary_id, :proprietary_type] }
 
 #  attr_accessible :property_id, :custom_value

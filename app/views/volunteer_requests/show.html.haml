@@ -3,7 +3,7 @@
 .block
   %p
     = t('.requested_at')
-    = @volunteer_request.created_at.to_s(:db)
+    = @volunteer_request.created_at.to_fs(:db)
 
   %h4= t('volunteer_requests.preferences')
   %p!= auto_link(h(@volunteer_request.preferences))

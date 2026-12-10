@@ -110,7 +110,7 @@ class UsersController < InheritedResources::Base
     return unless current_user.admin_or_editor?
 
     if @user.suppress_anniversary_greeting?
-      render json: { success: false, error: I18n.t('anniversary.greeting_suppressed') }, status: :unprocessable_entity
+      render json: { success: false, error: I18n.t('anniversary.greeting_suppressed') }, status: :unprocessable_content
       return
     end
 
@@ -126,7 +126,7 @@ class UsersController < InheritedResources::Base
 
     render json: { success: true }
   rescue => e
-    render json: { success: false, error: e.message }, status: :unprocessable_entity
+    render json: { success: false, error: e.message }, status: :unprocessable_content
   end
 
   protected
