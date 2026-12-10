@@ -6,7 +6,7 @@
         %h2
           = title
           - if tasks.respond_to?(:total_entries) || tasks.size.class.to_s == 'Integer'
-            = "#{_('total')} (#{tasks.respond_to?(:total_entries) ? tasks.total_entries : tasks.size}"
+            = "#{t('report.total_label')} (#{tasks.respond_to?(:total_entries) ? tasks.total_entries : tasks.size}"
             = ")"
   .container
     .t
@@ -18,33 +18,33 @@
           /
             data-table
           - if tasks.blank?
-            = _("No Tasks found")
+            = t('common.no_tasks_found')
           - else
             %table.data-table
               %tbody
                 %tr
                   %th.first.style4
                     %a.up{ :href => sorting_path_for_current_context(:order_by => {:property => "name", :dir => order_direction(params[:order_by].try(:[], :dir))}) }
-                      = _("Name")
+                      = t('common.name')
                   - if editing
                     %th.style12
-                      = _("Assignee")
+                      = t('common.assignee')
                   %th.style12
                     %a.up{ :href => sorting_path_for_current_context(:order_by => {:property => "tasks.kind_id", :dir => order_direction(params[:order_by].try(:[], :dir))}) }
-                      = _("Kind")
+                      = t('common.kind')
                   %th.style7
                     - if defined? stalled and stalled
                       %a.up{ :href=> sorting_path_for_current_context(:order_by_updated_at => {:dir => order_direction(params[:order_by_updated_at].try(:[], :dir))})}
-                        = _("Last Updated")
+                        = t('common.last_updated')
                     - else
                       %a.up{ :href => sorting_path_for_current_context(:order_by_state => {:dir => order_direction(params[:order_by_state].try(:[], :dir))}) }
-                        = _("State")
+                        = t('common.state')
                   %th.style12
                     %a.up{ :href => sorting_path_for_current_context(:order_by => {:property => "documents_count", :dir => order_direction(params[:order_by].try(:[], :dir))}) }
-                      = _("Files")
+                      = t('common.files')
                   %th.style7
                     %a.up{ :href => sorting_path_for_current_context(:sort_by => "percent_done", :dir => order_direction(params[:order_by].try(:[], :dir)), :order_by => { :dir =>order_direction(params[:order_by].try(:[], :dir)), :property => 'documents_count' })}
-                      = _("Progress")
+                      = t('.progress')
                   %th.first.style11
                     \&nbsp;
                 != render(:partial => tasks, :locals => {:editing => editing, :stalled => stalled})

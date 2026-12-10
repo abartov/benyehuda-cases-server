@@ -10,6 +10,6 @@
       %a.link1{ :href => dashboard_path }
         %span
           %em
-            != _("back to dashboard")
+            != t('common.back_to_dashboard')
 
-!= render(:partial => "tasks/index", :locals => {:tasks => @tasks, :editing => false, :stalled => stalled, :title => _("Unassigned Tasks")})
+!= render(:partial => "tasks/index", :locals => {:tasks => @tasks, :editing => false, :stalled => stalled, :title => t('.unassigned_tasks')})

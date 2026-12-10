@@ -19,28 +19,28 @@ class Task < ActiveRecord::Base
                       difficulty: proc { |v| Task.textify_difficulty(v) },
                       priority: proc { |v| Task.textify_priority(v) },
                       task_state_id: proc { |v| v ? Task.textify_state(TaskState.find_by_id(v).try(:name)) : '' },
-                      full_nikkud: proc { |v| v ? _('true') : _('false') },
-                      default_title: N_('auditable|Task'),
+                      full_nikkud: proc { |v| v ? I18n.t('common.true') : I18n.t('common.false') },
+                      default_title: 'activerecord.models.task',
                       attributes: proc { |a|
                         case a
                         when :name
-                          _('Name')
+                          I18n.t('common.name')
                         when :state
-                          _('State')
+                          I18n.t('common.state')
                         when :creator_id
-                          _('Creater')
+                          I18n.t('common.creater')
                         when :editor_id
-                          _('Editor')
+                          I18n.t('common.editor')
                         when :assignee_id
-                          _('Assignee')
+                          I18n.t('common.assignee')
                         when :kind_id
-                          _('Kind')
+                          I18n.t('common.kind')
                         when :difficulty
-                          _('Difficulty')
+                          I18n.t('common.difficulty')
                         when :priority
-                          _('Priority')
+                          I18n.t('common.priority')
                         when :full_nikkud
-                          _('Full Nikkud')
+                          I18n.t('common.full_nikkud')
                         end
                       }
                     }
@@ -89,16 +89,16 @@ class Task < ActiveRecord::Base
   end
 
   DIFFICULTIES = {
-    'easy' => N_('task difficulty|easy'),
-    'normal' => N_('task difficulty|normal'),
-    'hard' => N_('task difficulty|hard')
+    'easy' => 'task_difficulty.easy',
+    'normal' => 'task_difficulty.normal',
+    'hard' => 'task_difficulty.hard'
   }
   PRIORITIES = {
-    'first' => N_('First task of new volunteer'),
-    'very_old' => N_('Very old task'),
-    'expiry' => N_('Copyright expiring'),
-    'permission' => N_('Given permission'),
-    'completing' => N_('Completing an author')
+    'first' => 'tasks.first_task_of_new_volunteer',
+    'very_old' => 'tasks.very_old_task',
+    'expiry' => 'tasks.copyright_expiring',
+    'permission' => 'tasks.given_permission',
+    'completing' => 'tasks.completing_an_author'
   }
 
   validates :difficulty, inclusion: { in: DIFFICULTIES.keys, message: 'not included in the list' }
@@ -125,7 +125,14 @@ class Task < ActiveRecord::Base
   has_many :documents, -> { where('documents.deleted_at IS NULL') }, dependent: :destroy
 
   scope :order_by_state, proc { |dir|
-    joins('left join task_states on tasks.state = task_states.name').joins('left join translation_keys on translation_keys.key = task_states.value').joins('left join translation_texts on translation_keys.id = translation_texts.translation_key_id').where("translation_texts.locale = '#{FastGettext.locale}'").order("translation_texts.text #{dir}")
+    direction = dir.to_s.upcase == 'DESC' ? 'DESC' : 'ASC'
+    # Sort by the translated state label; the translation tables are gone.
+    state_names = TaskState.pluck(:name, :value).sort_by { |_name, value| I18n.t(value.to_s) }.map(&:first)
+    if state_names.empty?
+      all
+    else
+      order(Arel.sql("FIELD(tasks.state, #{state_names.map { |name| connection.quote(name) }.join(', ')}) #{direction}"))
+    end
   }
 
   ALLOWED_ORDER_COLUMNS = %w[
@@ -256,7 +263,7 @@ class Task < ActiveRecord::Base
   end
 
   def parent_task_updated
-    errors.add(:base, _('task cannot be updated')) if @parent_task_cannot_be_updated
+    errors.add(:base, I18n.t('tasks.task_cannot_be_updated')) if @parent_task_cannot_be_updated
   end
 
   def not_marked_do_not_assign
@@ -391,15 +398,15 @@ class Task < ActiveRecord::Base
   end
 
   def self.textify_priority(p)
-    s_(PRIORITIES[p]) if PRIORITIES[p]
+    I18n.t(PRIORITIES[p]) if PRIORITIES[p]
   end
 
   def self.textify_difficulty(dif)
-    s_(DIFFICULTIES[dif]) if DIFFICULTIES[dif]
+    I18n.t(DIFFICULTIES[dif]) if DIFFICULTIES[dif]
   end
 
   def self.textify_state(state)
-    s_(TaskState.find_by_name(state.to_s).value)
+    I18n.t(TaskState.find_by_name(state.to_s).value)
   end
 
   def possibly_related_tasks

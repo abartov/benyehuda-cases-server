@@ -1,4 +1,4 @@
-!= render(:partial => "tasks/index", :locals => {:tasks => @editing_tasks.page(params[:editor_page]), param_name: :editor_page, :title => _("My Editing Tasks"), :editing => true, :total => current_user.editing_tasks.needing_editor_attention.length })
+!= render(:partial => "tasks/index", :locals => {:tasks => @editing_tasks.page(params[:editor_page]), param_name: :editor_page, :title => t('.my_editing_tasks'), :editing => true, :total => current_user.editing_tasks.needing_editor_attention.length })
 
-%h4= _("Other")
-!= link_to((_("Unassigned tasks (%{count})") % {:count => Task.unassigned.count}), tasks_path)
+%h4= t('common.other')
+!= link_to((t('dashboards.unassigned_tasks') % {:count => Task.unassigned.count}), tasks_path)

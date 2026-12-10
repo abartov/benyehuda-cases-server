@@ -1,6 +1,6 @@
 = f.inputs do
-  != f.input :parent_type, :as => :select, :collection => Property::PARENTS, :label => _("Parent Type")
-  != f.input :title, :label => _("Title")
-  != f.input :property_type, :as => :select, :collection => Property::TYPES, :label => _("Propery Type")
-  != f.input :is_public, :as => :boolean, :label => _("Public")
-  != f.input :comment, :label => _("Comments")
+  != f.input :parent_type, :as => :select, :collection => Property::PARENTS, :label => t('.parent_type')
+  != f.input :title, :label => t('.title')
+  != f.input :property_type, :as => :select, :collection => Property::TYPES, :label => t('.propery_type')
+  != f.input :is_public, :as => :boolean, :label => t('properties.public')
+  != f.input :comment, :label => t('common.comments')

@@ -6,8 +6,7 @@ module ScanFoldersHelper
     scan_folder.display_name.gsub(%r{\s*/\s*}, ' - ')
   end
 
-  # Like number_to_human_size, but with units from scans.size_units, which are not shadowed by the
-  # gettext DB translations of number.human.storage_units.
+  # Like number_to_human_size, but with units from scans.size_units.
   def scan_size(bytes)
     bytes = bytes.to_i
     return "#{bytes} #{t('scans.size_units.byte', count: bytes)}" if bytes < 1024

@@ -3,7 +3,7 @@
   %table
     %tr
       %td.vtop
-        %h4= _("Attached documents")
+        %h4= t('tasks.attached_documents')
       %td
     - front = []
     - footnotes_and_corrigenda = []
@@ -22,7 +22,7 @@
         %td
           %a.purple-button.gradient{ href: task_download_pdf_path(@task.id, {dtype: 'front'}) }
             %span
-              = _("Download as single PDF")
+              = t('.download_as_single_pdf')
           %br
           %br
           %ol#ol_front_documents
@@ -34,7 +34,7 @@
       %td
         %a.purple-button.gradient{ href: task_download_pdf_path(@task.id) }
           %span
-            = _("Download as single PDF")
+            = t('.download_as_single_pdf')
         %br
         %br
         %ol#ol_documents
@@ -46,7 +46,7 @@
         %td
           %a.purple-button.gradient{ href: task_download_pdf_path(@task.id, {dtype: 'footnotes'}) }
             %span
-              = _("Download as single PDF")
+              = t('.download_as_single_pdf')
           %br
           %br
           %ol#ol_footnotes_documents

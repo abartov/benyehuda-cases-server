@@ -1,15 +1,15 @@
-= set_tab :volunteer_requests, _("Volunteer Request from %{user_link}") % {:user_link => link_to(h(@volunteer_request.user.name), user_path(@volunteer_request.user))}
+= set_tab :volunteer_requests, t('.volunteer_request_from') % {:user_link => link_to(h(@volunteer_request.user.name), user_path(@volunteer_request.user))}
 
 .block
   %p
-    = _("Requested at:")
+    = t('.requested_at')
     = @volunteer_request.created_at.to_s(:db)
 
-  %h4= _("Preferences")
+  %h4= t('volunteer_requests.preferences')
   %p!= auto_link(h(@volunteer_request.preferences))
 
 .block
-  %h4= _("Other")
+  %h4= t('common.other')
   - @volunteer_request.request_properties.visible_for(current_user).each do |p|
     %p
       %strong= "#{p.property.title}:"
@@ -17,4 +17,4 @@
 
 .block
   != confirm_button(@volunteer_request)
-  != link_to _("Back to Volunteer Requestes"), volunteer_requests_path
+  != link_to t('.back_to_volunteer_requestes'), volunteer_requests_path

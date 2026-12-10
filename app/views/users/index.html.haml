@@ -1,8 +1,8 @@
-= set_tab :users, (params[:all] == "true" ? _("All Users") : _("Enabled Users"))
+= set_tab :users, (params[:all] == "true" ? t('.all_users') : t('.enabled_users'))
 
 -# XXX temporarily %p
   - if current_user.is_admin?
-    = link_to _("Manage Volunteer Kinds"), "#", :id => "manage_volunteer_kinds"
+    = link_to t('admin.volunteer_kinds.index.manage'), "#", :id => "manage_volunteer_kinds"
 
 != render(:partial => "search")
 

@@ -199,12 +199,12 @@ class ReportController < InheritedResources::Base
     # do notify
     users = session['vols_to_notify']
     if users.nil? or users.empty?
-      flash[:error] = _('No volunteers to notify')
+      flash[:error] = t('.no_volunteers_to_notify')
     else
       users.each do |u|
         NotificationService.call(mailer_method: :tasks_added_to_site, recipient_email: u.email_recipient, args: [u])
       end
-      flash[:notice] = _('E-mails sent to volunteers')
+      flash[:notice] = t('.e_mails_sent_to_volunteers')
     end
     redirect_to report_path
   end
