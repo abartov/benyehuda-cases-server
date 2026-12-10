@@ -1,17 +1,17 @@
 source 'https://rubygems.org'
 
 # Those three gems were part of ruby, but was removed in 3.4.0. Perhaps we can remove them after upgrading rails version
-gem 'mutex_m'
+# gem 'mutex_m'
 gem 'ostruct'
-gem 'benchmark'
+# gem 'benchmark'
 
 gem 'activerecord-session_store'
 gem 'builder'
 gem 'json', '~>2'
 gem 'marcel', '~>1'
 gem 'rack', '>=2.1.4'
-gem 'rails', '~> 6'
-gem 'rails-i18n', '~> 6'
+gem 'rails', '~> 7.2'
+gem 'rails-i18n', '~> 7'
 gem 'rake'
 gem 'rexml' # required by xml-simple but not yet listed as a dependency in 1.18
 gem 'sassc-rails'
@@ -39,7 +39,6 @@ gem 'ruby_parser', require: false
 gem 'scrypt', '~> 3.1.0'
 gem 'thinking-sphinx'
 gem 'tzinfo'
-gem 'uglifier'
 gem 'rufus-scheduler'
 gem 'sentry-rails'
 

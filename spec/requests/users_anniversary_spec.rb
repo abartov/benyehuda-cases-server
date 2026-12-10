@@ -47,7 +47,7 @@ RSpec.describe 'Users anniversary greeting', type: :request do
 
         post send_anniversary_greeting_user_path(volunteer), params: { message: 'Congratulations!' }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         json = JSON.parse(response.body)
         expect(json['success']).to be false
       end

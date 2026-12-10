@@ -1,5 +1,5 @@
 module Entities
-  class ApiTaskEntity < Grape::Entity
+  class APITaskEntity < Grape::Entity
     expose :task do
       expose :id
       expose :name

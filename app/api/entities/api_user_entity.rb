@@ -1,5 +1,5 @@
 module Entities
-  class ApiUserEntity < Grape::Entity
+  class APIUserEntity < Grape::Entity
     expose :email
   end
 end

@@ -227,7 +227,7 @@ class Admin::TasksController < InheritedResources::Base
       rows << [I18n.t('tasks.csv.id'), t('common.creater'), t('common.last_updated'), t('common.name'), I18n.t('tasks.csv.task_url'),
                I18n.t('tasks.csv.genre'), t('common.kind'), t('common.editor'), t('common.assignee'), t('common.state'), t('common.files')]
       tasks.each do |task|
-        rows << [task.id, task.creator.try(:name), task.updated_at.to_s(:db), task.name, task_url(task), task.try(:genre),
+        rows << [task.id, task.creator.try(:name), task.updated_at.to_fs(:db), task.name, task_url(task), task.try(:genre),
                  task.kind.try(:name), task.editor.try(:name), task.assignee.try(:name), Task.textify_state(task.state),
                  task.documents_count].map { |cell| csv_safe(cell) }
       end

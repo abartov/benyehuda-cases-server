@@ -75,7 +75,7 @@ class DocumentsController < InheritedResources::Base
                                                  locals: { document: @document }) }
       end
       failure.js do
-        render status: :unprocessable_entity, nothing: true
+        render status: :unprocessable_content, nothing: true
       end
     end
   end
