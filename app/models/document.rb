@@ -2,7 +2,7 @@ require 'rubygems'
 require 'mini_magick'
 
 class Document < ActiveRecord::Base
-  enum document_type: {
+  enum :document_type, {
     'maintext': 0, # part of main work file
     'front': 1, # front matter, table of contents, etc.
     'footnotes_and_corrigenda': 2 # appendix
