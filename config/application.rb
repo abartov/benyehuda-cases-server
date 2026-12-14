@@ -11,6 +11,9 @@ module CasesServer
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # Active Storage is not used here, and generating variants would require the image_processing gem.
+    config.active_storage.variant_processor = :disabled
+
     config.generators do |g|
       g.test_framework :rspec, :fixture => true, :views => false, :fixture_replacement => :factory_bot, :view_specs => false
       g.fixture_replacement :factory_bot, :dir => 'spec/factories'
