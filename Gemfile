@@ -3,15 +3,15 @@ source 'https://rubygems.org'
 # Those three gems were part of ruby, but was removed in 3.4.0. Perhaps we can remove them after upgrading rails version
 # gem 'mutex_m'
 gem 'ostruct'
-# gem 'benchmark'
+gem 'benchmark'
 
 gem 'activerecord-session_store'
 gem 'builder'
 gem 'json', '~>2'
 gem 'marcel', '~>1'
 gem 'rack', '>=2.1.4'
-gem 'rails', '~> 8.0.0'
-gem 'rails-i18n', '~> 8.0.0'
+gem 'rails', '~> 8.1.4'
+gem 'rails-i18n', '~> 8.1.0'
 gem 'rake'
 gem 'rexml' # required by xml-simple but not yet listed as a dependency in 1.18
 gem 'sassc-rails'
