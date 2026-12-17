@@ -84,6 +84,22 @@ class ScanStorage
       folders.map { |f| [f, f.split('/')[0...-1]] }
     end
 
+    # A folder path relative to ROOT ('a/b'): no leading, trailing or doubled slashes, and no
+    # segment starting with '.', so it can't escape ROOT or name hidden entries.
+    def valid_folder_path?(path)
+      path = path.to_s
+      path.present? && path.split('/', -1).all? { |seg| seg.present? && !seg.start_with?('.') }
+    end
+
+    # Immediate subfolders and files of a folder (blank: ROOT itself), each naturally sorted.
+    def browse(folder)
+      folder = folder.to_s
+      raise ArgumentError, 'invalid folder path' unless folder.empty? || valid_folder_path?(folder)
+
+      found = backend.children(folder.empty? ? "#{ROOT}/" : folder_prefix(folder))
+      found.transform_values { |names| names.sort_by { |n| natural_key(n) } }
+    end
+
     def folder_exists?(folder)
       list_objects(folder_prefix(folder)).any?
     end

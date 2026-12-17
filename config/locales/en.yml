@@ -679,6 +679,15 @@ en:
     filter_tags: Tags (multiple selection allowed)
     folder_created: The folder was uploaded
     folder_deleted: The folder was deleted
+    invalid_parent: The chosen parent folder does not exist
+    parent_folder: Place under folder (optional)
+    parent_folder_root: Top level (no parent folder)
+    parent_folder_selected: "Selected:"
+    parent_folder_clear: Place at top level
+    browse_loading: Loading...
+    browse_toggle: Expand or collapse the folder %{folder}
+    browse_empty: (empty)
+    browse_failed: Could not load the folder contents
     folder_name: Folder name
     invalid_state: This action is not possible in the folder's current state (it may have been changed meanwhile)
     loading_folder: Loading the folder...

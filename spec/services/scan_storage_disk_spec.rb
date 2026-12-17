@@ -23,6 +23,23 @@ RSpec.describe ScanStorage::DiskBackend do
     expect(ScanStorage.folder_exists?('g')).to be true
   end
 
+  it 'browses one level of folders and files' do
+    ScanStorage.upload('A', 'a.jpg', StringIO.new('1'))
+    ScanStorage.upload('A/B10', 'b.jpg', StringIO.new('2'))
+    ScanStorage.upload('A/B2/C', 'c.jpg', StringIO.new('3'))
+    expect(ScanStorage.browse('')).to eq(folders: ['A'], files: [])
+    expect(ScanStorage.browse('A')).to eq(folders: %w[B2 B10], files: ['a.jpg'])
+    expect(ScanStorage.browse('missing')).to eq(folders: [], files: [])
+  end
+
+  it 'does not list directories holding no files, as S3 has no such folders' do
+    ScanStorage.upload('A/kept', 'a.jpg', StringIO.new('1'))
+    ScanStorage.upload('A/emptied', 'b.jpg', StringIO.new('2'))
+    ScanStorage.delete_file('A/emptied', 'b.jpg')
+    FileUtils.mkdir_p(described_class.root.join('raw_scans', 'A', 'hollow', 'deeper'))
+    expect(ScanStorage.browse('A')[:folders]).to eq ['kept']
+  end
+
   it 'deletes only a folder\'s direct files, leaving nested folders alone' do
     ScanStorage.upload('A', 'a.jpg', StringIO.new('1'))
     ScanStorage.upload('A/B', 'b.jpg', StringIO.new('2'))

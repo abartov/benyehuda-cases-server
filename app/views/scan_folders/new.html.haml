@@ -5,6 +5,14 @@
     = label_tag :name, t('scans.folder_name')
     %br
     = text_field_tag :name, params[:name]
+  .scans-parent-picker
+    = label_tag :parent, t('scans.parent_folder')
+    = hidden_field_tag :parent, params[:parent]
+    %div
+      = t('scans.parent_folder_selected')
+      %strong#parent-display= params[:parent].presence || t('scans.parent_folder_root')
+      %button#parent-clear.scans-btn{ type: 'button' }= t('scans.parent_folder_clear')
+    #parent-tree.scans-tree{ data: { url: browse_scan_folders_path(format: :json) } }
   %p
     = label_tag :title, t('scans.title')
     %br
@@ -22,3 +30,51 @@
     %br
     = text_area_tag :comment, params[:comment], rows: 4, cols: 60
   %p= submit_tag t('scans.upload')
+:javascript
+  jQuery(function($) {
+    var i18n = #{{ root: t('scans.parent_folder_root'), loading: t('scans.browse_loading'), empty: t('scans.browse_empty'), failed: t('scans.browse_failed'), toggle: t('scans.browse_toggle', folder: '%{folder}') }.to_json};
+    var $tree = $('#parent-tree'), url = $tree.data('url');
+
+    function select(path) {
+      $('#parent').val(path);
+      $('#parent-display').text(path || i18n.root);
+      $tree.find('.tree-name').removeClass('selected');
+      if (path) $tree.find('.tree-name').filter(function() { return $(this).data('path') === path; }).addClass('selected');
+    }
+
+    // Fills $container with one level of the tree, fetched on demand. Names go in with .text(), never as HTML.
+    function load($container, path) {
+      $container.empty().append($('<li class="tree-note">').text(i18n.loading));
+      $.getJSON(url, { path: path }).done(function(r) {
+        var $ul = $('<ul>');
+        $.each(r.folders, function(_, f) {
+          var $li = $('<li class="tree-folder">');
+          $li.append($('<button type="button" class="tree-toggle" aria-expanded="false">').text('▸')
+                       .attr('aria-label', i18n.toggle.replace('%{folder}', function() { return f.name; })));
+          $li.append($('<button type="button" class="tree-name">').data('path', f.path).text(f.name)
+                       .toggleClass('selected', f.path === $('#parent').val()));
+          $li.append($('<ul class="tree-children">').hide());
+          $ul.append($li);
+        });
+        $.each(r.files, function(_, name) { $ul.append($('<li class="tree-file">').text(name)); });
+        if (!r.folders.length && !r.files.length) $ul.append($('<li class="tree-note">').text(i18n.empty));
+        $container.empty().append($ul.children());
+      }).fail(function() {
+        $container.closest('li').removeData('loaded'); // so reopening the folder tries again
+        $container.empty().append($('<li class="tree-note">').text(i18n.failed));
+      });
+    }
+
+    $tree.on('click', '.tree-toggle', function() {
+      var $li = $(this).closest('li'), $kids = $li.children('.tree-children'), open = $kids.is(':visible');
+      $(this).text(open ? '▸' : '▾').attr('aria-expanded', !open);
+      if (!open && !$li.data('loaded')) { $li.data('loaded', true); load($kids, $li.children('.tree-name').data('path')); }
+      $kids.toggle(!open);
+    });
+    $tree.on('click', '.tree-name', function() { select($(this).data('path')); });
+    $('#parent-clear').click(function() { select(''); });
+
+    var $root = $('<ul>');
+    $tree.append($root);
+    load($root, '');
+  });

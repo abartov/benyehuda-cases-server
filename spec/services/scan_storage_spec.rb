@@ -34,6 +34,35 @@ RSpec.describe ScanStorage do
     expect { described_class.delete_folder('f') }.to raise_error(ScanStorage::S3Backend::DeleteError, /1\.jpg.*AccessDenied/)
   end
 
+  it 'browses one level, with subfolders and files naturally sorted' do
+    client.stub_responses(:list_objects_v2, lambda { |ctx|
+      expect(ctx.params).to include(prefix: 'raw_scans/A/', delimiter: '/')
+      { contents: [{ key: 'raw_scans/A/', size: 0 }, { key: 'raw_scans/A/p10.jpg', size: 1 },
+                   { key: 'raw_scans/A/p2.jpg', size: 1 }],
+        common_prefixes: [{ prefix: 'raw_scans/A/x11/' }, { prefix: 'raw_scans/A/x2/' }], is_truncated: false }
+    })
+    expect(described_class.browse('A')).to eq(folders: %w[x2 x11], files: %w[p2.jpg p10.jpg])
+  end
+
+  it 'browses the root when given a blank path' do
+    client.stub_responses(:list_objects_v2, lambda { |ctx|
+      expect(ctx.params[:prefix]).to eq 'raw_scans/'
+      { contents: [], common_prefixes: [{ prefix: 'raw_scans/top/' }], is_truncated: false }
+    })
+    expect(described_class.browse('')).to eq(folders: %w[top], files: [])
+  end
+
+  it 'accepts only relative folder paths without dot segments' do
+    expect(described_class.valid_folder_path?('עם עובד/1950')).to be true
+    ['', '/abs', 'a/../b', 'a/./b', '.hidden', 'a//b', 'a/'].each do |bad|
+      expect(described_class.valid_folder_path?(bad)).to be(false), bad.inspect
+    end
+  end
+
+  it 'refuses to browse an invalid path' do
+    expect { described_class.browse('../x') }.to raise_error(ArgumentError)
+  end
+
   it 'refuses to rotate non-images' do
     expect { described_class.rotate('f', 'a.pdf') }.to raise_error(ArgumentError)
   end

@@ -28,6 +28,18 @@ class ScanStorage
       end
     end
 
+    # Names of the immediate subfolders and files under prefix (which ends with '/').
+    def children(prefix)
+      dir = path_for(prefix)
+      return { folders: [], files: [] } unless dir.directory?
+
+      entries = dir.children
+      # Like S3, where a folder exists only while some object lies under it: skip directories with no files.
+      folders = entries.select { |e| e.directory? && Dir.glob(e.join('**', '*').to_s).any? { |f| File.file?(f) } }
+      { folders: folders.map { |e| e.basename.to_s },
+        files: entries.select(&:file?).map { |e| e.basename.to_s } }
+    end
+
     def put(key, io, _content_type = nil)
       path = path_for(key)
       FileUtils.mkdir_p(path.dirname)
