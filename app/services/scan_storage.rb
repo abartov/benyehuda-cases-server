@@ -113,6 +113,20 @@ class ScanStorage
       backend.put(folder_prefix(folder), StringIO.new(''), 'application/x-directory')
     end
 
+    # True if the folder exists and holds nothing but its own folder marker.
+    def empty_folder?(folder)
+      objects = list_objects(folder_prefix(folder))
+      objects.any? && objects.all? { |o| o[:key] == folder_prefix(folder) }
+    end
+
+    # Deletes an empty folder's marker, and only that object: anything uploaded under the folder
+    # meanwhile is kept (and keeps the folder in existence).
+    def delete_empty_folder(folder)
+      raise ArgumentError, 'invalid folder path' unless valid_folder_path?(folder)
+
+      backend.delete(folder_prefix(folder))
+    end
+
     def upload(folder, filename, io, content_type: nil)
       backend.put(key_for(folder, filename), io, content_type)
     end

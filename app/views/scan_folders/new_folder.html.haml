@@ -5,5 +5,5 @@
     = label_tag :name, t('scans.folder_name')
     %br
     = text_field_tag :name, params[:name]
-  = render 'scan_folders/parent_picker'
+  = render 'scan_folders/parent_picker', deletable: true
   %p= submit_tag t('scans.create_folder')

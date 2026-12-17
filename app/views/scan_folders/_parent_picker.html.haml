@@ -5,11 +5,12 @@
     = t('scans.parent_folder_selected')
     %strong#parent-display= params[:parent].presence || t('scans.parent_folder_root')
     %button#parent-clear.scans-btn{ type: 'button' }= t('scans.parent_folder_clear')
-  #parent-tree.scans-tree{ data: { url: browse_scan_folders_path(format: :json) } }
+  -# deletable: offers to delete each folder found empty (the create-folder page only)
+  #parent-tree.scans-tree{ data: { url: browse_scan_folders_path(format: :json), delete_url: (destroy_folder_scan_folders_path(format: :json) if local_assigns[:deletable]) } }
 :javascript
   jQuery(function($) {
-    var i18n = #{{ root: t('scans.parent_folder_root'), loading: t('scans.browse_loading'), empty: t('scans.browse_empty'), failed: t('scans.browse_failed'), toggle: t('scans.browse_toggle', folder: '%{folder}') }.to_json};
-    var $tree = $('#parent-tree'), url = $tree.data('url');
+    var i18n = #{{ root: t('scans.parent_folder_root'), loading: t('scans.browse_loading'), empty: t('scans.browse_empty'), failed: t('scans.browse_failed'), toggle: t('scans.browse_toggle', folder: '%{folder}'), delete: t('scans.delete_empty_folder'), confirm_delete: t('scans.confirm_delete_empty_folder', folder: '%{folder}') }.to_json};
+    var $tree = $('#parent-tree'), url = $tree.data('url'), deleteUrl = $tree.data('delete-url');
 
     function select(path) {
       $('#parent').val(path);
@@ -33,7 +34,11 @@
           $ul.append($li);
         });
         $.each(r.files, function(_, name) { $ul.append($('<li class="tree-file">').text(name)); });
-        if (!r.folders.length && !r.files.length) $ul.append($('<li class="tree-note">').text(i18n.empty));
+        if (!r.folders.length && !r.files.length) {
+          var $note = $('<li class="tree-note">').text(i18n.empty);
+          if (deleteUrl && path) $note.append(' ', $('<button type="button" class="tree-delete scans-btn">').data('path', path).text(i18n.delete));
+          $ul.append($note);
+        }
         $container.empty().append($ul.children());
       }).fail(function() {
         $container.closest('li').removeData('loaded'); // so reopening the folder tries again
@@ -48,6 +53,24 @@
       $kids.toggle(!open);
     });
     $tree.on('click', '.tree-name', function() { select($(this).data('path')); });
+    // Deletes the folder, then reloads the level below its nearest ancestor still in storage (the server
+    // says which: unmarked ancestors vanish along with their last child). That ancestor may now be empty itself.
+    $tree.on('click', '.tree-delete', function() {
+      var path = $(this).data('path');
+      if (!window.confirm(i18n.confirm_delete.replace('%{folder}', function() { return path; }))) return;
+      $.ajax({ url: deleteUrl, type: 'DELETE', data: { path: path },
+               headers: { 'X-CSRF-Token': $('meta[name=csrf-token]').attr('content') } }).done(function(r) {
+        var sel = $('#parent').val(), refresh = r.refresh || '';
+        // Gone: the deleted folder and its ancestors deeper than the refreshed one.
+        var onDeletedPath = (path + '/').indexOf(sel + '/') === 0;
+        if (sel && onDeletedPath && sel.length > refresh.length) select('');
+        var $refreshLi = refresh && $tree.find('.tree-name').filter(function() { return $(this).data('path') === refresh; }).closest('li');
+        if ($refreshLi && $refreshLi.length) load($refreshLi.children('.tree-children'), refresh);
+        else load($root, '');
+      }).fail(function(xhr) {
+        window.alert((xhr.responseJSON && xhr.responseJSON.error) || i18n.failed);
+      });
+    });
     $('#parent-clear').click(function() { select(''); });
 
     var $root = $('<ul>');

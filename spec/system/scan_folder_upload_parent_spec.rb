@@ -104,4 +104,60 @@ RSpec.describe 'Uploading a scan folder under an existing folder', type: :system
     toggle('Fresh')
     expect(page).to have_css('.tree-note', text: I18n.t('scans.browse_empty'))
   end
+
+  context 'deleting empty folders' do
+    before do
+      ScanStorage.create_folder('Fresh')
+      ScanStorage.create_folder('Fresh/Inner')
+    end
+
+    it 'deletes an empty folder from the tree, then offers to delete its now-empty parent' do
+      visit new_folder_scan_folders_path
+      toggle('Fresh')
+      toggle('Inner')
+      find('.tree-name', text: 'Inner').click
+      accept_confirm(I18n.t('scans.confirm_delete_empty_folder', folder: 'Fresh/Inner')) do
+        click_button I18n.t('scans.delete_empty_folder')
+      end
+      expect(page).to have_no_css('.tree-name', text: 'Inner')
+      expect(page).to have_css('#parent-display', text: I18n.t('scans.parent_folder_root'))
+      expect(ScanStorage.folder_exists?('Fresh/Inner')).to be false
+
+      accept_confirm { click_button I18n.t('scans.delete_empty_folder') }
+      expect(page).to have_no_css('.tree-name', text: 'Fresh')
+      expect(page).to have_css('.tree-name', text: 'Publisher')
+      expect(ScanStorage.folder_exists?('Fresh')).to be false
+    end
+
+    it 'drops (and deselects) an unmarked parent that vanished along with its last child' do
+      ScanStorage.create_folder('Publisher/Ghost/Inner') # Ghost exists only through Inner's marker
+      visit new_folder_scan_folders_path
+      toggle('Publisher')
+      toggle('Ghost')
+      find('.tree-name', text: 'Ghost').click
+      expect(page).to have_css('#parent-display', text: 'Publisher/Ghost')
+      toggle('Inner')
+      accept_confirm { click_button I18n.t('scans.delete_empty_folder') }
+      expect(page).to have_no_css('.tree-name', text: 'Ghost')
+      expect(page).to have_css('.tree-name', text: '1950') # Publisher's level was reloaded
+      expect(page).to have_css('#parent-display', text: I18n.t('scans.parent_folder_root'))
+    end
+
+    it 'keeps the folder when the confirmation is dismissed' do
+      visit new_folder_scan_folders_path
+      toggle('Fresh')
+      toggle('Inner')
+      dismiss_confirm { click_button I18n.t('scans.delete_empty_folder') }
+      expect(page).to have_css('.tree-name', text: 'Inner')
+      expect(ScanStorage.folder_exists?('Fresh/Inner')).to be true
+    end
+
+    it 'does not offer deletion on the upload form' do
+      visit new_scan_folder_path
+      toggle('Fresh')
+      toggle('Inner')
+      expect(page).to have_css('.tree-note', text: I18n.t('scans.browse_empty'))
+      expect(page).to have_no_button(I18n.t('scans.delete_empty_folder'))
+    end
+  end
 end

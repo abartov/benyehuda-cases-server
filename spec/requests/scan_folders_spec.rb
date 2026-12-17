@@ -23,6 +23,8 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(response).to redirect_to('/')
       post create_folder_scan_folders_path, params: { name: 'x' }
       expect(response).to redirect_to('/')
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'x' }
+      expect(response).to redirect_to('/')
     end
   end
 
@@ -317,6 +319,54 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(ScanStorage).not_to receive(:create_folder)
       post create_folder_scan_folders_path, params: { name: 'taken' }
       expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.name_taken'))
+    end
+  end
+
+  describe 'DELETE /scan_folders/destroy_folder' do
+    after { FileUtils.rm_rf(ScanStorage::DiskBackend.root) }
+
+    it 'deletes an empty folder' do
+      ScanStorage.create_folder('P')
+      ScanStorage.create_folder('P/kid')
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'P/kid' }
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body['message']).to eq I18n.t('scans.empty_folder_deleted', folder: 'P/kid')
+      expect(ScanStorage.folder_exists?('P/kid')).to be false
+      expect(ScanStorage.folder_exists?('P')).to be true
+      expect(response.parsed_body['refresh']).to eq 'P'
+    end
+
+    it 'points the picker at the nearest ancestor still there, as unmarked ancestors vanish with their last child' do
+      ScanStorage.upload('Top', 'a.jpg', StringIO.new('x'))
+      ScanStorage.create_folder('Top/Bare/Deeper/kid') # neither Bare nor Deeper has a marker
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'Top/Bare/Deeper/kid' }
+      expect(response.parsed_body['refresh']).to eq 'Top'
+      expect(ScanStorage.folder_exists?('Top/Bare')).to be false
+
+      ScanStorage.create_folder('Lone/kid')
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'Lone/kid' }
+      expect(response.parsed_body['refresh']).to eq ''
+    end
+
+    it 'refuses a folder holding files or subfolders' do
+      ScanStorage.create_folder('P')
+      ScanStorage.upload('P/kid', 'a.jpg', StringIO.new('x'))
+      ScanStorage.upload('F', 'a.jpg', StringIO.new('x'))
+      %w[P P/kid F].each do |path|
+        delete destroy_folder_scan_folders_path(format: :json), params: { path: path }
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.parsed_body['error']).to eq I18n.t('scans.folder_not_empty')
+      end
+      expect(ScanStorage.list_files('P/kid').size).to eq 1
+      expect(ScanStorage.list_files('F').size).to eq 1
+    end
+
+    ['', '../escape', 'missing'].each do |bad|
+      it "refuses the path #{bad.inspect}" do
+        expect(ScanStorage).not_to receive(:delete_empty_folder)
+        delete destroy_folder_scan_folders_path(format: :json), params: { path: bad }
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
     end
   end
 

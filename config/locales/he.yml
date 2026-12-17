@@ -740,6 +740,10 @@ he:
     new_folder_title: 'יצירת תיקייה ריקה'
     create_folder: 'יצירת התיקייה'
     empty_folder_created: 'התיקייה %{folder} נוצרה. אפשר כעת להעלות לתוכה תיקיות סריקות.'
+    delete_empty_folder: 'מחיקת התיקייה הריקה'
+    confirm_delete_empty_folder: 'למחוק את התיקייה הריקה %{folder}?'
+    empty_folder_deleted: 'התיקייה %{folder} נמחקה'
+    folder_not_empty: 'ניתן למחוק רק תיקייה ריקה קיימת'
     uploaded_at: תאריך העלאה
     year_of_death: שנת פטירה (תחשב את שנת הפקיעה אוטומטית)
   show: תצוגה
