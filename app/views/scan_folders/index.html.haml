@@ -37,6 +37,8 @@
           %td
             - sf.folder_tags.each do |tag|
               = link_to tag.name, scan_folders_path(tag_ids: [tag.id]), class: 'scans-tag'
+            - unless %w[uploading deleted].include?(sf.status)
+              %button.add-tags-btn.scans-btn{ type: 'button', data: { url: add_tags_scan_folder_path(sf) } }= t('scans.add_tags')
           %td= sf.comment
           %td.scans-actions= render 'scan_folders/actions', sf: sf
     = will_paginate @scan_folders

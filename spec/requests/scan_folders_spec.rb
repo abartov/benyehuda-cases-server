@@ -294,6 +294,32 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(sf.folder_tags.map(&:name)).to match_array %w[old fresh other]
     end
 
+    it 'adds chosen and new tags to an existing folder of any active status' do
+      existing = create(:folder_tag, name: 'old')
+      sf = create(:scan_folder, status: 'complete', folder_tags: [create(:folder_tag, name: 'kept')])
+      post add_tags_scan_folder_path(sf), params: { tag_ids: [existing.id], new_tags: 'fresh، other' }
+      sf.reload
+      expect(sf.folder_tags.map(&:name)).to match_array %w[kept old fresh other]
+      expect(sf.status).to eq 'complete'
+      expect(flash[:notice]).to eq I18n.t('scans.tags_added')
+    end
+
+    it 'reports an error when no tag is given' do
+      sf = create(:scan_folder)
+      post add_tags_scan_folder_path(sf), params: { new_tags: ' , ' }
+      expect(sf.reload.folder_tags).to be_empty
+      expect(flash[:error]).to eq I18n.t('scans.tags_required')
+    end
+
+    it 'offers the add-tags button on active folders only' do
+      create(:scan_folder, name: 'active-one')
+      create(:scan_folder, name: 'gone-one', status: 'deleted', deleted_at: 1.day.ago)
+      get scan_folders_path(status: 'deleted')
+      expect(Nokogiri::HTML(response.body).css('button.add-tags-btn')).to be_empty
+      get scan_folders_path
+      expect(Nokogiri::HTML(response.body).css('button.add-tags-btn').size).to eq 1
+    end
+
     it 'creates a typing task with documents in natural order and completes the folder' do
       allow(ScanStorage).to receive(:list_files)
         .and_return([{ name: 'file1.jpg', size: 1 }, { name: 'file2.jpg', size: 1 }, { name: 'file11.jpg', size: 1 }])

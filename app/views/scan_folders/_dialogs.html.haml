@@ -18,6 +18,16 @@
       = label_tag :new_tags, t('scans.new_tag')
       = text_field_tag :new_tags
     %p= submit_tag t('scans.postpone')
+#tags-modal{ title: t('scans.add_tags_title'), style: 'display:none;' }
+  = form_tag '', method: :post, id: 'tags-form' do
+    %p
+      = label_tag :add_tag_ids, t('scans.choose_tags')
+      %br
+      = select_tag 'tag_ids[]', options_from_collection_for_select(FolderTag.order(:name), :id, :name), multiple: true, id: 'add_tag_ids'
+    %p
+      = label_tag :add_new_tags, t('scans.new_tag')
+      = text_field_tag :new_tags, nil, id: 'add_new_tags'
+    %p= submit_tag t('scans.add_tags_submit')
 #task-modal{ title: t('scans.create_task_title'), style: 'display:none;' }
   = form_tag '', method: :post, id: 'task-form' do
     %p
@@ -50,11 +60,15 @@
     }
 
     // Not draggable: dragging sets pixel offsets, which the centering transform would shift.
-    $('#postpone-modal, #task-modal').dialog({ dialogClass: 'scans-dialog', autoOpen: false, modal: true, width: 420,
+    $('#postpone-modal, #task-modal, #tags-modal').dialog({ dialogClass: 'scans-dialog', autoOpen: false, modal: true, width: 420,
                                               draggable: false, open: function() { fitInViewport(this); } });
     $('.postpone-btn').click(function() {
       $('#postpone-form').attr('action', $(this).data('url'));
       $('#postpone-modal').dialog('open');
+    });
+    $('.add-tags-btn').click(function() {
+      $('#tags-form').attr('action', $(this).data('url'))[0].reset();
+      $('#tags-modal').dialog('open');
     });
     $('#year_of_death').on('input', function() {
       var n = parseInt(this.value, 10);

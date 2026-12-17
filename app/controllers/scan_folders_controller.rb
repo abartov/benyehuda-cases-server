@@ -118,9 +118,18 @@ class ScanFoldersController < ApplicationController
   def postpone
     year = params[:expiration_year].presence ||
            ScanFolder.expiration_from_death_year(params[:year_of_death])
-    tags = Array(params[:tag_ids]).reject(&:blank?).map { |id| FolderTag.find(id).name } +
-           params[:new_tags].to_s.split(/[,،]/)
-    @scan_folder.postpone!(expiration_year: year, tag_names: tags)
+    @scan_folder.postpone!(expiration_year: year, tag_names: requested_tag_names)
+    redirect_back fallback_location: scan_folders_path
+  end
+
+  def add_tags
+    names = requested_tag_names.map(&:strip).reject(&:blank?)
+    if names.empty?
+      flash[:error] = I18n.t('scans.tags_required')
+    else
+      @scan_folder.add_tags!(names)
+      flash[:notice] = I18n.t('scans.tags_added')
+    end
     redirect_back fallback_location: scan_folders_path
   end
 
@@ -174,6 +183,12 @@ class ScanFoldersController < ApplicationController
     else
       ScanStorage.presigned_url(scan_folder.name, filename)
     end
+  end
+
+  # Names of the tags chosen from the list (tag_ids[]) plus new ones typed in (comma-separated, Latin or Arabic comma).
+  def requested_tag_names
+    Array(params[:tag_ids]).reject(&:blank?).map { |id| FolderTag.find(id).name } +
+      params[:new_tags].to_s.split(/[,،]/)
   end
 
   def load_scan_folder

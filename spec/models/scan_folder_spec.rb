@@ -77,6 +77,14 @@ RSpec.describe ScanFolder, type: :model do
     expect(sf.task_id).to be_present
   end
 
+  it 'adds tags to the existing ones without duplicating or touching the status' do
+    sf = create(:scan_folder, status: 'approved', folder_tags: [create(:folder_tag, name: 'kept')])
+    sf.add_tags!(['kept', ' new ', ''])
+    sf.reload
+    expect(sf.folder_tags.map(&:name)).to match_array %w[kept new]
+    expect(sf.status).to eq 'approved'
+  end
+
   it 'archives by deleting stored files' do
     sf = create(:scan_folder, status: 'complete')
     expect(ScanStorage).to receive(:delete_direct_files).with(sf.name)

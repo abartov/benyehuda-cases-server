@@ -91,6 +91,22 @@ RSpec.describe 'Scan folder thumbnails modal', type: :system, js: true do
     expect(page).to have_no_css('#scan-loading', visible: true)
   end
 
+  it 'adds an existing and a new tag to a folder from the list' do
+    create(:folder_tag, name: 'existing-tag')
+    visit scan_folders_path
+    within("#scan-folder-#{folder.id}") { click_button I18n.t('scans.add_tags') }
+    within('#tags-modal') do
+      select 'existing-tag', from: 'add_tag_ids'
+      fill_in 'add_new_tags', with: 'brand-new'
+      click_button I18n.t('scans.add_tags_submit')
+    end
+    expect(page).to have_content(I18n.t('scans.tags_added'))
+    within("#scan-folder-#{folder.id}") do
+      expect(page).to have_css('.scans-tag', text: 'existing-tag')
+      expect(page).to have_css('.scans-tag', text: 'brand-new')
+    end
+  end
+
   describe 'postpone and create-task dialogs on a short viewport' do
     before do
       @window = page.driver.browser.manage.window

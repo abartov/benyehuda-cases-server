@@ -71,6 +71,11 @@ class ScanFolder < ApplicationRecord
     end
   end
 
+  # Adds to the folder's current tags (blank and duplicate names are ignored); status is untouched.
+  def add_tags!(names)
+    self.tag_names = folder_tags.map(&:name) + Array(names)
+  end
+
   class InvalidState < StandardError; end
 
   # Both transitions are only valid from 'raw'. Re-checked under a row lock, so a stale form (or a
