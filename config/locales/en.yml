@@ -649,6 +649,9 @@ en:
   remove: Remove
   save: Save
   scans:
+    add_tags: Add tag
+    add_tags_title: Add tags to the folder
+    add_tags_submit: Add
     all_statuses: All statuses
     already_converted: A task has already been created from this folder
     approve: Approve for task creation
@@ -702,6 +705,7 @@ en:
     pdf: PDF
     postpone: Postpone
     postpone_title: Postpone scan folder
+    remove_tag: Remove the tag %{tag}
     rotate: Rotate 90°
     save: Save
     saved: Saved
@@ -734,8 +738,11 @@ en:
       one: Ingest folder scanned; one folder added
       other: Ingest folder scanned; %{count} folders added
     sync_now: Scan the ingest folder now
+    tag_removed: The tag %{tag} was removed from the folder
     tags: Tags
     tags_manage: Manage tags
+    tags_added: The tags were added
+    tags_required: Please choose or type at least one tag
     task_created: The task was created
     task_files_too_large: 'The following files are too large to attach to the task (limit: %{max} MB): %{files}'
     task_metadata_reminder: Don't forget to fill in genre, project, nikud, etc.!

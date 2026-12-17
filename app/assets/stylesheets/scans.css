@@ -134,6 +134,27 @@
   color: #5b3a8a;
   font-size: 90%;
 }
+.scans-tag-link { color: inherit; }
+.scans-tag-remove-form { display: inline; }
+/* The x sits at the pill's trailing edge (left, in this right-to-left layout). The [type=submit] outranks
+   the generic `.scans-page input[type=submit]` button style, which must not apply here. */
+.scans-tag .scans-tag-remove[type=submit] {
+  display: inline;
+  margin: 0;
+  margin-inline-start: 6px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 2px;
+  background: none;
+  box-shadow: none;
+  color: #8a6bb5;
+  font-size: 110%;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+}
+.scans-tag .scans-tag-remove[type=submit]:hover,
+.scans-tag .scans-tag-remove[type=submit]:focus { background: none; color: #b00020; }
 .scans-empty { padding: 2em; text-align: center; background: #fff; border: 1px dashed #bbb; border-radius: 6px; }
 
 /* ---- Upload form ---- */
@@ -198,8 +219,8 @@
   direction: rtl;
   text-align: right;
 }
-a.scans-status, a.scans-tag { text-decoration: none; }
-a.scans-status:hover, a.scans-tag:hover { text-decoration: underline; }
+a.scans-status, a.scans-tag-link { text-decoration: none; }
+a.scans-status:hover, a.scans-tag-link:hover { text-decoration: underline; }
 
 /* ---- Loading indicator while a folder's thumbnails modal is being prepared ---- */
 #scan-loading {

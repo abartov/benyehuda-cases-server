@@ -633,6 +633,9 @@ he:
   remove: הסר
   save: שמירה
   scans:
+    add_tags: הוספת תגית
+    add_tags_title: הוספת תגיות לתיקייה
+    add_tags_submit: הוספה
     all_statuses: כל הסטטוסים
     already_converted: כבר נוצרה משימה מתיקייה זו
     approve: אישור ליצירת משימה
@@ -686,6 +689,7 @@ he:
     pdf: PDF
     postpone: דחייה
     postpone_title: דחיית תיקיית סריקות
+    remove_tag: הסרת התגית %{tag}
     rotate: סיבוב 90°
     save: שמירה
     saved: נשמר
@@ -718,8 +722,11 @@ he:
       one: נסרקה תיקיית הקליטה; נוספה תיקייה אחת
       other: נסרקה תיקיית הקליטה; נוספו %{count} תיקיות
     sync_now: סרוק את תיקיית הקליטה עכשיו
+    tag_removed: התגית %{tag} הוסרה מהתיקייה
     tags: תגיות
     tags_manage: ניהול תגיות
+    tags_added: התגיות נוספו
+    tags_required: יש לבחור או להקליד לפחות תגית אחת
     task_created: המשימה נוצרה
     task_files_too_large: 'הקבצים הבאים גדולים מדי לצירוף למשימה (הגבלה: %{max} מ"ב): %{files}'
     task_metadata_reminder: "לא לשכוח לעדכן שדות סוגה, מיזם, ניקוד, וכו'!"

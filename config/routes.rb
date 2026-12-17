@@ -85,6 +85,8 @@ Rails.application.routes.draw do
     member do
       post :approve
       post :postpone
+      post :add_tags
+      delete :remove_tag
       post :create_task
       delete :delete_file
       post :rotate_file
