@@ -172,7 +172,39 @@ RSpec.describe ScanStorage::DiskBackend do
     it 'rejects invalid paths' do
       ['', '../x', 'a//b', '.hidden'].each do |bad|
         expect { ScanStorage.create_folder(bad) }.to raise_error(ArgumentError), bad.inspect
+        expect { ScanStorage.delete_empty_folder(bad) }.to raise_error(ArgumentError), bad.inspect
       end
+    end
+
+    it 'tells empty folders from ones holding anything, or missing ones' do
+      ScanStorage.create_folder('E')
+      ScanStorage.create_folder('Parent')
+      ScanStorage.create_folder('Parent/Kid')
+      ScanStorage.upload('Files', 'a.jpg', StringIO.new('1'))
+      expect(ScanStorage.empty_folder?('E')).to be true
+      expect(ScanStorage.empty_folder?('Parent/Kid')).to be true
+      expect(ScanStorage.empty_folder?('Parent')).to be false
+      expect(ScanStorage.empty_folder?('Files')).to be false
+      expect(ScanStorage.empty_folder?('missing')).to be false
+    end
+
+    it 'deletes an empty folder, leaving its parent' do
+      ScanStorage.create_folder('Parent')
+      ScanStorage.create_folder('Parent/Kid')
+      ScanStorage.delete_empty_folder('Parent/Kid')
+      expect(ScanStorage.folder_exists?('Parent/Kid')).to be false
+      expect(ScanStorage.browse('')).to eq(folders: ['Parent'], files: [])
+      expect(ScanStorage.browse('Parent')).to eq(folders: [], files: [])
+      ScanStorage.create_folder('Parent/Kid') # can be created again
+      expect(ScanStorage.empty_folder?('Parent/Kid')).to be true
+    end
+
+    it 'never deletes anything under the folder, which then stays' do
+      ScanStorage.create_folder('P')
+      ScanStorage.upload('P/book', 'a.jpg', StringIO.new('1'))
+      ScanStorage.delete_empty_folder('P')
+      expect(ScanStorage.list_files('P/book').map { |f| f[:name] }).to eq ['a.jpg']
+      expect(ScanStorage.browse('')).to eq(folders: ['P'], files: [])
     end
   end
 end

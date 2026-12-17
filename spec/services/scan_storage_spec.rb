@@ -72,6 +72,21 @@ RSpec.describe ScanStorage do
     described_class.create_folder('עם עובד/new')
   end
 
+  it 'deletes only the folder marker of an empty folder' do
+    expect(client).to receive(:delete_object).with(hash_including(key: 'raw_scans/a/b/')).and_call_original
+    expect(client).not_to receive(:delete_objects)
+    described_class.delete_empty_folder('a/b')
+  end
+
+  it 'counts a folder as empty only if its marker is all it holds' do
+    stub_keys('e/')
+    expect(described_class.empty_folder?('e')).to be true
+    stub_keys('e/', 'e/x.jpg')
+    expect(described_class.empty_folder?('e')).to be false
+    stub_keys
+    expect(described_class.empty_folder?('e')).to be false
+  end
+
   it 'treats a folder marker as an existing folder that holds no scans' do
     stub_keys('empty/')
     expect(described_class.folder_exists?('empty')).to be true

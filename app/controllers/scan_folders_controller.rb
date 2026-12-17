@@ -1,6 +1,6 @@
 class ScanFoldersController < ApplicationController
   before_action :require_admin
-  before_action :load_scan_folder, except: %i[index new create new_folder create_folder file sync browse]
+  before_action :load_scan_folder, except: %i[index new create new_folder create_folder destroy_folder file sync browse]
   helper_method :display_url
   rescue_from ScanFolder::InvalidState, with: :invalid_state
 
@@ -99,6 +99,17 @@ class ScanFoldersController < ApplicationController
     ScanStorage.create_folder(path)
     flash[:notice] = I18n.t('scans.empty_folder_created', folder: path)
     redirect_to new_scan_folder_path(parent: path) # ready to upload into it
+  end
+
+  # Deletes an empty folder (as made by #create_folder); refuses any folder holding something.
+  def destroy_folder
+    path = params[:path].to_s
+    unless ScanStorage.valid_folder_path?(path) && ScanStorage.empty_folder?(path)
+      return render json: { error: I18n.t('scans.folder_not_empty') }, status: :unprocessable_entity
+    end
+
+    ScanStorage.delete_empty_folder(path)
+    render json: { ok: true, message: I18n.t('scans.empty_folder_deleted', folder: path) }
   end
 
   # Same logic as the scheduled `scans:sync` job.

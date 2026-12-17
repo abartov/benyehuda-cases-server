@@ -756,6 +756,10 @@ en:
     new_folder_title: 'Create an empty folder'
     create_folder: 'Create folder'
     empty_folder_created: 'The folder %{folder} was created. You can now upload scan folders into it.'
+    delete_empty_folder: 'Delete this empty folder'
+    confirm_delete_empty_folder: 'Delete the empty folder %{folder}?'
+    empty_folder_deleted: 'The folder %{folder} was deleted'
+    folder_not_empty: 'Only an existing empty folder can be deleted'
     uploaded_at: Upload date
     year_of_death: Year of death (expiry year is calculated automatically)
   show: Show
