@@ -212,6 +212,14 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(ScanStorage.list_objects(ScanStorage.folder_prefix('עם עובד/1950/child')).map { |o| File.basename(o[:key]) }).to eq ['scan.jpg']
     end
 
+    it 'keeps the chosen parent path verbatim, even with edge whitespace in a folder name' do
+      ScanStorage.upload('Publisher ', 'a.jpg', StringIO.new('x'))
+      ScanStorage.upload('Publisher', 'b.jpg', StringIO.new('x'))
+      post scan_folders_path, params: { name: ' kid ', parent: 'Publisher ', files: [file] }
+      expect(ScanFolder.find_by!(name: 'Publisher /kid').folder_tags.map(&:name)).to eq ['Publisher']
+      expect(ScanStorage.folder_exists?('Publisher/kid')).to be false
+    end
+
     it 'places the folder at the root when no parent is chosen' do
       post scan_folders_path, params: { name: 'rootling', parent: '', files: [file] }
       expect(ScanFolder.find_by!(name: 'rootling').folder_tags).to be_empty

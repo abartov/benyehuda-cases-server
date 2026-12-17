@@ -34,7 +34,9 @@ class ScanStorage
       return { folders: [], files: [] } unless dir.directory?
 
       entries = dir.children
-      { folders: entries.select(&:directory?).map { |e| e.basename.to_s },
+      # Like S3, where a folder exists only while some object lies under it: skip directories with no files.
+      folders = entries.select { |e| e.directory? && Dir.glob(e.join('**', '*').to_s).any? { |f| File.file?(f) } }
+      { folders: folders.map { |e| e.basename.to_s },
         files: entries.select(&:file?).map { |e| e.basename.to_s } }
     end
 

@@ -41,7 +41,7 @@ class ScanFoldersController < ApplicationController
 
   def create
     name = params[:name].to_s.strip
-    parent = params[:parent].to_s.strip
+    parent = params[:parent].to_s # verbatim: a picked storage path, whose names may have edge whitespace
     files = Array(params[:files]).select { |f| f.respond_to?(:original_filename) }
     return upload_error(:name_required) if name.blank? || name.include?('/') || name.start_with?('.')
     return upload_error(:files_required) if files.empty?

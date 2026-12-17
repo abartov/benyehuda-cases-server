@@ -685,6 +685,7 @@ en:
     parent_folder_selected: "Selected:"
     parent_folder_clear: Place at top level
     browse_loading: Loading...
+    browse_toggle: Expand or collapse the folder %{folder}
     browse_empty: (empty)
     browse_failed: Could not load the folder contents
     folder_name: Folder name
