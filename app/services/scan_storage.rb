@@ -104,6 +104,14 @@ class ScanStorage
       list_objects(folder_prefix(folder)).any?
     end
 
+    # An empty folder, to place uploads under later: S3's zero-byte folder marker object, keyed by the
+    # folder's prefix. It holds no scans, so it never becomes a ScanFolder itself.
+    def create_folder(folder)
+      raise ArgumentError, 'invalid folder path' unless valid_folder_path?(folder)
+
+      backend.put(folder_prefix(folder), StringIO.new(''), 'application/x-directory')
+    end
+
     def upload(folder, filename, io, content_type: nil)
       backend.put(key_for(folder, filename), io, content_type)
     end

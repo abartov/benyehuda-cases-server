@@ -21,6 +21,8 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(response).to redirect_to('/')
       get browse_scan_folders_path(format: :json)
       expect(response).to redirect_to('/')
+      post create_folder_scan_folders_path, params: { name: 'x' }
+      expect(response).to redirect_to('/')
     end
   end
 
@@ -249,6 +251,72 @@ RSpec.describe 'ScanFolders', type: :request do
       create(:scan_folder, name: 'newf')
       expect(ScanStorage).not_to receive(:upload)
       expect { post scan_folders_path, params: { name: 'newf', files: [file] } }.not_to change(ScanFolder, :count)
+    end
+  end
+
+  describe 'POST /scan_folders/create_folder' do
+    after { FileUtils.rm_rf(ScanStorage::DiskBackend.root) }
+
+    it 'shows the form' do
+      get new_folder_scan_folders_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("id='parent-tree'")
+    end
+
+    it 'creates an empty top-level folder, without a ScanFolder, and goes on to upload into it' do
+      expect { post create_folder_scan_folders_path, params: { name: ' Publisher ' } }.not_to change(ScanFolder, :count)
+      expect(ScanStorage.browse('')).to eq(folders: ['Publisher'], files: [])
+      expect(response).to redirect_to(new_scan_folder_path(parent: 'Publisher'))
+      follow_redirect!
+      expect(response.body).to include('value="Publisher"')
+    end
+
+    it 'creates an empty folder under an existing (possibly empty) folder' do
+      ScanStorage.create_folder('Publisher')
+      post create_folder_scan_folders_path, params: { name: '1950', parent: 'Publisher' }
+      expect(ScanStorage.browse('Publisher')).to eq(folders: ['1950'], files: [])
+      expect(response).to redirect_to(new_scan_folder_path(parent: 'Publisher/1950'))
+    end
+
+    it 'lets a scan folder be uploaded into the empty folder, tagged after its ancestors' do
+      ScanStorage.create_folder('Publisher')
+      ScanStorage.create_folder('Publisher/1950')
+      file = fixture_file_upload('spec/fixtures/files/scan.jpg', 'image/jpeg')
+      post scan_folders_path, params: { name: 'book', parent: 'Publisher/1950', files: [file] }
+      sf = ScanFolder.find_by!(name: 'Publisher/1950/book')
+      expect(sf.folder_tags.map(&:name)).to match_array %w[Publisher 1950]
+      expect(sf.copyright_expiration_year).to eq 1950
+    end
+
+    ['', ' ', 'a/b', '.hidden'].each do |bad|
+      it "rejects the name #{bad.inspect}" do
+        expect(ScanStorage).not_to receive(:create_folder)
+        post create_folder_scan_folders_path, params: { name: bad }
+        expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.name_required'))
+      end
+    end
+
+    ['../escape', '/abs', 'no-such-parent'].each do |bad|
+      it "rejects the parent #{bad.inspect}" do
+        expect(ScanStorage).not_to receive(:create_folder)
+        post create_folder_scan_folders_path, params: { name: 'kid', parent: bad }
+        expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.invalid_parent'))
+      end
+    end
+
+    it 'rejects a folder that already exists in storage' do
+      ScanStorage.upload('P/kid', 'a.jpg', StringIO.new('x'))
+      expect(ScanStorage).not_to receive(:create_folder)
+      post create_folder_scan_folders_path, params: { name: 'kid', parent: 'P' }
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.name_taken'))
+      expect(response.body).to include('value="P"') # keeps the chosen parent
+    end
+
+    it 'rejects the name of an existing ScanFolder' do
+      create(:scan_folder, name: 'taken')
+      expect(ScanStorage).not_to receive(:create_folder)
+      post create_folder_scan_folders_path, params: { name: 'taken' }
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.name_taken'))
     end
   end
 
