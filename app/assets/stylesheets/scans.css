@@ -154,6 +154,25 @@
   box-sizing: border-box;
 }
 
+/* ---- Parent folder picker (upload form) ---- */
+.scans-parent-picker { margin: 1em 0; }
+.scans-tree {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border: 1px solid #bfa8dc;
+  border-radius: 4px;
+}
+.scans-tree ul { list-style: none; margin: 0; padding: 0 1.2em 0 0; }
+.scans-tree > ul { padding: 0; }
+.scans-tree li { margin: 2px 0; }
+.scans-tree button { background: none; border: none; padding: 0 3px; cursor: pointer; font: inherit; }
+.scans-tree .tree-toggle { width: 1.4em; color: #6b4c9a; }
+.scans-tree .tree-name.selected { background: #ece3f7; font-weight: bold; border-radius: 3px; }
+.scans-tree .tree-file { padding-right: 1.6em; color: #777; font-size: 90%; }
+.scans-tree .tree-note { color: #999; font-style: italic; }
+
 /* ---- Dialogs ---- */
 #postpone-modal input[type=text], #postpone-modal input[type=number],
 #task-modal input[type=text], #scan-meta-form input[type=text] {

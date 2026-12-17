@@ -1,6 +1,6 @@
 class ScanFoldersController < ApplicationController
   before_action :require_admin
-  before_action :load_scan_folder, except: %i[index new create file sync]
+  before_action :load_scan_folder, except: %i[index new create file sync browse]
   helper_method :display_url
   rescue_from ScanFolder::InvalidState, with: :invalid_state
 
@@ -29,21 +29,39 @@ class ScanFoldersController < ApplicationController
 
   def new; end
 
+  # JSON listing of one level of the raw scans tree (blank path: the root).
+  def browse
+    path = params[:path].to_s
+    found = ScanStorage.browse(path)
+    render json: { folders: found[:folders].map { |n| { name: n, path: path.empty? ? n : "#{path}/#{n}" } },
+                   files: found[:files] }
+  rescue ArgumentError
+    head :bad_request
+  end
+
   def create
     name = params[:name].to_s.strip
+    parent = params[:parent].to_s.strip
     files = Array(params[:files]).select { |f| f.respond_to?(:original_filename) }
     return upload_error(:name_required) if name.blank? || name.include?('/') || name.start_with?('.')
     return upload_error(:files_required) if files.empty?
     return upload_error(:not_a_scan) unless files.all? { |f| ScanStorage.scan_file?(f.original_filename) }
     return upload_error(:files_too_large) if files.any? { |f| f.size >= ScanFolder::MAX_FILE_SIZE }
     return upload_error(:duplicate_filenames) if files.map { |f| File.basename(f.original_filename) }.uniq.size < files.size
+    return upload_error(:invalid_parent) if parent.present? && !(ScanStorage.valid_folder_path?(parent) && ScanStorage.folder_exists?(parent))
+
+    # Under a parent, the folder gets the same tags and expiration year SyncScanFolders would give it.
+    ancestors = parent.present? ? parent.split('/') : []
+    name = (ancestors + [name]).join('/')
     return upload_error(:name_taken) if ScanStorage.folder_exists?(name)
 
     # The unique row reserves the name atomically before anything is written: a concurrent upload or
     # scheduled discovery of the same name finds it (or makes us fail here) instead of racing us.
     begin
       @scan_folder = ScanFolder.create!(name: name, status: 'uploading', comment: params[:comment].presence,
-                                     title: params[:title].to_s.strip.presence, author: params[:author].to_s.strip.presence)
+                                     title: params[:title].to_s.strip.presence, author: params[:author].to_s.strip.presence,
+                                     copyright_expiration_year: SyncScanFolders.expiration_year_from(ancestors.last),
+                                     tag_names: ancestors)
     rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique
       return upload_error(:name_taken)
     end

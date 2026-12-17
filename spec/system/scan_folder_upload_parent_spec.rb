@@ -1,0 +1,61 @@
+require 'rails_helper'
+
+RSpec.describe 'Uploading a scan folder under an existing folder', type: :system, js: true do
+  let(:admin) { create(:user, :admin, :active_user) }
+
+  around do |ex|
+    old = ScanStorage.instance_variable_get(:@backend)
+    ScanStorage.backend = ScanStorage::DiskBackend.new
+    ex.run
+    FileUtils.rm_rf(ScanStorage::DiskBackend.root)
+    ScanStorage.backend = old
+  end
+
+  before do
+    allow_any_instance_of(ApplicationController).to receive(:require_user).and_return(true)
+    allow_any_instance_of(ApplicationController).to receive(:current_user).and_return(admin)
+    ScanStorage.upload('Publisher', 'cover.jpg', StringIO.new('x'))
+    ScanStorage.upload('Publisher/1950', 'old.jpg', StringIO.new('x'))
+    FileUtils.mkdir_p(Rails.root.join('spec/fixtures/files'))
+    File.binwrite(Rails.root.join('spec/fixtures/files/scan.jpg'), 'x') unless File.exist?(Rails.root.join('spec/fixtures/files/scan.jpg'))
+  end
+
+  def toggle(name)
+    find('.tree-name', text: name, exact_text: true).find(:xpath, 'preceding-sibling::button[contains(@class, "tree-toggle")]').click
+  end
+
+  it 'browses the tree lazily and uploads into the selected folder' do
+    visit new_scan_folder_path
+    expect(page).to have_css('#parent-display', text: I18n.t('scans.parent_folder_root'))
+    expect(page).to have_css('.tree-name', text: 'Publisher')
+    expect(page).to have_no_css('.tree-file') # nothing below the top level is fetched yet
+
+    toggle('Publisher')
+    expect(page).to have_css('.tree-file', text: 'cover.jpg')
+    toggle('1950')
+    expect(page).to have_css('.tree-file', text: 'old.jpg')
+
+    find('.tree-name', text: '1950').click
+    expect(page).to have_css('#parent-display', text: 'Publisher/1950')
+    expect(page).to have_css('.tree-name.selected', text: '1950')
+
+    fill_in 'name', with: 'New Book'
+    attach_file 'files', Rails.root.join('spec/fixtures/files/scan.jpg')
+    click_button I18n.t('scans.upload')
+
+    expect(page).to have_content(I18n.t('scans.folder_created'))
+    sf = ScanFolder.find_by!(name: 'Publisher/1950/New Book')
+    expect(sf.folder_tags.map(&:name)).to match_array %w[Publisher 1950]
+    expect(sf.copyright_expiration_year).to eq 1950
+  end
+
+  it 'goes back to the top level when the selection is cleared' do
+    visit new_scan_folder_path
+    find('.tree-name', text: 'Publisher').click
+    expect(page).to have_css('#parent-display', text: 'Publisher')
+    click_button I18n.t('scans.parent_folder_clear')
+    expect(page).to have_css('#parent-display', text: I18n.t('scans.parent_folder_root'))
+    expect(page).to have_no_css('.tree-name.selected')
+    expect(find('#parent', visible: false).value).to eq ''
+  end
+end

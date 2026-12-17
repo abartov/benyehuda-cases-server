@@ -29,6 +29,22 @@ class ScanStorage
       objects
     end
 
+    # Names of the immediate subfolders and files under prefix (which ends with '/').
+    def children(prefix)
+      folders = []
+      files = []
+      token = nil
+      loop do
+        resp = client.list_objects_v2(bucket: bucket, prefix: prefix, delimiter: '/', continuation_token: token)
+        folders.concat(resp.common_prefixes.map { |p| p.prefix.delete_prefix(prefix).chomp('/') })
+        files.concat(resp.contents.map { |o| o.key.delete_prefix(prefix) }.reject(&:empty?)) # '' is a folder marker
+        break unless resp.is_truncated
+
+        token = resp.next_continuation_token
+      end
+      { folders: folders, files: files }
+    end
+
     def put(key, io, content_type = nil)
       client.put_object(bucket: bucket, key: key, body: io, content_type: content_type)
     end

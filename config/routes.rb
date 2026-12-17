@@ -81,6 +81,7 @@ Rails.application.routes.draw do
   resources :scan_folders, only: %i[index show new create update destroy] do
     get :file, on: :collection # serves disk-backed scans in dev/test
     post :sync, on: :collection
+    get :browse, on: :collection # one level of the raw scans tree, for the upload form's folder picker
     member do
       post :approve
       post :postpone

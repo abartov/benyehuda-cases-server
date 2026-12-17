@@ -28,6 +28,16 @@ class ScanStorage
       end
     end
 
+    # Names of the immediate subfolders and files under prefix (which ends with '/').
+    def children(prefix)
+      dir = path_for(prefix)
+      return { folders: [], files: [] } unless dir.directory?
+
+      entries = dir.children
+      { folders: entries.select(&:directory?).map { |e| e.basename.to_s },
+        files: entries.select(&:file?).map { |e| e.basename.to_s } }
+    end
+
     def put(key, io, _content_type = nil)
       path = path_for(key)
       FileUtils.mkdir_p(path.dirname)

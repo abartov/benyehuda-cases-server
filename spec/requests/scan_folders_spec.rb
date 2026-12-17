@@ -19,6 +19,8 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(response).to redirect_to('/')
       post approve_scan_folder_path(create(:scan_folder))
       expect(response).to redirect_to('/')
+      get browse_scan_folders_path(format: :json)
+      expect(response).to redirect_to('/')
     end
   end
 
@@ -200,10 +202,67 @@ RSpec.describe 'ScanFolders', type: :request do
       expect([sf.status, sf.comment]).to eq %w[raw hi]
     end
 
+    it 'places the folder under the chosen parent, tagged and dated like a synced folder' do
+      ScanStorage.upload('עם עובד/1950', 'existing.jpg', StringIO.new('x'))
+      post scan_folders_path, params: { name: 'child', parent: 'עם עובד/1950', files: [file] }
+      sf = ScanFolder.find_by!(name: 'עם עובד/1950/child')
+      expect(sf.status).to eq 'raw'
+      expect(sf.folder_tags.map(&:name)).to match_array ['עם עובד', '1950']
+      expect(sf.copyright_expiration_year).to eq 1950
+      expect(ScanStorage.list_objects(ScanStorage.folder_prefix('עם עובד/1950/child')).map { |o| File.basename(o[:key]) }).to eq ['scan.jpg']
+    end
+
+    it 'places the folder at the root when no parent is chosen' do
+      post scan_folders_path, params: { name: 'rootling', parent: '', files: [file] }
+      expect(ScanFolder.find_by!(name: 'rootling').folder_tags).to be_empty
+    end
+
+    ['../escape', '/abs', 'a/./b', 'no-such-parent'].each do |bad|
+      it "rejects the parent #{bad.inspect}" do
+        expect(ScanStorage).not_to receive(:upload)
+        expect { post scan_folders_path, params: { name: 'kid', parent: bad, files: [file] } }.not_to change(ScanFolder, :count)
+        expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.invalid_parent'))
+      end
+    end
+
+    it 'rejects a name already taken under the chosen parent' do
+      ScanStorage.upload('P/kid', 'a.jpg', StringIO.new('x'))
+      expect { post scan_folders_path, params: { name: 'kid', parent: 'P', files: [file] } }.not_to change(ScanFolder, :count)
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.name_taken'))
+    end
+
+    it 'keeps the chosen parent when re-rendering the form after an error' do
+      ScanStorage.upload('P', 'a.jpg', StringIO.new('x'))
+      post scan_folders_path, params: { name: '', parent: 'P', files: [file] }
+      expect(response.body).to include('value="P"')
+    end
+
     it 'rejects a duplicate name' do
       create(:scan_folder, name: 'newf')
       expect(ScanStorage).not_to receive(:upload)
       expect { post scan_folders_path, params: { name: 'newf', files: [file] } }.not_to change(ScanFolder, :count)
+    end
+  end
+
+  describe 'GET /scan_folders/browse' do
+    after { FileUtils.rm_rf(ScanStorage::DiskBackend.root) }
+
+    it 'lists the subfolders (with their full paths) and files of a folder' do
+      ScanStorage.upload('A', 'a.jpg', StringIO.new('1'))
+      ScanStorage.upload('A/B', 'b.jpg', StringIO.new('2'))
+      get browse_scan_folders_path(path: 'A', format: :json)
+      expect(response.parsed_body).to eq('folders' => [{ 'name' => 'B', 'path' => 'A/B' }], 'files' => ['a.jpg'])
+    end
+
+    it 'lists the root when no path is given' do
+      ScanStorage.upload('A', 'a.jpg', StringIO.new('1'))
+      get browse_scan_folders_path(format: :json)
+      expect(response.parsed_body['folders']).to eq [{ 'name' => 'A', 'path' => 'A' }]
+    end
+
+    it 'rejects a path escaping the scans root' do
+      get browse_scan_folders_path(path: '../secret', format: :json)
+      expect(response).to have_http_status(:bad_request)
     end
   end
 

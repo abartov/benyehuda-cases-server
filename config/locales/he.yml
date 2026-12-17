@@ -663,6 +663,14 @@ he:
     filter_tags: תגיות (ניתן לבחור כמה)
     folder_created: התיקייה הועלתה
     folder_deleted: התיקייה נמחקה
+    invalid_parent: תיקיית האב שנבחרה אינה קיימת
+    parent_folder: מיקום תחת תיקייה (לא חובה)
+    parent_folder_root: רמה עליונה (ללא תיקיית אב)
+    parent_folder_selected: "נבחרה:"
+    parent_folder_clear: מיקום ברמה העליונה
+    browse_loading: טוען...
+    browse_empty: (ריקה)
+    browse_failed: לא ניתן לטעון את תוכן התיקייה
     folder_name: שם התיקייה
     invalid_state: הפעולה אינה אפשרית במצב הנוכחי של התיקייה (ייתכן שהיא שונתה בינתיים)
     loading_folder: טוען את התיקייה...
