@@ -133,6 +133,14 @@ class ScanFoldersController < ApplicationController
     redirect_back fallback_location: scan_folders_path
   end
 
+  # Untags the folder only; the tag itself (and its use on other folders) stays.
+  def remove_tag
+    tag = FolderTag.find(params.require(:tag_id))
+    @scan_folder.folder_taggings.where(folder_tag: tag).destroy_all
+    flash[:notice] = I18n.t('scans.tag_removed', tag: tag.name)
+    redirect_back fallback_location: scan_folders_path
+  end
+
   def create_task
     task = CreateTaskFromScanFolder.call(@scan_folder, user: current_user, title: params[:title],
                                                        author: params[:author])

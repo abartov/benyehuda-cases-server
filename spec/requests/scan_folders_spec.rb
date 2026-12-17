@@ -311,6 +311,28 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(flash[:error]).to eq I18n.t('scans.tags_required')
     end
 
+    it 'removes one tag from a folder, keeping its other tags and the tag itself' do
+      gone = create(:folder_tag, name: 'gone')
+      sf = create(:scan_folder, status: 'postponed', folder_tags: [gone, create(:folder_tag, name: 'stays')])
+      other = create(:scan_folder, folder_tags: [gone])
+      delete remove_tag_scan_folder_path(sf, tag_id: gone.id)
+      expect(sf.reload.folder_tags.map(&:name)).to eq ['stays']
+      expect(sf.status).to eq 'postponed'
+      expect(other.reload.folder_tags).to eq [gone]
+      expect(FolderTag.exists?(gone.id)).to be true
+      expect(flash[:notice]).to eq I18n.t('scans.tag_removed', tag: 'gone')
+    end
+
+    it 'shows a remove button on the tag pills of active folders only' do
+      tag = create(:folder_tag, name: 'pill')
+      create(:scan_folder, name: 'gone-tagged', status: 'deleted', deleted_at: 1.day.ago, folder_tags: [tag])
+      get scan_folders_path(status: 'deleted')
+      expect(Nokogiri::HTML(response.body).css('.scans-tag .scans-tag-remove')).to be_empty
+      create(:scan_folder, name: 'live-tagged', folder_tags: [tag])
+      get scan_folders_path
+      expect(Nokogiri::HTML(response.body).css('.scans-tag .scans-tag-remove').size).to eq 1
+    end
+
     it 'offers the add-tags button on active folders only' do
       create(:scan_folder, name: 'active-one')
       create(:scan_folder, name: 'gone-one', status: 'deleted', deleted_at: 1.day.ago)

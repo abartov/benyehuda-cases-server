@@ -688,6 +688,7 @@ he:
     pdf: PDF
     postpone: דחייה
     postpone_title: דחיית תיקיית סריקות
+    remove_tag: הסרת התגית %{tag}
     rotate: סיבוב 90°
     save: שמירה
     saved: נשמר
@@ -720,6 +721,7 @@ he:
       one: נסרקה תיקיית הקליטה; נוספה תיקייה אחת
       other: נסרקה תיקיית הקליטה; נוספו %{count} תיקיות
     sync_now: סרוק את תיקיית הקליטה עכשיו
+    tag_removed: התגית %{tag} הוסרה מהתיקייה
     tags: תגיות
     tags_manage: ניהול תגיות
     tags_added: התגיות נוספו

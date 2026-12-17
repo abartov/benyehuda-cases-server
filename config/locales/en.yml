@@ -704,6 +704,7 @@ en:
     pdf: PDF
     postpone: Postpone
     postpone_title: Postpone scan folder
+    remove_tag: Remove the tag %{tag}
     rotate: Rotate 90°
     save: Save
     saved: Saved
@@ -736,6 +737,7 @@ en:
       one: Ingest folder scanned; one folder added
       other: Ingest folder scanned; %{count} folders added
     sync_now: Scan the ingest folder now
+    tag_removed: The tag %{tag} was removed from the folder
     tags: Tags
     tags_manage: Manage tags
     tags_added: The tags were added

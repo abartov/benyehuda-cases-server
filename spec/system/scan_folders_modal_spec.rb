@@ -107,6 +107,19 @@ RSpec.describe 'Scan folder thumbnails modal', type: :system, js: true do
     end
   end
 
+  it 'removes a tag by clicking the x on its pill' do
+    folder.update!(folder_tags: [create(:folder_tag, name: 'drop-me'), create(:folder_tag, name: 'keep-me')])
+    visit scan_folders_path
+    within("#scan-folder-#{folder.id}") do
+      find('.scans-tag', text: 'drop-me').find('.scans-tag-remove').click
+    end
+    expect(page).to have_content(I18n.t('scans.tag_removed', tag: 'drop-me'))
+    within("#scan-folder-#{folder.id}") do
+      expect(page).to have_no_css('.scans-tag', text: 'drop-me')
+      expect(page).to have_css('.scans-tag', text: 'keep-me')
+    end
+  end
+
   describe 'postpone and create-task dialogs on a short viewport' do
     before do
       @window = page.driver.browser.manage.window
