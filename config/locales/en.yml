@@ -752,6 +752,10 @@ en:
     total_size: Total size
     upload: Upload scans
     upload_title: Upload scan folder
+    new_folder: 'Create empty folder'
+    new_folder_title: 'Create an empty folder'
+    create_folder: 'Create folder'
+    empty_folder_created: 'The folder %{folder} was created. You can now upload scan folders into it.'
     uploaded_at: Upload date
     year_of_death: Year of death (expiry year is calculated automatically)
   show: Show

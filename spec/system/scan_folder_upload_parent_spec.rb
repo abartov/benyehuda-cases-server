@@ -78,4 +78,30 @@ RSpec.describe 'Uploading a scan folder under an existing folder', type: :system
     expect(page).to have_no_css('.tree-name.selected')
     expect(find('#parent', visible: false).value).to eq ''
   end
+
+  it 'creates an empty folder under a chosen one, then uploads into it' do
+    visit new_scan_folder_path
+    click_link I18n.t('scans.new_folder')
+    toggle('Publisher')
+    find('.tree-name', text: '1950').click
+    fill_in 'name', with: 'Series'
+    click_button I18n.t('scans.create_folder')
+
+    expect(page).to have_content(I18n.t('scans.empty_folder_created', folder: 'Publisher/1950/Series'))
+    expect(page).to have_css('#parent-display', text: 'Publisher/1950/Series')
+    expect(ScanFolder.where(name: 'Publisher/1950/Series')).to be_empty
+
+    fill_in 'name', with: 'Book'
+    attach_file 'files', Rails.root.join('spec/fixtures/files/scan.jpg')
+    click_button I18n.t('scans.upload')
+    expect(page).to have_content(I18n.t('scans.folder_created'))
+    expect(ScanFolder.find_by!(name: 'Publisher/1950/Series/Book').folder_tags.map(&:name)).to match_array %w[Publisher 1950 Series]
+  end
+
+  it 'shows an empty folder in the tree' do
+    ScanStorage.create_folder('Fresh')
+    visit new_scan_folder_path
+    toggle('Fresh')
+    expect(page).to have_css('.tree-note', text: I18n.t('scans.browse_empty'))
+  end
 end

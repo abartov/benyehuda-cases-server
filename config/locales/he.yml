@@ -736,6 +736,10 @@ he:
     total_size: גודל כולל
     upload: העלאת סריקות
     upload_title: העלאת תיקיית סריקות
+    new_folder: 'יצירת תיקייה ריקה'
+    new_folder_title: 'יצירת תיקייה ריקה'
+    create_folder: 'יצירת התיקייה'
+    empty_folder_created: 'התיקייה %{folder} נוצרה. אפשר כעת להעלות לתוכה תיקיות סריקות.'
     uploaded_at: תאריך העלאה
     year_of_death: שנת פטירה (תחשב את שנת הפקיעה אוטומטית)
   show: תצוגה

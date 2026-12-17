@@ -141,4 +141,48 @@ RSpec.describe ScanStorage::DiskBackend do
       expect { ScanStorage.split_pdf('s', 'a.jpg') }.to raise_error(ArgumentError)
     end
   end
+  describe 'empty folders' do
+    it 'creates a folder that exists, is browsable, and holds no files' do
+      ScanStorage.create_folder('Top')
+      ScanStorage.create_folder('Top/Sub')
+      expect(ScanStorage.folder_exists?('Top')).to be true
+      expect(ScanStorage.folder_exists?('Top/Sub')).to be true
+      expect(ScanStorage.browse('')).to eq(folders: ['Top'], files: [])
+      expect(ScanStorage.browse('Top')).to eq(folders: ['Sub'], files: [])
+      expect(ScanStorage.browse('Top/Sub')).to eq(folders: [], files: [])
+      expect(ScanStorage.list_files('Top/Sub')).to eq []
+      expect(ScanStorage.discover_folders).to eq []
+    end
+
+    it 'keeps the folder listed after files are added and removed under it' do
+      ScanStorage.create_folder('P')
+      ScanStorage.upload('P/book', 'a.jpg', StringIO.new('1'))
+      expect(ScanStorage.browse('P')).to eq(folders: ['book'], files: [])
+      expect(ScanStorage.discover_folders).to eq [['P/book', ['P']]]
+      ScanStorage.delete_folder('P/book')
+      expect(ScanStorage.browse('')).to eq(folders: ['P'], files: [])
+    end
+
+    it 'does not mistake a folder named like a scan for a scan' do
+      ScanStorage.create_folder('empty.jpg')
+      ScanStorage.create_folder('Publisher')
+      ScanStorage.create_folder('Publisher/Series.pdf')
+      expect(ScanStorage.discover_folders).to eq []
+      expect(ScanStorage.list_files('Publisher')).to eq []
+      expect(ScanStorage.browse('Publisher')).to eq(folders: ['Series.pdf'], files: [])
+      expect(SyncScanFolders.call).to eq 0
+    end
+
+    it 'is removed by deleting the folder' do
+      ScanStorage.create_folder('gone')
+      ScanStorage.delete_folder('gone')
+      expect(ScanStorage.folder_exists?('gone')).to be false
+    end
+
+    it 'rejects invalid paths' do
+      ['', '../x', 'a//b', '.hidden'].each do |bad|
+        expect { ScanStorage.create_folder(bad) }.to raise_error(ArgumentError), bad.inspect
+      end
+    end
+  end
 end

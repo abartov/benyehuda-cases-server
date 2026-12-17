@@ -1,0 +1,9 @@
+= set_tab :scans, t('scans.new_folder_title')
+= render 'scan_folders/nav'
+= form_tag create_folder_scan_folders_path, class: 'scans-form scans-page' do
+  %p
+    = label_tag :name, t('scans.folder_name')
+    %br
+    = text_field_tag :name, params[:name]
+  = render 'scan_folders/parent_picker'
+  %p= submit_tag t('scans.create_folder')

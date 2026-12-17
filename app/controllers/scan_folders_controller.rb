@@ -1,6 +1,6 @@
 class ScanFoldersController < ApplicationController
   before_action :require_admin
-  before_action :load_scan_folder, except: %i[index new create file sync browse]
+  before_action :load_scan_folder, except: %i[index new create new_folder create_folder file sync browse]
   helper_method :display_url
   rescue_from ScanFolder::InvalidState, with: :invalid_state
 
@@ -82,6 +82,23 @@ class ScanFoldersController < ApplicationController
     @scan_folder.update!(status: 'raw') # only now can it be approved or converted
     flash[:notice] = I18n.t('scans.folder_created')
     redirect_to scan_folders_path
+  end
+
+  def new_folder; end
+
+  # An empty folder (no scans, so no ScanFolder record), for later uploads to be placed under.
+  def create_folder
+    name = params[:name].to_s.strip
+    parent = params[:parent].to_s # verbatim, as in #create
+    return folder_error(:name_required) if name.blank? || name.include?('/') || name.start_with?('.')
+    return folder_error(:invalid_parent) if parent.present? && !(ScanStorage.valid_folder_path?(parent) && ScanStorage.folder_exists?(parent))
+
+    path = parent.present? ? "#{parent}/#{name}" : name
+    return folder_error(:name_taken) if ScanStorage.folder_exists?(path) || ScanFolder.exists?(name: path)
+
+    ScanStorage.create_folder(path)
+    flash[:notice] = I18n.t('scans.empty_folder_created', folder: path)
+    redirect_to new_scan_folder_path(parent: path) # ready to upload into it
   end
 
   # Same logic as the scheduled `scans:sync` job.
@@ -211,6 +228,11 @@ class ScanFoldersController < ApplicationController
   def invalid_state(error)
     flash[:error] = error.message
     redirect_back fallback_location: scan_folders_path
+  end
+
+  def folder_error(key)
+    flash.now[:error] = I18n.t("scans.#{key}")
+    render :new_folder
   end
 
   def upload_error(key)

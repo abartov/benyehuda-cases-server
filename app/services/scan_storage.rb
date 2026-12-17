@@ -77,7 +77,8 @@ class ScanStorage
     def discover_folders
       folders = list_objects.filter_map do |o|
         rel = o[:key].delete_prefix("#{ROOT}/")
-        next unless rel.include?('/') && scan_file?(rel)
+        # A folder marker ('a/b.pdf/') is no scan, though its name may end like one.
+        next unless rel.include?('/') && !rel.end_with?('/') && scan_file?(rel)
 
         File.dirname(rel)
       end.uniq
@@ -102,6 +103,14 @@ class ScanStorage
 
     def folder_exists?(folder)
       list_objects(folder_prefix(folder)).any?
+    end
+
+    # An empty folder, to place uploads under later: S3's zero-byte folder marker object, keyed by the
+    # folder's prefix. It holds no scans, so it never becomes a ScanFolder itself.
+    def create_folder(folder)
+      raise ArgumentError, 'invalid folder path' unless valid_folder_path?(folder)
+
+      backend.put(folder_prefix(folder), StringIO.new(''), 'application/x-directory')
     end
 
     def upload(folder, filename, io, content_type: nil)

@@ -66,4 +66,23 @@ RSpec.describe ScanStorage do
   it 'refuses to rotate non-images' do
     expect { described_class.rotate('f', 'a.pdf') }.to raise_error(ArgumentError)
   end
+
+  it 'creates an empty folder as a zero-byte folder marker' do
+    expect(client).to receive(:put_object).with(hash_including(key: 'raw_scans/עם עובד/new/')).and_call_original
+    described_class.create_folder('עם עובד/new')
+  end
+
+  it 'treats a folder marker as an existing folder that holds no scans' do
+    stub_keys('empty/')
+    expect(described_class.folder_exists?('empty')).to be true
+    expect(described_class.list_files('empty')).to eq []
+    expect(described_class.discover_folders).to eq []
+  end
+
+  it 'does not mistake folder markers named like scans for scans' do
+    stub_keys('Publisher/Series.pdf/', 'empty.jpg/')
+    expect(described_class.discover_folders).to eq []
+    expect(described_class.list_files('Publisher')).to eq []
+  end
+
 end
