@@ -163,6 +163,16 @@ RSpec.describe ScanStorage::DiskBackend do
       expect(ScanStorage.browse('')).to eq(folders: ['P'], files: [])
     end
 
+    it 'does not mistake a folder named like a scan for a scan' do
+      ScanStorage.create_folder('empty.jpg')
+      ScanStorage.create_folder('Publisher')
+      ScanStorage.create_folder('Publisher/Series.pdf')
+      expect(ScanStorage.discover_folders).to eq []
+      expect(ScanStorage.list_files('Publisher')).to eq []
+      expect(ScanStorage.browse('Publisher')).to eq(folders: ['Series.pdf'], files: [])
+      expect(SyncScanFolders.call).to eq 0
+    end
+
     it 'is removed by deleting the folder' do
       ScanStorage.create_folder('gone')
       ScanStorage.delete_folder('gone')

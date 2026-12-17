@@ -77,7 +77,8 @@ class ScanStorage
     def discover_folders
       folders = list_objects.filter_map do |o|
         rel = o[:key].delete_prefix("#{ROOT}/")
-        next unless rel.include?('/') && scan_file?(rel)
+        # A folder marker ('a/b.pdf/') is no scan, though its name may end like one.
+        next unless rel.include?('/') && !rel.end_with?('/') && scan_file?(rel)
 
         File.dirname(rel)
       end.uniq

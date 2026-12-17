@@ -94,4 +94,10 @@ RSpec.describe ScanStorage do
     expect(described_class.discover_folders).to eq []
   end
 
+  it 'does not mistake folder markers named like scans for scans' do
+    stub_keys('Publisher/Series.pdf/', 'empty.jpg/')
+    expect(described_class.discover_folders).to eq []
+    expect(described_class.list_files('Publisher')).to eq []
+  end
+
 end
