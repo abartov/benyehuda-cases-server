@@ -672,6 +672,7 @@ he:
     parent_folder_selected: "נבחרה:"
     parent_folder_clear: מיקום ברמה העליונה
     browse_loading: טוען...
+    browse_toggle: פתיחה או סגירה של התיקייה %{folder}
     browse_empty: (ריקה)
     browse_failed: לא ניתן לטעון את תוכן התיקייה
     folder_name: שם התיקייה

@@ -49,6 +49,26 @@ RSpec.describe 'Uploading a scan folder under an existing folder', type: :system
     expect(sf.copyright_expiration_year).to eq 1950
   end
 
+  it 'names each expand control after its folder' do
+    visit new_scan_folder_path
+    expect(page).to have_css(".tree-toggle[aria-label='#{I18n.t('scans.browse_toggle', folder: 'Publisher')}'][aria-expanded='false']")
+  end
+
+  it 'retries loading a folder whose contents failed to load' do
+    calls = 0
+    allow(ScanStorage).to receive(:browse).and_wrap_original do |m, path|
+      raise ArgumentError, 'transient' if path == 'Publisher' && (calls += 1) == 1
+
+      m.call(path)
+    end
+    visit new_scan_folder_path
+    toggle('Publisher')
+    expect(page).to have_css('.tree-note', text: I18n.t('scans.browse_failed'))
+    toggle('Publisher') # collapse
+    toggle('Publisher') # reopen: fetched again
+    expect(page).to have_css('.tree-file', text: 'cover.jpg')
+  end
+
   it 'goes back to the top level when the selection is cleared' do
     visit new_scan_folder_path
     find('.tree-name', text: 'Publisher').click
