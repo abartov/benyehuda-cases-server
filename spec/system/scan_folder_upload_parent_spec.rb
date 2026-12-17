@@ -129,6 +129,20 @@ RSpec.describe 'Uploading a scan folder under an existing folder', type: :system
       expect(ScanStorage.folder_exists?('Fresh')).to be false
     end
 
+    it 'drops (and deselects) an unmarked parent that vanished along with its last child' do
+      ScanStorage.create_folder('Publisher/Ghost/Inner') # Ghost exists only through Inner's marker
+      visit new_folder_scan_folders_path
+      toggle('Publisher')
+      toggle('Ghost')
+      find('.tree-name', text: 'Ghost').click
+      expect(page).to have_css('#parent-display', text: 'Publisher/Ghost')
+      toggle('Inner')
+      accept_confirm { click_button I18n.t('scans.delete_empty_folder') }
+      expect(page).to have_no_css('.tree-name', text: 'Ghost')
+      expect(page).to have_css('.tree-name', text: '1950') # Publisher's level was reloaded
+      expect(page).to have_css('#parent-display', text: I18n.t('scans.parent_folder_root'))
+    end
+
     it 'keeps the folder when the confirmation is dismissed' do
       visit new_folder_scan_folders_path
       toggle('Fresh')

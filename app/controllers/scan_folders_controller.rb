@@ -109,7 +109,11 @@ class ScanFoldersController < ApplicationController
     end
 
     ScanStorage.delete_empty_folder(path)
-    render json: { ok: true, message: I18n.t('scans.empty_folder_deleted', folder: path) }
+    # An ancestor with no marker of its own vanished too if the deleted marker was all it held, so the
+    # picker refreshes from the nearest ancestor still there ('' for the root).
+    ancestors = path.split('/')[0...-1]
+    surviving = ancestors.size.downto(1).map { |n| ancestors.first(n).join('/') }.find { |a| ScanStorage.folder_exists?(a) }
+    render json: { ok: true, message: I18n.t('scans.empty_folder_deleted', folder: path), refresh: surviving.to_s }
   end
 
   # Same logic as the scheduled `scans:sync` job.

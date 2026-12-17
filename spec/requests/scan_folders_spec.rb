@@ -333,6 +333,19 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(response.parsed_body['message']).to eq I18n.t('scans.empty_folder_deleted', folder: 'P/kid')
       expect(ScanStorage.folder_exists?('P/kid')).to be false
       expect(ScanStorage.folder_exists?('P')).to be true
+      expect(response.parsed_body['refresh']).to eq 'P'
+    end
+
+    it 'points the picker at the nearest ancestor still there, as unmarked ancestors vanish with their last child' do
+      ScanStorage.upload('Top', 'a.jpg', StringIO.new('x'))
+      ScanStorage.create_folder('Top/Bare/Deeper/kid') # neither Bare nor Deeper has a marker
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'Top/Bare/Deeper/kid' }
+      expect(response.parsed_body['refresh']).to eq 'Top'
+      expect(ScanStorage.folder_exists?('Top/Bare')).to be false
+
+      ScanStorage.create_folder('Lone/kid')
+      delete destroy_folder_scan_folders_path(format: :json), params: { path: 'Lone/kid' }
+      expect(response.parsed_body['refresh']).to eq ''
     end
 
     it 'refuses a folder holding files or subfolders' do
