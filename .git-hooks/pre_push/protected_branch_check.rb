@@ -4,7 +4,9 @@
 module Overcommit
   module Hook
     module PrePush
-      # Prevents pushes to protected branches
+      # Prevents pushes to protected branches, except promoting commits that
+      # are already on the remote's master (e.g. fast-forwarding production
+      # to reviewed, merged code).
       class ProtectedBranchCheck < Base
         PROTECTED_BRANCHES = %w[master main dragula production staging].freeze
 
@@ -12,13 +14,12 @@ module Overcommit
           return :pass if pushed_refs.empty?
 
           protected_pushes = pushed_refs.select do |pushed_ref|
-            remote_branch = pushed_ref.remote_ref.split('/').last
-            PROTECTED_BRANCHES.include?(remote_branch)
+            PROTECTED_BRANCHES.include?(branch_name(pushed_ref)) && !promotion_of_reviewed_code?(pushed_ref)
           end
 
           return :pass if protected_pushes.empty?
 
-          remote_branch = protected_pushes.first.remote_ref.split('/').last
+          remote_branch = branch_name(protected_pushes.first)
 
           error_message = <<~ERROR
 
@@ -51,6 +52,21 @@ module Overcommit
           ERROR
 
           [:fail, error_message]
+        end
+
+        private
+
+        def branch_name(pushed_ref)
+          pushed_ref.remote_ref.sub(%r{\Arefs/heads/}, '')
+        end
+
+        # A non-destructive push of a commit already reachable from the
+        # remote's master has been reviewed via PR, so it's safe to promote.
+        def promotion_of_reviewed_code?(pushed_ref)
+          return false if pushed_ref.deleted? || pushed_ref.forced?
+
+          execute(%W[git merge-base --is-ancestor #{pushed_ref.local_sha1}
+                     refs/remotes/#{remote_name}/master]).success?
         end
       end
     end
