@@ -2,8 +2,6 @@ class TaskIdleReminder < ApplicationRecord
   belongs_to :task
   belongs_to :user
 
-  validates :task_id, presence: true
-  validates :user_id, presence: true
   validates :sent_at, presence: true
 
   # Find the last reminder sent for a specific task and user combination

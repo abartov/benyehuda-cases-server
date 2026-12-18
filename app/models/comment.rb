@@ -1,5 +1,5 @@
 class Comment < ActiveRecord::Base
-  belongs_to :task
+  belongs_to :task, required: false
   belongs_to :user
 
   include ActsAsAuditable
@@ -13,7 +13,6 @@ class Comment < ActiveRecord::Base
   validates :message, :length => {:in => 2..4096}, :allow_nil => false, :allow_blank => false
   # was: validates_presence_of :task, but - http://agaskar.com/post/396150446/has-many-through-accepts-nested-attributes-for-and
   # indeed hard to google for
-  validates :user_id, :presence => true
 
 #  attr_accessible :message, :editor_eyes_only
 

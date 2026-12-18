@@ -1,8 +1,7 @@
 class VolunteerRequest < ActiveRecord::Base
   belongs_to :user
-  belongs_to :approver, class_name: 'User'
+  belongs_to :approver, class_name: 'User', required: false
 
-  validates :user_id, presence: true
   validates :preferences, length: { within: 8..4096 }
 
   accepts_nested_attributes_for :user, allow_destroy: false

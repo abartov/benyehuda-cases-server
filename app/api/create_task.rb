@@ -1,5 +1,5 @@
 class CreateTask < Grape::API
-  helpers ApiHelpers::AuthenticationHelper
+  helpers APIHelpers::AuthenticationHelper
   before { restrict_access_to_developers }
 
   desc 'End-point for the CreateTask API action'
@@ -25,7 +25,7 @@ class CreateTask < Grape::API
           editor_id: tasks_user.id,
           full_nikkud: params[:full_nikkud])
         task.save!
-        present task, with: Entities::ApiTaskEntity
+        present task, with: Entities::APITaskEntity
         status 200
       else
         error_code = ErrorCodes::KEY_WITHOUT_WRITE_ACCESS
