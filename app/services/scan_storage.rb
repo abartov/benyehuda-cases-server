@@ -159,6 +159,16 @@ class ScanStorage
       backend.get(key_for(folder, filename))
     end
 
+    # Yields the file, opened from a temp copy bearing its own name (so its type can be detected),
+    # without loading it into memory; the copy is removed afterwards.
+    def download(folder, filename)
+      Dir.mktmpdir('scan') do |dir|
+        path = File.join(dir, File.basename(filename))
+        backend.download(key_for(folder, filename), path)
+        File.open(path, 'rb') { |file| yield file }
+      end
+    end
+
     # A URL the browser can fetch the file from.
     def presigned_url(folder, filename, expires_in: 3600)
       backend.url(key_for(folder, filename), expires_in)

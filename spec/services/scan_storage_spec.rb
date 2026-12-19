@@ -22,6 +22,13 @@ RSpec.describe ScanStorage do
                                                              ['solo', []]]
   end
 
+  it 'downloads a scan by streaming it to disk rather than into memory' do
+    client.stub_responses(:get_object, body: 'scan-bytes')
+    expect(client).to receive(:get_object).with(hash_including(key: 'raw_scans/f/1.jpg', response_target: kind_of(String)))
+                                          .and_call_original
+    ScanStorage.download('f', '1.jpg') { |file| expect(file.read).to eq 'scan-bytes' }
+  end
+
   it 'deletes a folder' do
     stub_keys('f/1.jpg', 'f/2.jpg')
     expect(client).to receive(:delete_objects).and_call_original
