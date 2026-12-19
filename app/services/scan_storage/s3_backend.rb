@@ -53,6 +53,11 @@ class ScanStorage
       client.get_object(bucket: bucket, key: key).body.read
     end
 
+    # Streams the object to a local file, never holding it whole in memory.
+    def download(key, path)
+      client.get_object(bucket: bucket, key: key, response_target: path)
+    end
+
     def delete(key)
       client.delete_object(bucket: bucket, key: key)
     end

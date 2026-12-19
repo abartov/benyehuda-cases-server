@@ -56,6 +56,10 @@ class ScanStorage
       File.binread(file_for(key))
     end
 
+    def download(key, path)
+      FileUtils.cp(file_for(key), path)
+    end
+
     def delete(key)
       FileUtils.rm_f(file_for(key))
     end

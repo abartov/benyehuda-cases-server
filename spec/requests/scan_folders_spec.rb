@@ -469,21 +469,26 @@ RSpec.describe 'ScanFolders', type: :request do
     end
 
     it 'creates a typing task with documents in natural order and completes the folder' do
-      allow(ScanStorage).to receive(:list_files)
-        .and_return([{ name: 'file1.jpg', size: 1 }, { name: 'file2.jpg', size: 1 }, { name: 'file11.jpg', size: 1 }])
-      allow(ScanStorage).to receive(:read).and_return('data')
-      allow_any_instance_of(Document).to receive(:save).and_return(true)
-      allow(Document).to receive(:create!) { |attrs| attrs }
+      allow(ScanStorage).to receive(:list_files).and_call_original # read the files uploaded below
       sf = create(:scan_folder, status: 'approved')
+      %w[file2.jpg file11.jpg file1.jpg].each { |n| ScanStorage.upload(sf.name, n, StringIO.new("data of #{n}")) }
+      expect(ScanStorage).not_to receive(:read) # streamed to a temp file, not loaded into memory
+      attached = []
+      allow(Document).to receive(:create!) do |attrs|
+        attached << [File.basename(attrs[:file].path), attrs[:file].read]
+        attrs
+      end
       post create_task_scan_folder_path(sf), params: { title: 'T', author: 'A' }
       sf.reload
       task = Task.find(sf.task_id)
       expect(task.name).to eq 'T / A'
       expect(task.kind_id).to eq 'הקלדה'
       expect(sf.status).to eq 'complete'
-      expect(Document).to have_received(:create!).exactly(3).times
+      expect(attached).to eq(%w[file1.jpg file2.jpg file11.jpg].map { |n| [n, "data of #{n}"] })
       expect(flash[:notice]).to eq I18n.t('scans.task_created')
       expect(flash[:reminder]).to eq I18n.t('scans.task_metadata_reminder')
+    ensure
+      FileUtils.rm_rf(ScanStorage::DiskBackend.root)
     end
 
     it 'refuses a second conversion and non-approved folders' do

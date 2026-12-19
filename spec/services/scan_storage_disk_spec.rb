@@ -23,6 +23,17 @@ RSpec.describe ScanStorage::DiskBackend do
     expect(ScanStorage.folder_exists?('g')).to be true
   end
 
+  it 'downloads a scan into a temp file named after it, removed afterwards' do
+    ScanStorage.upload('f', 'page 1.tif', StringIO.new('scan-bytes'))
+    path = nil
+    ScanStorage.download('f', 'page 1.tif') do |file|
+      path = file.path
+      expect(File.basename(path)).to eq 'page 1.tif'
+      expect(file.read).to eq 'scan-bytes'
+    end
+    expect(File.exist?(path)).to be false
+  end
+
   it 'browses one level of folders and files' do
     ScanStorage.upload('A', 'a.jpg', StringIO.new('1'))
     ScanStorage.upload('A/B10', 'b.jpg', StringIO.new('2'))

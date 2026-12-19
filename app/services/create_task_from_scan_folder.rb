@@ -32,10 +32,10 @@ class CreateTaskFromScanFolder
     task.save!
     begin
       scan_folder.files.each do |f|
-        io = StringIO.new(ScanStorage.read(scan_folder.name, f[:name]))
-        io.define_singleton_method(:original_filename) { f[:name] }
-        io.define_singleton_method(:content_type) { Marcel::MimeType.for(name: f[:name]) }
-        Document.create!(task: task, user: user, file: io)
+        # Streamed through a temp file: scans can be hundreds of MB.
+        ScanStorage.download(scan_folder.name, f[:name]) do |file|
+          Document.create!(task: task, user: user, file: file)
+        end
       end
     rescue StandardError
       task.destroy
