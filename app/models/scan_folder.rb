@@ -2,7 +2,7 @@ class ScanFolder < ApplicationRecord
   # 'uploading' reserves the name while a web upload is still writing files; it has no actions.
   STATUSES = %w[uploading raw approved postponed complete archived deleted].freeze
   YEARS_AFTER_DEATH = 71
-  MAX_FILE_SIZE = 50.megabytes # Document's attachment limit
+  MAX_FILE_SIZE = Document::MAX_FILE_SIZE # scans become Documents when a task is created
   PURGE_AFTER = 2.years
   CONVERTIBLE_STATUSES = %w[approved postponed].freeze
 

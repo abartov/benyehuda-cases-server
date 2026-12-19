@@ -562,7 +562,7 @@ he:
       separator: "."
     human:
       format:
-        precision: '1'
+        precision: 1
       storage_units:
         format: "%n %u"
         units:
@@ -659,7 +659,7 @@ he:
     file_count: מספר קבצים
     files: קבצים
     files_required: יש לבחור קבצים להעלאה
-    files_too_large: 'קובץ אחד או יותר גדולים מדי (הגבלה: 50 מ"ב לקובץ)'
+    files_too_large: 'קובץ אחד או יותר גדולים מדי (הגבלה: %{max} מ"ב לקובץ)'
     filter: סינון
     filter_expiration_year: שנת פקיעת זכויות
     filter_name: חיפוש בשם תיקייה

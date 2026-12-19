@@ -191,7 +191,20 @@ RSpec.describe 'ScanFolders', type: :request do
       stub_const('ScanFolder::MAX_FILE_SIZE', 1.byte)
       post scan_folders_path, params: { name: 'bigfolder', files: [file] }
       expect(ScanFolder.where(name: 'bigfolder')).to be_empty
-      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.files_too_large'))
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.files_too_large', max: 0))
+    end
+
+    it 'rejects a file of 300 MB and names the limit' do
+      allow_any_instance_of(ActionDispatch::Http::UploadedFile).to receive(:size).and_return(300.megabytes)
+      post scan_folders_path, params: { name: 'bigfolder', files: [file] }
+      expect(ScanFolder.where(name: 'bigfolder')).to be_empty
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.files_too_large', max: 300))
+    end
+
+    it 'accepts a file just under 300 MB' do
+      allow_any_instance_of(ActionDispatch::Http::UploadedFile).to receive(:size).and_return(300.megabytes - 1)
+      post scan_folders_path, params: { name: 'bigfolder', files: [file] }
+      expect(ScanFolder.find_by(name: 'bigfolder')&.status).to eq 'raw'
     end
 
     before do
@@ -497,7 +510,7 @@ RSpec.describe 'ScanFolders', type: :request do
     end
 
     it 'refuses folders with files too large for a Document, before creating a task' do
-      allow(ScanStorage).to receive(:list_files).and_return([{ name: 'big.jpg', size: 51.megabytes }])
+      allow(ScanStorage).to receive(:list_files).and_return([{ name: 'big.jpg', size: ScanFolder::MAX_FILE_SIZE }])
       sf = create(:scan_folder, status: 'approved')
       expect { post create_task_scan_folder_path(sf), params: { title: 'T', author: 'A' } }.not_to change(Task, :count)
       expect(flash[:error]).to include('big.jpg')
