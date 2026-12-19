@@ -578,7 +578,7 @@ en:
       separator: "."
     human:
       format:
-        precision: '1'
+        precision: 1
       storage_units:
         format: "%n %u"
         units:
@@ -675,7 +675,7 @@ en:
     file_count: Number of files
     files: Files
     files_required: Select files to upload
-    files_too_large: 'One or more files are too large (limit: 50 MB per file)'
+    files_too_large: 'One or more files are too large (limit: %{max} MB per file)'
     filter: Filter
     filter_expiration_year: Copyright expiration year
     filter_name: Search by folder name

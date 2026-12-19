@@ -46,7 +46,7 @@ class ScanFoldersController < ApplicationController
     return upload_error(:name_required) if name.blank? || name.include?('/') || name.start_with?('.')
     return upload_error(:files_required) if files.empty?
     return upload_error(:not_a_scan) unless files.all? { |f| ScanStorage.scan_file?(f.original_filename) }
-    return upload_error(:files_too_large) if files.any? { |f| f.size >= ScanFolder::MAX_FILE_SIZE }
+    return upload_error(:files_too_large, max: ScanFolder::MAX_FILE_SIZE / 1.megabyte) if files.any? { |f| f.size >= ScanFolder::MAX_FILE_SIZE }
     return upload_error(:duplicate_filenames) if files.map { |f| File.basename(f.original_filename) }.uniq.size < files.size
     return upload_error(:invalid_parent) if parent.present? && !(ScanStorage.valid_folder_path?(parent) && ScanStorage.folder_exists?(parent))
 
@@ -250,8 +250,8 @@ class ScanFoldersController < ApplicationController
     render :new_folder
   end
 
-  def upload_error(key)
-    flash.now[:error] = I18n.t("scans.#{key}")
+  def upload_error(key, **interpolations)
+    flash.now[:error] = I18n.t("scans.#{key}", **interpolations)
     render :new
   end
 end

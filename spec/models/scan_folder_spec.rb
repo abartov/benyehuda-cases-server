@@ -12,6 +12,12 @@ RSpec.describe ScanFolder, type: :model do
     expect(build(:scan_folder, status: 'bogus')).not_to be_valid
   end
 
+  it 'only treats files of 300 MB or more as oversized' do
+    allow(ScanStorage).to receive(:list_files).and_return([{ name: 'ok.pdf', size: 300.megabytes - 1 },
+                                                           { name: 'big.pdf', size: 300.megabytes }])
+    expect(create(:scan_folder).oversized_files.map { |f| f[:name] }).to eq ['big.pdf']
+  end
+
   it 'reports file count and total size from storage' do
     sf = build(:scan_folder)
     expect(sf.file_count).to eq 2
