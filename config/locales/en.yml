@@ -676,6 +676,7 @@ en:
     files: Files
     files_required: Select files to upload
     files_too_large: 'One or more files are too large (limit: %{max} MB per file)'
+    too_many_files: 'Too many files in one upload (limit: %{max} files per upload)'
     filter: Filter
     filter_expiration_year: Copyright expiration year
     filter_name: Search by folder name

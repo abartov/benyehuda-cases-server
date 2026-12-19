@@ -187,6 +187,38 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(ScanFolder.where(name: 'partial')).to be_empty
     end
 
+    describe 'file count limit' do
+      around do |ex|
+        old = Rack::Utils.multipart_file_limit
+        stub_const('ScanUploadFileLimit::MAX_FILES', 2)
+        Rack::Utils.multipart_file_limit = 3 # as the initializer sets it: MAX_FILES + 1
+        ex.run
+      ensure
+        Rack::Utils.multipart_file_limit = old
+        FileUtils.rm_rf(ScanStorage::DiskBackend.root)
+      end
+
+      it 'accepts exactly the maximum number of files' do
+        post scan_folders_path, params: { name: 'two', files: [upload_named('1.jpg'), upload_named('2.jpg')] }
+        expect(response).to redirect_to(scan_folders_path)
+        expect(ScanFolder.find_by(name: 'two')&.status).to eq 'raw'
+      end
+
+      it 'sends an upload with too many files back to the form with an explanation, instead of a 500' do
+        post scan_folders_path, params: { name: 'three', files: %w[1 2 3].map { |n| upload_named("#{n}.jpg") } }
+        expect(response).to have_http_status(:see_other)
+        expect(response).to redirect_to(new_scan_folder_path(error: 'too_many_files'))
+        expect(ScanFolder.where(name: 'three')).to be_empty
+        follow_redirect!
+        expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.too_many_files', max: 2))
+      end
+
+      it 'tells the form the maximum, for checking before upload' do
+        get new_scan_folder_path
+        expect(Nokogiri::HTML(response.body).at_css('#files')['data-max-files']).to eq '2'
+      end
+    end
+
     it 'rejects files too large to become documents' do
       stub_const('ScanFolder::MAX_FILE_SIZE', 1.byte)
       post scan_folders_path, params: { name: 'bigfolder', files: [file] }

@@ -27,7 +27,10 @@ class ScanFoldersController < ApplicationController
     end
   end
 
-  def new; end
+  def new
+    # ScanUploadFileLimit sends uploads Rack refused for holding too many files back here.
+    flash.now[:error] = I18n.t('scans.too_many_files', max: ScanUploadFileLimit::MAX_FILES) if params[:error] == 'too_many_files'
+  end
 
   # JSON listing of one level of the raw scans tree (blank path: the root).
   def browse
