@@ -17,9 +17,23 @@
   %p
     = label_tag :files, t('scans.files')
     %br
-    = file_field_tag 'files[]', multiple: true, id: 'files', accept: '.jpg,.jpeg,.png,.tif,.tiff,.pdf'
+    = file_field_tag 'files[]', multiple: true, id: 'files', accept: '.jpg,.jpeg,.png,.tif,.tiff,.pdf',
+                                data: { max_files: ScanUploadFileLimit::MAX_FILES }
+    %br
+    %span#files-error.scans-error{ role: 'alert', style: 'display: none' }= t('scans.too_many_files', max: ScanUploadFileLimit::MAX_FILES)
   %p
     = label_tag :comment, t('scans.comment')
     %br
     = text_area_tag :comment, params[:comment], rows: 4, cols: 60
   %p= submit_tag t('scans.upload')
+
+:javascript
+  jQuery(function($) {
+    // Beyond the limit the server refuses the whole upload, so say so before anything is sent.
+    var $files = $('#files'), $error = $('#files-error');
+    function tooMany() { return $files[0].files.length > $files.data('max-files'); }
+    $files.on('change', function() { $error.toggle(tooMany()); });
+    $files.closest('form').on('submit', function(e) {
+      if (tooMany()) { e.preventDefault(); $error.show(); $files.focus(); }
+    });
+  });

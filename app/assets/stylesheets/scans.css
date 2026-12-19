@@ -256,3 +256,8 @@ a.scans-status:hover, a.scans-tag-link:hover { text-decoration: underline; }
   color: #7a4b00;
   font-weight: bold;
 }
+
+.scans-error {
+  color: #b00020;
+  font-weight: bold;
+}
