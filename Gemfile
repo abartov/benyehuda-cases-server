@@ -1,10 +1,10 @@
+# frozen_string_literal: true
+
+ruby '3.4.13'
+
 source 'https://rubygems.org'
 
-# Those three gems were part of ruby, but was removed in 3.4.0. Perhaps we can remove them after upgrading rails version
-# gem 'mutex_m'
-gem 'ostruct'
-gem 'benchmark'
-
+gem 'ostruct' # TODO: remove after aasm upgrade otherwise it issues warning in ruby 3.4
 gem 'activerecord-session_store'
 gem 'builder'
 gem 'json', '~>2'
@@ -15,7 +15,6 @@ gem 'rails-i18n', '~> 8.1.0'
 gem 'rake'
 gem 'rexml' # required by xml-simple but not yet listed as a dependency in 1.18
 gem 'sassc-rails'
-# gem "mysql2", '0.4.9' # Sphinx can't deal with >0.4.9
 gem 'aasm', '~> 4' # , '~>3.4'
 gem 'airbrake'
 gem 'authlogic' # , '~>4.0'
@@ -74,7 +73,11 @@ group :test, :development do
   #  gem 'query_trace', :require => 'query_trace'
   gem 'debug'
   gem 'listen'
-  gem 'rubocop', require: false
+  gem 'rubocop', '~> 1.87.0', require: false
+  gem 'rubocop-factory_bot', require: false
+  gem 'rubocop-rails', require: false
+  gem 'rubocop-rspec', require: false
+  gem 'rubocop-rspec_rails', require: false
 end
 
 group :test do
