@@ -2,7 +2,7 @@ require 'rubygems'
 require 'mini_magick'
 
 class Document < ActiveRecord::Base
-  enum document_type: {
+  enum :document_type, {
     'maintext': 0, # part of main work file
     'front': 1, # front matter, table of contents, etc.
     'footnotes_and_corrigenda': 2 # appendix
@@ -35,7 +35,6 @@ class Document < ActiveRecord::Base
   MAX_FILE_SIZE = 300.megabytes
   validates_attachment_size :file, less_than: MAX_FILE_SIZE
   do_not_validate_attachment_file_type :file
-  validates :user_id, :task_id, presence: true
 
   scope :uploaded_by, ->(user) { where('documents.user_id = ?', user.id) }
 

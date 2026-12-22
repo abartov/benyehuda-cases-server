@@ -1,3 +1,7 @@
 class Project < ActiveRecord::Base
-  enum status: %i(פעיל הסתיים)
+  enum :status,
+       {
+         "פעיל" => 0,
+         "הסתיים" => 1
+       }
 end

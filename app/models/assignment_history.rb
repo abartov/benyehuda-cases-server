@@ -2,7 +2,7 @@ class AssignmentHistory < ActiveRecord::Base
   belongs_to :user
   belongs_to :task
 
-  validates :user_id, :task_id, :role, :presence => true
+  validates :role, :presence => true
 
 #  attr_accessible :user_id, :task_id, :role
 

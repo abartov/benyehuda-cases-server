@@ -6,9 +6,12 @@ class API < Grape::API
   mount CreateTask
 
   rescue_from Grape::Exceptions::ValidationErrors do |e|
-    rack_response({
-      status: e.status,
-      error_msg: e.message,
-    }.to_json, 400)
+    error!(
+      {
+        status: e.status,
+        error_msg: e.message,
+      },
+      400
+    )
   end
 end
