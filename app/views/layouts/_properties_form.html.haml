@@ -1,2 +1,5 @@
-= f.fields_for("#{association_name}[#{property.id}]") do |upf|
-  = upf.input :custom_value, property_input_opts(property, association_name, f)
+-# Nested, so inputs are named e.g. task[task_properties][61][custom_value]; a single
+-# fields_for("task_properties[61]") yields task[task_properties[61]][...], which Rack 3 can't parse.
+= f.fields_for(association_name) do |properties|
+  = properties.fields_for(property.id.to_s) do |upf|
+    = upf.input :custom_value, property_input_opts(property, association_name, f)
