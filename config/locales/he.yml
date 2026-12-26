@@ -654,6 +654,7 @@ he:
     crop_apply: החלת החיתוך
     delete: מחיקה
     delete_file: מחיקת הקובץ
+    docx: מסמך טקסט (DOCX)
     duplicate_filenames: לא ניתן להעלות כמה קבצים עם אותו שם
     expiration_year: שנת פקיעת זכויות יוצרים
     file_count: מספר קבצים

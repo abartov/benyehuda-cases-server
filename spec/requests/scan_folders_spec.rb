@@ -251,6 +251,18 @@ RSpec.describe 'ScanFolders', type: :request do
       expect([sf.status, sf.comment]).to eq %w[raw hi]
     end
 
+    it 'accepts a DOCX file, but no other Word format' do
+      docx = Rack::Test::UploadedFile.new(StringIO.new('x'), nil, original_filename: 'ocr.docx')
+      expect(ScanStorage).to receive(:upload).with('docxf', 'scan.jpg', anything, anything)
+      expect(ScanStorage).to receive(:upload).with('docxf', 'ocr.docx', anything, anything)
+      post scan_folders_path, params: { name: 'docxf', files: [file, docx] }
+      expect(ScanFolder.find_by!(name: 'docxf').status).to eq 'raw'
+
+      doc = Rack::Test::UploadedFile.new(StringIO.new('x'), nil, original_filename: 'ocr.doc')
+      expect { post scan_folders_path, params: { name: 'docf', files: [doc] } }.not_to change(ScanFolder, :count)
+      expect(CGI.unescapeHTML(response.body)).to include(I18n.t('scans.not_a_scan'))
+    end
+
     it 'places the folder under the chosen parent, tagged and dated like a synced folder' do
       ScanStorage.upload('עם עובד/1950', 'existing.jpg', StringIO.new('x'))
       post scan_folders_path, params: { name: 'child', parent: 'עם עובד/1950', files: [file] }
@@ -516,7 +528,7 @@ RSpec.describe 'ScanFolders', type: :request do
     it 'creates a typing task with documents in natural order and completes the folder' do
       allow(ScanStorage).to receive(:list_files).and_call_original # read the files uploaded below
       sf = create(:scan_folder, status: 'approved')
-      %w[file2.jpg file11.jpg file1.jpg].each { |n| ScanStorage.upload(sf.name, n, StringIO.new("data of #{n}")) }
+      %w[file2.jpg file11.jpg ocr.docx file1.jpg].each { |n| ScanStorage.upload(sf.name, n, StringIO.new("data of #{n}")) }
       expect(ScanStorage).not_to receive(:read) # streamed to a temp file, not loaded into memory
       attached = []
       allow(Document).to receive(:create!) do |attrs|
@@ -529,7 +541,7 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(task.name).to eq 'T / A'
       expect(task.kind_id).to eq 'הקלדה'
       expect(sf.status).to eq 'complete'
-      expect(attached).to eq(%w[file1.jpg file2.jpg file11.jpg].map { |n| [n, "data of #{n}"] })
+      expect(attached).to eq(%w[file1.jpg file2.jpg file11.jpg ocr.docx].map { |n| [n, "data of #{n}"] })
       expect(flash[:notice]).to eq I18n.t('scans.task_created')
       expect(flash[:reminder]).to eq I18n.t('scans.task_metadata_reminder')
     ensure
@@ -606,6 +618,17 @@ RSpec.describe 'ScanFolders', type: :request do
       get scan_folder_path(sf)
       expect(response.body.scan('class="split-pdf"').size + response.body.scan("class='split-pdf'").size).to eq 1
       expect(response.body).to include(split_pdf_scan_folder_path(sf))
+    end
+
+    it 'shows a DOCX as a placeholder linking to the file, with no operations' do
+      allow(ScanStorage).to receive(:list_files).and_return([{ name: 'ocr.docx', size: 1 }, { name: 'z.jpg', size: 1 }])
+      get scan_folder_path(sf)
+      tiles = Nokogiri::HTML(response.body).css('.thumbs_container > .bigthumb') # siblings, not nested
+      expect(tiles.size).to eq 2
+      tile = tiles.first
+      expect(tile.at_css('a').text).to eq 'ocr.docx'
+      expect(tile.at_css('.docx-placeholder').text).to include(I18n.t('scans.docx'))
+      expect(tile.css('img, button')).to be_empty
     end
 
     it 'splits a PDF by base filename and reports the new files' do

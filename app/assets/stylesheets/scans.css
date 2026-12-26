@@ -206,6 +206,21 @@
 #scan-meta-msg { margin: 0 8px; color: #1f6b2b; font-weight: bold; }
 .bigthumb { margin-bottom: 1.5em; padding: 10px; background: #fff; border: 1px solid #ddd2ec; border-radius: 6px; }
 
+/* Stand-in for a thumbnail of a Word file: an abstract page of text. */
+.docx-placeholder { width: 500px; max-width: 100%; padding: 20px 0; text-align: center; }
+.docx-page {
+  box-sizing: border-box;
+  width: 210px;
+  height: 297px;
+  margin: 0 auto 10px;
+  padding: 30px 24px;
+  background: #fff;
+  border: 1px solid #bfa8dc;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+.docx-line { display: block; height: 8px; margin-bottom: 20px; background: #ddd2ec; border-radius: 4px; }
+.docx-line:nth-child(4n) { width: 60%; }
+
 /* ---- Right-to-left layout ---- */
 .scans-page, #scan-modal, #postpone-modal, #task-modal, .scans-dialog {
   direction: rtl;
