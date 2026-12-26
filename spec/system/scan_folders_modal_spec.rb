@@ -67,6 +67,17 @@ RSpec.describe 'Scan folder thumbnails modal', type: :system, js: true do
     expect(ScanStorage.list_files('modal-folder').map { |f| f[:name] }).to eq %w[a.png doc-1.png doc-2.png doc.pdf]
   end
 
+  it 'shows a text placeholder without operations for a DOCX, next to the scans' do
+    ScanStorage.upload('modal-folder', 'ocr.docx', StringIO.new('x'))
+    visit scan_folders_path
+    click_link 'modal-folder'
+    tile = find('.bigthumb', text: 'ocr.docx')
+    expect(tile).to have_css('.docx-placeholder .docx-line', count: 8)
+    expect(tile).to have_content(I18n.t('scans.docx'))
+    expect(tile).to have_no_css('button')
+    expect(find('.bigthumb', text: 'a.png')).to have_css('.delete-file')
+  end
+
   it 'prefills the create-task dialog with title/author saved after the list was rendered' do
     folder.update!(status: 'approved', title: 'Old Title', author: 'Old Author')
     visit scan_folders_path

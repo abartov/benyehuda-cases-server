@@ -5,7 +5,7 @@ require 'tmpdir'
 # Thin wrapper over the S3 raw-ingestion area. Every key lives under ROOT.
 class ScanStorage
   ROOT = 'raw_scans'.freeze
-  SCAN_EXTS = %w[jpg jpeg png tif tiff pdf].freeze
+  SCAN_EXTS = %w[jpg jpeg png tif tiff pdf docx].freeze # docx: OCRed text accompanying the scans
   IMAGE_EXTS = %w[jpg jpeg png tif tiff].freeze
   SPLIT_RESOLUTION = 200 # DPI of the page images rendered from a PDF
   SPLIT_LOCK_TIMEOUT = 30 # seconds to wait for another split into the same folder
@@ -50,6 +50,10 @@ class ScanStorage
 
     def pdf_file?(key)
       File.extname(key).delete('.').casecmp?('pdf')
+    end
+
+    def docx_file?(key)
+      File.extname(key).delete('.').casecmp?('docx')
     end
 
     def image_file?(key)
