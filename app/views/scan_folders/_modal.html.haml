@@ -19,6 +19,12 @@
         %br
         - if ScanStorage.image_file?(f[:name])
           %img{ src: img_url, style: 'width:500px; height:500px; object-fit:contain;' }
+        - elsif ScanStorage.docx_file?(f[:name])
+          .docx-placeholder
+            .docx-page{ 'aria-hidden': 'true' }
+              - 8.times do
+                %span.docx-line
+            %em= t('scans.docx')
         - else
           %em= t('scans.pdf')
         %br

@@ -22,6 +22,15 @@ RSpec.describe ScanStorage do
                                                              ['solo', []]]
   end
 
+  it 'accepts Word (DOCX) files alongside scans, though not as images' do
+    stub_keys('f/1.jpg', 'f/text.DOCX', 'f/old.doc', 'ocr-only/text.docx')
+    expect(described_class.list_files('f').map { |f| f[:name] }).to eq %w[1.jpg text.DOCX]
+    expect(described_class.discover_folders).to match_array [['f', []], ['ocr-only', []]]
+    expect(described_class.docx_file?('text.DOCX')).to be true
+    expect(described_class.docx_file?('1.jpg')).to be false
+    expect(described_class.image_file?('text.docx')).to be false
+  end
+
   it 'downloads a scan by streaming it to disk rather than into memory' do
     client.stub_responses(:get_object, body: 'scan-bytes')
     expect(client).to receive(:get_object).with(hash_including(key: 'raw_scans/f/1.jpg', response_target: kind_of(String)))

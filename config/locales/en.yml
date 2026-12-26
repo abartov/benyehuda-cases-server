@@ -670,6 +670,7 @@ en:
     crop_apply: Apply crop
     delete: Delete
     delete_file: Delete file
+    docx: Text document (DOCX)
     duplicate_filenames: Cannot upload several files with the same name
     expiration_year: Copyright expiration year
     file_count: Number of files

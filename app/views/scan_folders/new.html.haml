@@ -17,7 +17,7 @@
   %p
     = label_tag :files, t('scans.files')
     %br
-    = file_field_tag 'files[]', multiple: true, id: 'files', accept: '.jpg,.jpeg,.png,.tif,.tiff,.pdf',
+    = file_field_tag 'files[]', multiple: true, id: 'files', accept: '.jpg,.jpeg,.png,.tif,.tiff,.pdf,.docx',
                                 data: { max_files: ScanUploadFileLimit::MAX_FILES }
     %br
     %span#files-error.scans-error{ role: 'alert', style: 'display: none' }= t('scans.too_many_files', max: ScanUploadFileLimit::MAX_FILES)
