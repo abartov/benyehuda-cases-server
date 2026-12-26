@@ -27,12 +27,10 @@
             %em= t('scans.docx')
         - else
           %em= t('scans.pdf')
-        -# Word files support no operations here; they only become Documents of the Task.
-        - unless ScanStorage.docx_file?(f[:name])
-          %br
-          %button.delete-file{ type: 'button', data: { url: delete_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.delete_file')
-          - if ScanStorage.image_file?(f[:name])
-            %button.rotate-file{ type: 'button', data: { url: rotate_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.rotate')
-            %button.crop-file{ type: 'button', data: { url: crop_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.crop')
-          - if ScanStorage.pdf_file?(f[:name])
-            %button.split-pdf{ type: 'button', data: { url: split_pdf_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.split_pdf')
+        %br
+        %button.delete-file{ type: 'button', data: { url: delete_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.delete_file')
+        - if ScanStorage.image_file?(f[:name])
+          %button.rotate-file{ type: 'button', data: { url: rotate_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.rotate')
+          %button.crop-file{ type: 'button', data: { url: crop_file_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.crop')
+        - if ScanStorage.pdf_file?(f[:name])
+          %button.split-pdf{ type: 'button', data: { url: split_pdf_scan_folder_path(scan_folder), filename: f[:name] } }= t('scans.split_pdf')

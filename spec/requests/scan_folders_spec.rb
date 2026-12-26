@@ -620,7 +620,7 @@ RSpec.describe 'ScanFolders', type: :request do
       expect(response.body).to include(split_pdf_scan_folder_path(sf))
     end
 
-    it 'shows a DOCX as a placeholder linking to the file, with no operations' do
+    it 'shows a DOCX as a placeholder linking to the file, with deletion as its only operation' do
       allow(ScanStorage).to receive(:list_files).and_return([{ name: 'ocr.docx', size: 1 }, { name: 'z.jpg', size: 1 }])
       get scan_folder_path(sf)
       tiles = Nokogiri::HTML(response.body).css('.thumbs_container > .bigthumb') # siblings, not nested
@@ -628,7 +628,8 @@ RSpec.describe 'ScanFolders', type: :request do
       tile = tiles.first
       expect(tile.at_css('a').text).to eq 'ocr.docx'
       expect(tile.at_css('.docx-placeholder').text).to include(I18n.t('scans.docx'))
-      expect(tile.css('img, button')).to be_empty
+      expect(tile.css('img')).to be_empty
+      expect(tile.css('button').map { |b| b['class'] }).to eq ['delete-file']
     end
 
     it 'splits a PDF by base filename and reports the new files' do
